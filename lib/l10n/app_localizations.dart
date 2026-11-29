@@ -1812,6 +1812,12 @@ abstract class AppLocalizations {
   /// **'Same Wi-Fi'**
   String get commonSameWifi;
 
+  /// Connection status label when the device is reachable on the local network, such as over a phone hotspot.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Network'**
+  String get commonLocalNetwork;
+
   /// A device's status: connected over a USB cable.
   ///
   /// In en, this message translates to:
@@ -3216,6 +3222,24 @@ abstract class AppLocalizations {
   /// **'Choose screen'**
   String get displayChooseScreen;
 
+  /// Control mode: the touch point is where the mouse goes
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get controlDirect;
+
+  /// Control mode: dragging moves the mouse, like a mouse or touchpad
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse'**
+  String get controlMouse;
+
+  /// Button on a computer's screen viewer: show the on-screen keys
+  ///
+  /// In en, this message translates to:
+  /// **'Keys'**
+  String get controlKeys;
+
   /// Shown after Choose screen, while the computer's user picks
   ///
   /// In en, this message translates to:
@@ -3227,6 +3251,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“{title}” closed'**
   String terminalTabClosed(String title);
+
+  /// Context menu item to copy selected text from terminal
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get terminalCopy;
+
+  /// Context menu item to paste text into terminal
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get terminalPaste;
 
   /// Message: the shell ended on the computer
   ///

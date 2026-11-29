@@ -1066,6 +1066,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get commonSameWifi => 'Misma Wi-Fi';
 
   @override
+  String get commonLocalNetwork => 'Red local';
+
+  @override
   String get commonConnectedByUsb => 'Conectado por USB';
 
   @override
@@ -1929,6 +1932,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get displayChooseScreen => 'Elegir pantalla';
 
   @override
+  String get controlDirect => 'Directo';
+
+  @override
+  String get controlMouse => 'Ratón';
+
+  @override
+  String get controlKeys => 'Teclas';
+
+  @override
   String displayChooseOn(String name) {
     return 'Elige la pantalla en $name…';
   }
@@ -1937,6 +1949,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '“$title” cerrada';
   }
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
 
   @override
   String terminalTabEnded(String title, String name) {

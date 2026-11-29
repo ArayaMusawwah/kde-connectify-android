@@ -1068,6 +1068,9 @@ class AppLocalizationsMg extends AppLocalizations {
   String get commonSameWifi => 'Wi-Fi iray ihany';
 
   @override
+  String get commonLocalNetwork => 'Tambajotra eo an-toerana';
+
+  @override
   String get commonConnectedByUsb => 'Mifandray amin\'ny USB';
 
   @override
@@ -1931,6 +1934,15 @@ class AppLocalizationsMg extends AppLocalizations {
   String get displayChooseScreen => 'Hifidy efijery';
 
   @override
+  String get controlDirect => 'Mivantana';
+
+  @override
+  String get controlMouse => 'Tovo';
+
+  @override
+  String get controlKeys => 'Fanalahidy';
+
+  @override
   String displayChooseOn(String name) {
     return 'Fidio ny efijery ao amin\'i $name…';
   }
@@ -1939,6 +1951,12 @@ class AppLocalizationsMg extends AppLocalizations {
   String terminalTabClosed(String title) {
     return 'Nikatona “$title”';
   }
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
 
   @override
   String terminalTabEnded(String title, String name) {

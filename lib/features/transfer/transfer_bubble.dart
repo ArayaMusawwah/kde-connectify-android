@@ -526,7 +526,11 @@ DirectStage? _stageOf(LinksyController c, Activity a) =>
     (c.routeOf(a.id)?.route == 'direct' ? DirectStage.up : null);
 
 /// The pill for the way files go.
-Widget _routeBadge(DirectStage? stage, DeviceView? device) => switch (stage) {
+Widget _routeBadge(
+  BuildContext context,
+  DirectStage? stage,
+  DeviceView? device,
+) => switch (stage) {
   DirectStage.up => const _RoutePill.direct(key: ValueKey('direct')),
   final DirectStage st => _RoutePill.step(
     key: const ValueKey('step'),
@@ -534,7 +538,9 @@ Widget _routeBadge(DirectStage? stage, DeviceView? device) => switch (stage) {
     name: device?.device.name ?? '',
   ),
   null when device != null => _RoutePill.network(
-    key: ValueKey(linkWords(device)),
+    key: ValueKey(
+      linkWords(device, onHotspot: LinksyScope.of(context).onHotspot),
+    ),
     view: device,
   ),
   null => const SizedBox.shrink(),
@@ -574,7 +580,7 @@ class _Slim extends StatelessWidget {
                   scanning: stage == DirectStage.find,
                 ),
               ),
-              _routeBadge(stage, device),
+              _routeBadge(context, stage, device),
             ],
           ),
         ),
@@ -684,7 +690,7 @@ class _Speed extends StatelessWidget {
                         ),
                         child: FadeTransition(opacity: a, child: child),
                       ),
-                      child: _routeBadge(stage, device),
+                      child: _routeBadge(context, stage, device),
                     ),
                   ],
                 ),
@@ -837,7 +843,7 @@ class _RoutePillState extends State<_RoutePill>
         const SizedBox(width: 4),
         Flexible(
           child: Text(
-            linkWords(v),
+            linkWords(v, onHotspot: LinksyScope.of(context).onHotspot),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

@@ -18,6 +18,9 @@ class NetworkState {
   /// The frequency this phone's Wi-Fi is on, when it's connected.
   int? wifiMhz;
 
+  /// Hotspot/tethering: the phone is not a Wi-Fi station.
+  bool get onHotspot => wifiMhz == null;
+
   /// Takes a snapshot (`networks`: `id`, `kind`, `addresses`; `default`;
   /// `wifiMhz`) and says what changed that a link may have been using, in
   /// words for the log, or null when nothing did. The first one is only taken

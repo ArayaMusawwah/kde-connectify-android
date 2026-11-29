@@ -1042,6 +1042,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonSameWifi => '同じ Wi-Fi';
 
   @override
+  String get commonLocalNetwork => 'ローカルネットワーク';
+
+  @override
   String get commonConnectedByUsb => 'USB で接続中';
 
   @override
@@ -1879,6 +1882,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get displayChooseScreen => '画面を選ぶ';
 
   @override
+  String get controlDirect => '直接';
+
+  @override
+  String get controlMouse => 'マウス';
+
+  @override
+  String get controlKeys => 'キー';
+
+  @override
   String displayChooseOn(String name) {
     return '$name で画面を選んでください…';
   }
@@ -1887,6 +1899,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '「$title」を閉じました';
   }
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
 
   @override
   String terminalTabEnded(String title, String name) {

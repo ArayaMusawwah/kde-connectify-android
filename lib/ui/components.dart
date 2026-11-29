@@ -488,16 +488,15 @@ String presenceLabel(Presence p) => switch (p) {
   Presence.notNearby => tr.commonNotNearby,
 };
 
-/// [presenceLabel], saying how a connection goes: the USB cable, or the
-/// internet (away from home).
-/// How a device is reached, for lists: the cable, the internet, or the same
-/// network.
-String linkWords(DeviceView v) => switch (v) {
+/// [presenceLabel], saying how a connection goes: the USB cable, the
+/// internet (away from home), or the network both are on (`onHotspot` when
+/// this phone's own hotspot is that network).
+String linkWords(DeviceView v, {bool onHotspot = false}) => switch (v) {
   DeviceView(connected: true, usb: true) => tr.commonUsbCable,
   DeviceView(connected: true, direct: true) => tr.routeDirect,
   DeviceView(connected: true, away: true) => tr.commonAwayFromHome,
   DeviceView(presence: Presence.notNearby) => tr.commonNotNearby,
-  _ => tr.commonSameWifi,
+  _ => onHotspot ? tr.commonLocalNetwork : tr.commonSameWifi,
 };
 
 String presenceText(DeviceView v) => switch (v) {

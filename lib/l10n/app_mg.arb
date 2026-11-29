@@ -283,6 +283,10 @@
   "commonUsbCable": "Tariby USB",
   "commonAwayFromHome": "Lavitra ny trano",
   "commonSameWifi": "Wi-Fi iray ihany",
+  "commonLocalNetwork": "Tambajotra eo an-toerana",
+  "@commonLocalNetwork": {
+    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
+  },
   "commonConnectedByUsb": "Mifandray amin'ny USB",
   "commonConnectedAway": "Mifandray lavitra ny trano",
   "commonBattery": "Bateria {level} isan-jato",
@@ -517,8 +521,19 @@
   "displayControlHint": "Efijerin'i {name} · kasiho hipihana · miverena hampitsahatra",
   "displayWatchHint": "Efijerin'i {name} · miverena hampitsahatra",
   "displayChooseScreen": "Hifidy efijery",
+  "controlDirect": "Mivantana",
+  "controlMouse": "Tovo",
+  "controlKeys": "Fanalahidy",
   "displayChooseOn": "Fidio ny efijery ao amin'i {name}…",
   "terminalTabClosed": "Nikatona “{title}”",
+  "terminalCopy": "Copy",
+  "@terminalCopy": {
+    "description": "Context menu item to copy selected text from terminal"
+  },
+  "terminalPaste": "Paste",
+  "@terminalPaste": {
+    "description": "Context menu item to paste text into terminal"
+  },
   "terminalTabEnded": "Tapitra tao amin'i {name} “{title}”",
   "terminalCloseTitle": "Hakatona ity terminal ity?",
   "terminalCloseDetail": "Tapitra ao amin'i {name} ny shell, miaraka amin'izay mbola mandeha ao. Raha te hiverina aminy any aoriana, avelao handeha foana kosa.",

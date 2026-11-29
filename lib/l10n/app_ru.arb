@@ -283,6 +283,10 @@
   "commonUsbCable": "USB-кабель",
   "commonAwayFromHome": "Вне дома",
   "commonSameWifi": "Та же сеть Wi-Fi",
+  "commonLocalNetwork": "Локальная сеть",
+  "@commonLocalNetwork": {
+    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
+  },
   "commonConnectedByUsb": "Подключено по USB",
   "commonConnectedAway": "Подключено вне дома",
   "commonBattery": "Батарея {level} процентов",
@@ -517,8 +521,19 @@
   "displayControlHint": "Экран {name} · касание — щелчок · вернитесь назад, чтобы остановить",
   "displayWatchHint": "Экран {name} · вернитесь назад, чтобы остановить",
   "displayChooseScreen": "Выбрать экран",
+  "controlDirect": "Напрямую",
+  "controlMouse": "Мышь",
+  "controlKeys": "Клавиши",
   "displayChooseOn": "Выберите экран на {name}…",
   "terminalTabClosed": "«{title}» закрыт",
+  "terminalCopy": "Copy",
+  "@terminalCopy": {
+    "description": "Context menu item to copy selected text from terminal"
+  },
+  "terminalPaste": "Paste",
+  "@terminalPaste": {
+    "description": "Context menu item to paste text into terminal"
+  },
   "terminalTabEnded": "«{title}» завершён на {name}",
   "terminalCloseTitle": "Закрыть этот терминал?",
   "terminalCloseDetail": "Оболочка на {name} завершится вместе со всем, что в ней ещё работает. Чтобы вернуться к ней позже, оставьте её работать.",

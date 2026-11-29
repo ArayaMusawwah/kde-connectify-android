@@ -62,6 +62,7 @@ class _TerminalScreenState extends State<TerminalScreen> {
   TerminalTab? _current;
   final _focus = FocusNode();
   StreamSubscription<TerminalTab>? _gone;
+  late final TerminalController _terminalController = TerminalController();
 
   /// The terminal's text size, pinched; kept for next time.
   late double _fontSize =
@@ -103,6 +104,58 @@ class _TerminalScreenState extends State<TerminalScreen> {
       _pinchStart = null;
       LinksyScope.read(context).setPref('term_font', '$_fontSize');
     }
+  }
+
+  void _onLongPress(LongPressStartDetails details) {
+    if (_terminalController.selection == null) return;
+    final selection = _terminalController.selection!;
+    final text = _current!.term.buffer.getText(selection);
+    if (text.isEmpty) return;
+
+    // Show context menu for copy
+    showMenu<String>(
+      context: context,
+      position: RelativeRect.fromLTRB(
+        details.globalPosition.dx,
+        details.globalPosition.dy,
+        details.globalPosition.dx,
+        details.globalPosition.dy,
+      ),
+      items: [
+        PopupMenuItem<String>(
+          value: 'copy',
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.copy, size: 18),
+              const SizedBox(width: 8),
+              Text(context.l10n.terminalCopy),
+            ],
+          ),
+        ),
+        PopupMenuItem<String>(
+          value: 'paste',
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.content_paste, size: 18),
+              const SizedBox(width: 8),
+              Text(context.l10n.terminalPaste),
+            ],
+          ),
+        ),
+      ],
+    ).then((value) {
+      if (value == 'copy') {
+        Clipboard.setData(ClipboardData(text: text));
+      } else if (value == 'paste') {
+        Clipboard.getData('text/plain').then((data) {
+          if (data != null && data.text != null && data.text!.isNotEmpty) {
+            _current!.term.paste(data.text!);
+          }
+        });
+      }
+    });
   }
 
   @override
@@ -260,27 +313,30 @@ class _TerminalScreenState extends State<TerminalScreen> {
                                       onPointerMove: _pointerMove,
                                       onPointerUp: _pointerUp,
                                       onPointerCancel: _pointerUp,
-                                      child: TerminalView(
-                                        tab.term,
-                                        key: ObjectKey(tab),
-                                        theme: _theme,
-                                        focusNode: _focus,
-                                        autofocus: tab.state == TabState.live,
-                                        readOnly: tab.state != TabState.live,
-                                        keyboardType:
-                                            TextInputType.visiblePassword,
-                                        // Nerd Font symbols for prompts
-                                        // (starship, powerline) and logos.
-                                        textStyle: TerminalStyle(
-                                          fontSize: _fontSize,
-                                          fontFamily: 'JetBrainsMono',
-                                          fontFamilyFallback: const [
-                                            'NerdSymbols',
-                                            'monospace',
-                                            'Noto Sans Mono',
-                                            'Noto Sans Symbols',
-                                            'Noto Color Emoji',
-                                          ],
+                                      child: GestureDetector(
+                                        onLongPressStart: _onLongPress,
+                                        child: TerminalView(
+                                          tab.term,
+                                          key: ObjectKey(tab),
+                                          theme: _theme,
+                                          focusNode: _focus,
+                                          autofocus: tab.state == TabState.live,
+                                          readOnly: tab.state != TabState.live,
+                                          keyboardType: TextInputType.multiline,
+                                          controller: _terminalController,
+                                          // Nerd Font symbols for prompts
+                                          // (starship, powerline) and logos.
+                                          textStyle: TerminalStyle(
+                                            fontSize: _fontSize,
+                                            fontFamily: 'JetBrainsMono',
+                                            fontFamilyFallback: const [
+                                              'NerdSymbols',
+                                              'monospace',
+                                              'Noto Sans Mono',
+                                              'Noto Sans Symbols',
+                                              'Noto Color Emoji',
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),

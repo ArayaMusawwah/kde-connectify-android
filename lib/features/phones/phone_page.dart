@@ -362,7 +362,7 @@ class _Header extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    linkWords(view),
+                    linkWords(view, onHotspot: c.onHotspot),
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

@@ -390,7 +390,7 @@ class _DeviceRow extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      linkWords(view),
+                      linkWords(view, onHotspot: LinksyScope.of(context).onHotspot),
                       style: TextStyle(
                         fontSize: 13,
                         color: away ? s.faint : s.muted,

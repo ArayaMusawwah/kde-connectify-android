@@ -339,7 +339,7 @@ class _Hero extends StatelessWidget {
               PulseDot(color: chipColor, size: 6),
             const SizedBox(width: 5),
             Text(
-              linkWords(view),
+              linkWords(view, onHotspot: c.onHotspot),
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,

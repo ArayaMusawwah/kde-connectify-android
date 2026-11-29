@@ -1067,6 +1067,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get commonSameWifi => 'Stessa Wi-Fi';
 
   @override
+  String get commonLocalNetwork => 'Rete locale';
+
+  @override
   String get commonConnectedByUsb => 'Connesso via USB';
 
   @override
@@ -1932,6 +1935,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get displayChooseScreen => 'Scegli schermo';
 
   @override
+  String get controlDirect => 'Diretto';
+
+  @override
+  String get controlMouse => 'Mouse';
+
+  @override
+  String get controlKeys => 'Tasti';
+
+  @override
   String displayChooseOn(String name) {
     return 'Scegli lo schermo su $name…';
   }
@@ -1940,6 +1952,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '“$title” chiuso';
   }
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
 
   @override
   String terminalTabEnded(String title, String name) {

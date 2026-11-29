@@ -161,7 +161,7 @@ class _ShareSheetState extends State<ShareSheet> {
                                       ),
                                     ),
                                     Text(
-                                      linkWords(v),
+                                      linkWords(v, onHotspot: c.onHotspot),
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         color: s.muted,

@@ -1080,6 +1080,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get commonSameWifi => 'Та же сеть Wi-Fi';
 
   @override
+  String get commonLocalNetwork => 'Локальная сеть';
+
+  @override
   String get commonConnectedByUsb => 'Подключено по USB';
 
   @override
@@ -1948,6 +1951,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get displayChooseScreen => 'Выбрать экран';
 
   @override
+  String get controlDirect => 'Напрямую';
+
+  @override
+  String get controlMouse => 'Мышь';
+
+  @override
+  String get controlKeys => 'Клавиши';
+
+  @override
   String displayChooseOn(String name) {
     return 'Выберите экран на $name…';
   }
@@ -1956,6 +1968,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '«$title» закрыт';
   }
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
 
   @override
   String terminalTabEnded(String title, String name) {

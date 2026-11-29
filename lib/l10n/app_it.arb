@@ -283,6 +283,10 @@
   "commonUsbCable": "Cavo USB",
   "commonAwayFromHome": "Fuori casa",
   "commonSameWifi": "Stessa Wi-Fi",
+  "commonLocalNetwork": "Rete locale",
+  "@commonLocalNetwork": {
+    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
+  },
   "commonConnectedByUsb": "Connesso via USB",
   "commonConnectedAway": "Connesso fuori casa",
   "commonBattery": "Batteria al {level} percento",
@@ -517,8 +521,19 @@
   "displayControlHint": "Schermo di {name} · tocca per cliccare · torna indietro per interrompere",
   "displayWatchHint": "Schermo di {name} · torna indietro per interrompere",
   "displayChooseScreen": "Scegli schermo",
+  "controlDirect": "Diretto",
+  "controlMouse": "Mouse",
+  "controlKeys": "Tasti",
   "displayChooseOn": "Scegli lo schermo su {name}…",
   "terminalTabClosed": "“{title}” chiuso",
+  "terminalCopy": "Copy",
+  "@terminalCopy": {
+    "description": "Context menu item to copy selected text from terminal"
+  },
+  "terminalPaste": "Paste",
+  "@terminalPaste": {
+    "description": "Context menu item to paste text into terminal"
+  },
   "terminalTabEnded": "“{title}” terminato su {name}",
   "terminalCloseTitle": "Chiudere questo terminale?",
   "terminalCloseDetail": "La shell termina su {name}, insieme a tutto ciò che vi è ancora in esecuzione. Per tornarci più tardi, lasciala invece in esecuzione.",

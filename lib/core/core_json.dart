@@ -215,6 +215,10 @@ LinksyEvent? eventFromJson(Json j) {
       from: device('from'),
       state: mediaStateFromJson(j['state'] as Json),
     ),
+    'media_watch' => MediaWatchRequested(
+      from: device('from'),
+      on: j['on'] as bool? ?? true,
+    ),
     'notification_reply' => NotificationReplyRequested(
       from: device('from'),
       key: j['key'] as String,

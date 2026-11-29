@@ -51,8 +51,8 @@ abstract final class Keysym {
   }
 }
 
-/// The modifiers on the touchpad's key row, in the order they're pressed.
-const _modifiers = [
+/// The modifiers the control key rows offer, in the order they're pressed.
+const controlModifiers = [
   (Keysym.controlLeft, 'Ctrl'),
   (Keysym.altLeft, 'Alt'),
   (Keysym.shiftLeft, 'Shift'),
@@ -123,7 +123,7 @@ class _RemoteScreenState extends State<RemoteScreen> {
   /// [keysym] pressed and let go, with the modifiers tapped before it.
   void _key(int keysym) {
     final mods = [
-      for (final (m, _) in _modifiers)
+      for (final (m, _) in controlModifiers)
         if (_mods.contains(m)) m,
     ];
     if (mods.isNotEmpty) setState(_mods.clear);
@@ -716,7 +716,7 @@ class _Touchpad extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        _KeyRow(mods: mods, onMod: onMod, onModAlone: onModAlone, onKey: onKey),
+        KeyRow(mods: mods, onMod: onMod, onModAlone: onModAlone, onKey: onKey),
         const SizedBox(height: 10),
         RemoteKeyboard(send: send, onKey: onKey, modded: mods.isNotEmpty),
       ],
@@ -728,8 +728,8 @@ class _Touchpad extends StatelessWidget {
 /// Alt, Shift and Super stay down for the next key (or a typed letter:
 /// Ctrl, then c), held they press alone (Super opens the launcher). Then
 /// Esc, Tab, the arrows, Home to Insert, PrtSc and F1 to F12.
-class _KeyRow extends StatelessWidget {
-  const _KeyRow({
+class KeyRow extends StatelessWidget {
+  const KeyRow({
     required this.mods,
     required this.onMod,
     required this.onModAlone,
@@ -798,7 +798,7 @@ class _KeyRow extends StatelessWidget {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
-          for (final (m, label) in _modifiers)
+          for (final (m, label) in controlModifiers)
             key(
               label,
               () => onMod(m),

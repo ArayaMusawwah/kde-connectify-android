@@ -283,6 +283,10 @@
   "commonUsbCable": "USB 数据线",
   "commonAwayFromHome": "离家时",
   "commonSameWifi": "同一 Wi-Fi",
+  "commonLocalNetwork": "本地网络",
+  "@commonLocalNetwork": {
+    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
+  },
   "commonConnectedByUsb": "已通过 USB 连接",
   "commonConnectedAway": "已远程连接",
   "commonBattery": "电量百分之 {level}",
@@ -517,8 +521,19 @@
   "displayControlHint": "{name} 的屏幕 · 触摸即可点击 · 返回即可停止",
   "displayWatchHint": "{name} 的屏幕 · 返回即可停止",
   "displayChooseScreen": "选择屏幕",
+  "controlDirect": "直接",
+  "controlMouse": "鼠标",
+  "controlKeys": "按键",
   "displayChooseOn": "请在 {name} 上选择屏幕…",
   "terminalTabClosed": "“{title}”已关闭",
+  "terminalCopy": "Copy",
+  "@terminalCopy": {
+    "description": "Context menu item to copy selected text from terminal"
+  },
+  "terminalPaste": "Paste",
+  "@terminalPaste": {
+    "description": "Context menu item to paste text into terminal"
+  },
   "terminalTabEnded": "“{title}”已在 {name} 上结束",
   "terminalCloseTitle": "关闭此终端？",
   "terminalCloseDetail": "Shell 会在 {name} 上结束，其中仍在运行的内容也会一并结束。如果之后还想回来，请改为保持运行。",

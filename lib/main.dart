@@ -31,6 +31,7 @@ const _features = [
   'battery',
   'ring',
   'media_remote',
+  'media_state',
   'call_state',
   'heartbeat',
   'import',

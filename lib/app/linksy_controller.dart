@@ -541,7 +541,9 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
     // Only then: it drops the ones that don't answer within 2 s, and Android
     // reports much that no link notices (NetworkState).
     _networkSub = LinksyPlatform.networkChanges.listen((snapshot) {
+      final wasHotspot = networks.onHotspot;
       final what = networks.update(snapshot);
+      if (networks.onHotspot != wasHotspot) notifyListeners();
       if (what == null) return;
       log.add('Networks changed: $what');
       _endLeftRemotes();
@@ -2172,6 +2174,9 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
   /// This phone's networks, as last reported.
   final networks = NetworkState();
 
+  /// This phone is a hotspot right now, not a Wi-Fi station.
+  bool get onHotspot => networks.onHotspot;
+
   /// How long a remote stays open once its page is left: Deck, Media or
   /// Terminal and back shouldn't ask the computer again.
   static const remoteGrace = Duration(seconds: 60);
@@ -2720,6 +2725,12 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
           _logPlayers(from, state);
           _showMediaNotice();
           notifyListeners();
+        }
+      case MediaWatchRequested(:final from, :final on):
+        if (on) {
+          unawaited(node.watchMedia(from.id, on: true));
+        } else {
+          unawaited(node.watchMedia(from.id, on: false));
         }
       case MediaCommandReceived(:final player, :final command):
         final action = command['action'] as String? ?? '';

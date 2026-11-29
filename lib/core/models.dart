@@ -549,6 +549,13 @@ class MediaStateReceived extends LinksyEvent {
   final MediaState state;
 }
 
+/// A computer asked this phone to send (or stop sending) its players while connected.
+class MediaWatchRequested extends LinksyEvent {
+  const MediaWatchRequested({required this.from, required this.on});
+  final DeviceInfo from;
+  final bool on;
+}
+
 /// A computer sent a media control command to a phone player.
 class MediaCommandReceived extends LinksyEvent {
   const MediaCommandReceived({

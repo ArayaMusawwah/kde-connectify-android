@@ -1033,6 +1033,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonSameWifi => '同一 Wi-Fi';
 
   @override
+  String get commonLocalNetwork => '本地网络';
+
+  @override
   String get commonConnectedByUsb => '已通过 USB 连接';
 
   @override
@@ -1859,6 +1862,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get displayChooseScreen => '选择屏幕';
 
   @override
+  String get controlDirect => '直接';
+
+  @override
+  String get controlMouse => '鼠标';
+
+  @override
+  String get controlKeys => '按键';
+
+  @override
   String displayChooseOn(String name) {
     return '请在 $name 上选择屏幕…';
   }
@@ -1867,6 +1879,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '“$title”已关闭';
   }
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
 
   @override
   String terminalTabEnded(String title, String name) {
