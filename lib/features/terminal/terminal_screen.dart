@@ -1470,6 +1470,8 @@ class _TerminalImeState extends State<_TerminalIme> with TextInputClient {
   TextInputConnection? _connection;
   TextEditingValue _current = _initState;
   String _syncedText = _sentinel;
+  DateTime? _lastBsAt;
+  int _bsStreak = 0;
 
   @override
   void initState() {
@@ -1594,11 +1596,37 @@ class _TerminalImeState extends State<_TerminalIme> with TextInputClient {
     final deleted = _syncedText.length - prefix;
     final added = nextText.substring(prefix);
 
-    if (deleted > 0) {
-      widget.onBackspace(deleted);
-    }
-    if (added.isNotEmpty) {
-      widget.onCommit(added);
+    if (deleted > 0 && added.isEmpty) {
+      if (deleted == 1) {
+        final now = DateTime.now();
+        if (_lastBsAt != null &&
+            now.difference(_lastBsAt!) < const Duration(milliseconds: 160)) {
+          _bsStreak++;
+        } else {
+          _bsStreak = 1;
+        }
+        _lastBsAt = now;
+        final mult = _bsStreak <= 5
+            ? 1
+            : _bsStreak <= 12
+            ? 2
+            : _bsStreak <= 20
+            ? 4
+            : 6;
+        widget.onBackspace(mult);
+      } else {
+        _bsStreak = 0;
+        widget.onBackspace(deleted);
+      }
+    } else {
+      _bsStreak = 0;
+      _lastBsAt = null;
+      if (deleted > 0) {
+        widget.onBackspace(deleted);
+      }
+      if (added.isNotEmpty) {
+        widget.onCommit(added);
+      }
     }
 
     _syncedText = nextText;

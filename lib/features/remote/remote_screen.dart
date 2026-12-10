@@ -885,6 +885,28 @@ class _RemoteKeyboardState extends State<RemoteKeyboard> {
 
   /// What the field held last, as the computer has it typed.
   String _last = _placeholder;
+  DateTime? _lastBsAt;
+  int _bsStreak = 0;
+
+  int _acceleratedBackspaces(int rawCount) {
+    if (rawCount != 1) {
+      _bsStreak = 0;
+      _lastBsAt = null;
+      return rawCount;
+    }
+    final now = DateTime.now();
+    if (_lastBsAt != null &&
+        now.difference(_lastBsAt!) < const Duration(milliseconds: 160)) {
+      _bsStreak++;
+    } else {
+      _bsStreak = 1;
+    }
+    _lastBsAt = now;
+    if (_bsStreak <= 5) return 1;
+    if (_bsStreak <= 12) return 2;
+    if (_bsStreak <= 20) return 4;
+    return 6;
+  }
 
   void _reset() {
     _last = _placeholder;
@@ -909,8 +931,13 @@ class _RemoteKeyboardState extends State<RemoteKeyboard> {
     if (!suggestions) {
       if (value.length < _placeholder.length ||
           !value.startsWith(_placeholder)) {
-        widget.onKey(Keysym.backspace);
+        final count = _acceleratedBackspaces(1);
+        for (var i = 0; i < count; i++) {
+          widget.onKey(Keysym.backspace);
+        }
       } else if (value.length > _placeholder.length) {
+        _bsStreak = 0;
+        _lastBsAt = null;
         final text = value.substring(_placeholder.length);
         if (widget.modded && text.runes.length == 1) {
           widget.onKey(Keysym.ofChar(text));
@@ -933,10 +960,19 @@ class _RemoteKeyboardState extends State<RemoteKeyboard> {
       _reset();
       return;
     }
-    for (var i = 0; i < edit.back; i++) {
-      widget.onKey(Keysym.backspace);
+    if (edit.back > 0 && edit.text.isEmpty) {
+      final count = _acceleratedBackspaces(edit.back);
+      for (var i = 0; i < count; i++) {
+        widget.onKey(Keysym.backspace);
+      }
+    } else {
+      _bsStreak = 0;
+      _lastBsAt = null;
+      for (var i = 0; i < edit.back; i++) {
+        widget.onKey(Keysym.backspace);
+      }
+      if (edit.text.isNotEmpty) _typeText(edit.text);
     }
-    if (edit.text.isNotEmpty) _typeText(edit.text);
     _last = value;
     // Backspace past the start, or a long run: start the field over, once
     // the keyboard has nothing half-written in it.

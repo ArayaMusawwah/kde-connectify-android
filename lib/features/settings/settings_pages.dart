@@ -1362,6 +1362,7 @@ class SettingsPill extends StatelessWidget {
           borderRadius: BorderRadius.circular(99),
         ),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (busy)
