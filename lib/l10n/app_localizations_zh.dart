@@ -113,6 +113,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ctlLocateOff => '这部手机上的 Super Connectify 已关闭定位';
 
   @override
+  String get ctlTextsOff => '这部手机上的 Super Connectify 已关闭短信';
+
+  @override
   String get ctlYourComputer => '你的电脑';
 
   @override
@@ -1033,9 +1036,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonSameWifi => '同一 Wi-Fi';
 
   @override
-  String get commonLocalNetwork => '本地网络';
-
-  @override
   String get commonConnectedByUsb => '已通过 USB 连接';
 
   @override
@@ -1241,6 +1241,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsLocatePermission => 'Super Connectify 需要位置权限才能使用此功能。';
+
+  @override
+  String get settingsTexts => '电脑上的短信';
+
+  @override
+  String get settingsTextsCaption => '已配对的电脑可以读取你的短信。电脑想发送的短信会在这里等你同意。';
+
+  @override
+  String get settingsTextsPermission =>
+      '请在应用设置中为 Super Connectify 允许短信权限。如果 Android 没有弹出对话框，请先在那里打开 ⋮ 菜单并选择“允许受限设置”。';
 
   @override
   String get settingsPhotoFolder => '照片文件夹';
@@ -1864,15 +1874,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get displayChooseScreen => '选择屏幕';
 
   @override
-  String get controlDirect => '直接';
-
-  @override
-  String get controlMouse => '鼠标';
-
-  @override
-  String get controlKeys => '按键';
-
-  @override
   String displayChooseOn(String name) {
     return '请在 $name 上选择屏幕…';
   }
@@ -1881,18 +1882,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '“$title”已关闭';
   }
-
-  @override
-  String get terminalCopy => 'Copy';
-
-  @override
-  String get terminalPaste => 'Paste';
-
-  @override
-  String get terminalCopyOnSelect => 'Copy on selection';
-
-  @override
-  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String terminalTabEnded(String title, String name) {
@@ -3402,6 +3391,96 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deckGridSmaller => '更小的按钮';
+
+  @override
+  String get homeQuickMore => '更多';
+
+  @override
+  String get deckGauges => '电脑现状';
+
+  @override
+  String get deckStatCpu => 'CPU';
+
+  @override
+  String get deckStatRam => '内存';
+
+  @override
+  String get deckStatSwap => '交换空间';
+
+  @override
+  String get deckStatDisk => '磁盘';
+
+  @override
+  String get deckStatBattery => '电池';
+
+  @override
+  String get deckStatTemp => '温度';
+
+  @override
+  String get deckStatDown => '下载';
+
+  @override
+  String get deckStatUp => '上传';
+
+  @override
+  String get deckStatUptime => '运行时间';
+
+  @override
+  String get deckThemeFluoro => '荧光管';
+
+  @override
+  String get deckThemePads => '打击垫';
+
+  @override
+  String get deckThemeCrystal => '液晶';
+
+  @override
+  String get ctlTextNotAllowed => '未发送：手机没有允许';
+
+  @override
+  String smsAskTitle(String name) {
+    return '$name 想发送一条短信';
+  }
+
+  @override
+  String smsAskTo(String to) {
+    return '发给 $to';
+  }
+
+  @override
+  String smsAskAlways(String name) {
+    return '以后不再询问 $name';
+  }
+
+  @override
+  String get smsAskSend => '发送';
+
+  @override
+  String get smsAskDont => '不发送';
+
+  @override
+  String get commonLocalNetwork => '本地网络';
+
+  @override
+  String get controlDirect => '直接';
+
+  @override
+  String get controlMouse => '鼠标';
+
+  @override
+  String get controlKeys => '按键';
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
+
+  @override
+  String get terminalCopyOnSelect => 'Copy on selection';
+
+  @override
+  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String get deviceControlNoOverlayPermission =>

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/platform.dart';
+import '../../app/linksy_controller.dart';
 import '../../app/scope.dart';
 import '../../core/deck_draft.dart';
 import '../../core/deck_layouts.dart';
@@ -20,6 +21,7 @@ import '../remote/remote_screen.dart';
 import 'deck_art.dart';
 import 'deck_editor.dart';
 import 'deck_looks.dart';
+import 'deck_materials.dart';
 import '../../ui/responsive.dart';
 
 /// The deck as a computer laid it out (docs/protocol.md §4.20): its active
@@ -49,6 +51,14 @@ class LaidDeck extends StatefulWidget {
 class _LaidDeckState extends State<LaidDeck> {
   final _pages = PageController();
   int _page = 0;
+
+  /// Kept for when the deck goes: its scope can't be read any more then.
+  late LinksyController _c;
+
+  /// The pages, kept as they are when what's around them changes (the editor
+  /// over the deck, the phone turned): built anew they'd start at the first,
+  /// the dots still at [_page] (Discussion #79).
+  final _pagesKey = GlobalKey();
 
   /// A word on what a tap couldn't do, for a moment.
   String? _note;
@@ -108,7 +118,7 @@ class _LaidDeckState extends State<LaidDeck> {
 
   @override
   void dispose() {
-    if (_remoting) LinksyScope.read(context).leaveRemote(_id);
+    if (_remoting) _c.leaveRemote(_id);
     _noteTimer?.cancel();
     _chromeTimer?.cancel();
     if (_fullScreen) {
@@ -122,13 +132,21 @@ class _LaidDeckState extends State<LaidDeck> {
 
   @override
   Widget build(BuildContext context) {
-    final c = LinksyScope.of(context);
+    final c = _c = LinksyScope.of(context);
     final l = context.l10n;
     final layout = widget.layouts.shown;
     final name = widget.device.name;
     final own = layout == null ? null : c.deckTheme(_id, layout.id);
     final accent = layout?.theme.accent ?? DeckTheme.stock.accent;
-    final look = DeckLook.of(own ?? layout?.theme.id ?? 'stock', accent);
+    // A theme being made on the computer shows here as it goes (§4.26).
+    final draft = c.deckDrafts[_id];
+    final look = draft != null
+        ? DeckLook.custom(draft, accent)
+        : DeckLook.of(
+            own ?? layout?.theme.id ?? 'stock',
+            accent,
+            c.deckThemes(_id),
+          );
 
     final landscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;
@@ -174,6 +192,7 @@ class _LaidDeckState extends State<LaidDeck> {
       live: widget.live,
       actions: c.deckActions[_id] == null ? null : actions,
       states: c.deckStates[_id] ?? const {},
+      stats: widget.live ? c.deckStats[_id] : null,
       player: widget.live ? player : null,
       players: widget.live ? players : const [],
       say: _say,
@@ -195,6 +214,7 @@ class _LaidDeckState extends State<LaidDeck> {
       );
     } else {
       body = PageView.builder(
+        key: _pagesKey,
         controller: _pages,
         itemCount: pages.length,
         onPageChanged: (i) => setState(() => _page = i),
@@ -440,8 +460,12 @@ class _LaidDeckState extends State<LaidDeck> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) =>
-          _ThemeSheet(computer: widget.device.name, layout: layout, own: own),
+      builder: (_) => _ThemeSheet(
+        computer: widget.device.name,
+        themes: c.deckThemes(_id),
+        layout: layout,
+        own: own,
+      ),
     );
     if (picked == null) return;
     await c.setDeckTheme(_id, layout.id, picked.$1);
@@ -577,9 +601,13 @@ class _Scope {
     required this.players,
     required this.say,
     required this.hold,
+    this.stats,
     this.hideBlocked = false,
     this.preview = false,
   });
+
+  /// The computer's gauges now; null until it sent some.
+  final Map<String, DeckState>? stats;
 
   final String deviceId;
   final String deviceName;
@@ -1021,8 +1049,10 @@ class _Pen {
     bool label = false,
   }) {
     if (label && look.prefix.isNotEmpty) s = '${look.prefix}$s';
+    // Sora's capitals are wide.
+    if (look.letters == DeckLetters.segments) size *= 0.88;
     final ink = color.withValues(alpha: color.a * opacity);
-    if (look.letters != DeckLetters.font && hasGlyphs(s)) {
+    if (look.glyphs && hasGlyphs(s)) {
       final square = look.letters == DeckLetters.squares;
       final scaled = [
         for (final p in pitches)
@@ -1081,7 +1111,52 @@ class _Pen {
 
   /// Numbers [px] high (the glyphs' height in the looks that draw them).
   Widget number(String s, {required double px, required double width}) {
-    if (look.letters != DeckLetters.font) {
+    if (look.letters == DeckLetters.segments) {
+      // The figures in segments, their unit beside them.
+      final lines = s.split('\n');
+      final parts = RegExp(r'^([\d:.–-]+)(?:\s*([^\d\s]+))?$');
+      if (lines.every(parts.hasMatch)) {
+        return SizedBox(
+          width: width,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, line) in lines.indexed) ...[
+                  if (i > 0) SizedBox(height: px * 0.16 * scale),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      SegmentText(
+                        parts.firstMatch(line)!.group(1)!,
+                        height: px * 0.92 * scale,
+                        color: color,
+                        look: look,
+                      ),
+                      if (parts.firstMatch(line)!.group(2) case final unit?)
+                        Padding(
+                          padding: EdgeInsets.only(left: px * 0.14 * scale),
+                          child: Text(
+                            unit,
+                            style: look
+                                .text(px * 0.44 * scale, color: color)
+                                .copyWith(height: 1),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      }
+    }
+    if (look.glyphs) {
       final pitch = px / 7;
       return words(
         s.replaceAll('\n', ' '),
@@ -1149,13 +1224,31 @@ class _Tile extends StatelessWidget {
     if (scope.hideBlocked && scope.live && runs && !known) {
       return const SizedBox.shrink();
     }
-    final dimmed = t.kind != 'clock' && (!scope.live || runs && !known);
+    // A gauge this computer hasn't got (a battery, a sensor).
+    final noGauge =
+        t.kind == 'stat' &&
+        scope.stats != null &&
+        !scope.stats!.containsKey('stat.${t.props['metric']}') &&
+        !_StatFace.late.contains(t.props['metric']);
+    final dimmed =
+        t.kind != 'clock' && (!scope.live || runs && !known || noGauge);
     final one = t.w == 1 && t.h == 1 && t.kind != 'clock';
     final pad = (one ? 5.0 : 9.0) * scale;
-    final paint = look.paint(
+    final lit = on && t.kind == 'button';
+    var paint = look.paint(
       t.color ?? deckDefaultColor(t.kind, action),
-      on: on && t.kind == 'button',
+      on: lit,
     );
+    // A pad of its own colour.
+    if (look.material == DeckMaterial.rubber && !lit) {
+      if (t.color case final own?
+          when t.kind == 'button' || t.kind == 'phone') {
+        final ink = own.computeLuminance() > 0.3
+            ? const Color(0xFF17181B)
+            : Colors.white;
+        paint = (fill: own, ink: ink, icon: ink, stroke: null);
+      }
+    }
     final label = t.label.isNotEmpty
         ? t.label
         : offered?.name ?? _named(action) ?? t.kind;
@@ -1175,6 +1268,19 @@ class _Tile extends StatelessWidget {
     Widget shell(Widget child, {bool down = false}) {
       final fill = down ? Color.lerp(paint.fill, paint.ink, 0.14)! : paint.fill;
       final content = Padding(padding: EdgeInsets.all(pad), child: child);
+      if (look.material != DeckMaterial.flat) {
+        return CustomPaint(
+          painter: DeckBoxPainter(
+            look: look,
+            kind: t.kind,
+            fill: paint.fill,
+            ink: paint.ink,
+            on: lit,
+            down: down,
+          ),
+          child: content,
+        );
+      }
       if (look.bevel) {
         return CustomPaint(painter: PixelBoxPainter(fill), child: content);
       }
@@ -1285,6 +1391,16 @@ class _Tile extends StatelessWidget {
     switch (t.kind) {
       case 'clock':
         built = shell(_ClockFace(tile: t, pen: pen, width: inner));
+      case 'stat':
+        built = shell(
+          _StatFace(
+            tile: t,
+            scope: scope,
+            pen: pen,
+            width: inner,
+            iconColor: paint.icon,
+          ),
+        );
       case 'music':
         built = shell(
           _MusicFace(
@@ -1309,7 +1425,9 @@ class _Tile extends StatelessWidget {
       case 'button':
         final playing = scope.player?.playing ?? false;
         built = press(
-          t.props['icon'] ?? deckIconName(action, playing: playing),
+          t.props['icon'] ??
+              deckCommandIcon(offered?.icon) ??
+              deckIconName(action, playing: playing),
           state?.text ?? label,
           state?.text == null ? label : '$label, ${state!.text}',
           () {
@@ -1648,8 +1766,14 @@ class _ClockFaceState extends State<_ClockFace> {
     return LayoutBuilder(
       builder: (context, box) {
         final h = box.maxHeight.isFinite ? box.maxHeight : w;
+        // Segments and a font's digits are narrower than glyphs.
+        final narrow = switch (pen.look) {
+          DeckLook(letters: DeckLetters.segments) => 0.64,
+          DeckLook(material: DeckMaterial.rubber) => 0.68,
+          _ => 1.0,
+        };
         double high(double share, int chars) =>
-            math.min(h * share, w * 7 / (6 * chars)) / scale;
+            math.min(h * share, w * 7 / (6 * chars * narrow)) / scale;
         Widget dateLine(double px) {
           final pitch = math.max(1.0, px * 0.34 / 7);
           final long = longDate(now);
@@ -1959,6 +2083,7 @@ class _MusicFaceState extends State<_MusicFace> {
                   look: look,
                   size: side,
                   art: _coverOf(p),
+                  playing: playing,
                   real: c.deckRealCovers,
                 ),
                 SizedBox(width: 8 * s),
@@ -2020,6 +2145,7 @@ class _MusicFaceState extends State<_MusicFace> {
                 look: look,
                 size: h,
                 art: _coverOf(p),
+                playing: playing,
                 real: c.deckRealCovers,
               ),
               SizedBox(width: 9 * s),
@@ -2378,12 +2504,16 @@ class _VolumeTileState extends State<_VolumeTile> {
 /// its five, or one of the phone's own; kept here, for this layout.
 class _ThemeSheet extends StatelessWidget {
   const _ThemeSheet({
+    required this.themes,
     required this.computer,
     required this.layout,
     required this.own,
   });
 
   final String computer;
+
+  /// The custom ones made on it.
+  final List<DeckThemeDef> themes;
   final DeckLayout layout;
 
   /// The phone's pick now; none: the layout's own.
@@ -2421,7 +2551,10 @@ class _ThemeSheet extends StatelessWidget {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Radii.lg),
-              child: _Preview(look: DeckLook.of(id, accent), accent: accent),
+              child: _Preview(
+                look: DeckLook.of(id, accent, themes),
+                accent: accent,
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -2486,7 +2619,7 @@ class _ThemeSheet extends StatelessWidget {
             option(
               layout.theme.id,
               l.deckThemeAsMade(computer),
-              caption: DeckLook.name(context, layout.theme.id),
+              caption: DeckLook.name(context, layout.theme.id, themes),
               picked: own == null,
               result: (null,),
             ),
@@ -2494,10 +2627,13 @@ class _ThemeSheet extends StatelessWidget {
           const SizedBox(height: 18),
           SectionLabel(l.deckThemesShared),
           grid([
-            for (final id in DeckLook.computers)
+            for (final id in [
+              ...DeckLook.computers,
+              for (final t in themes) t.id,
+            ])
               option(
                 id,
-                DeckLook.name(context, id),
+                DeckLook.name(context, id, themes),
                 picked: own == id,
                 result: (id,),
               ),
@@ -2553,6 +2689,19 @@ class _Preview extends StatelessWidget {
           stroke: look.icons,
         ),
       );
+      if (look.material != DeckMaterial.flat) {
+        return CustomPaint(
+          painter: DeckBoxPainter(
+            look: look,
+            kind: 'button',
+            fill: p.fill,
+            ink: p.ink,
+            on: on,
+            down: false,
+          ),
+          child: child,
+        );
+      }
       if (look.bevel) {
         return CustomPaint(painter: PixelBoxPainter(p.fill), child: child);
       }
@@ -2608,3 +2757,251 @@ class _Preview extends StatelessWidget {
     );
   }
 }
+
+/// One of the computer's gauges (§4.28): what it is, how much, a bar for it
+/// where it has an end, and the figures where there's room.
+class _StatFace extends StatelessWidget {
+  const _StatFace({
+    required this.tile,
+    required this.scope,
+    required this.pen,
+    required this.width,
+    required this.iconColor,
+  });
+
+  final DeckTile tile;
+  final _Scope scope;
+  final _Pen pen;
+  final double width;
+  final Color iconColor;
+
+  /// A difference since the last reading: not in the first message.
+  static const late = {'cpu', 'net_down', 'net_up'};
+
+  @override
+  Widget build(BuildContext context) {
+    final metric = tile.props['metric'];
+    final stat = scope.stats?['stat.$metric'];
+    final look = scope.look;
+    final scale = pen.scale;
+    // The bolt it adds while charging is drawn, not written.
+    final raw = stat?.text ?? '';
+    final charging = metric == 'battery' && raw.contains('\u26a1');
+    final text = raw.replaceAll('\u26a1', '').trim();
+    final value = stat?.value;
+    final share = value == null ? null : '${(value * 100).round()}%';
+    // Two figures ("9.8 GB / 16.0 GB") are the small print of their share.
+    final parted = text.contains(' / ');
+    final main = stat == null ? '–' : (parted ? share ?? text : text);
+    final name = tile.label.isNotEmpty
+        ? tile.label
+        : deckMetricName(context.l10n, metric);
+    final small = tile.w == 1 && tile.h == 1;
+    final roomy = tile.h > 1;
+    final spoken = '$name $text';
+
+    // A dial, in the looks that have them.
+    if (value != null &&
+        roomy &&
+        tile.w > 1 &&
+        (look.material == DeckMaterial.tube ||
+            look.material == DeckMaterial.rubber)) {
+      return Semantics(
+        label: spoken,
+        excludeSemantics: true,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final words = 15.0 * scale;
+            final side = math.min(box.maxWidth, box.maxHeight - words * 0.6);
+            final tube = look.material == DeckMaterial.tube;
+            final small = parted ? text.split(' / ').first : '';
+            return Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                TweenAnimationBuilder<double>(
+                  tween: Tween(end: value),
+                  duration: motion(context, 600),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, v, _) => CustomPaint(
+                    size: Size.square(side),
+                    painter: DeckDialPainter(look, v, look.on),
+                  ),
+                ),
+                SizedBox(
+                  width: side,
+                  height: side,
+                  child: Center(
+                    child: SizedBox(
+                      width: side * (tube ? 0.62 : 0.36),
+                      height: side * 0.3,
+                      child: FittedBox(
+                        child: tube
+                            ? SegmentText(
+                                main.replaceAll(RegExp(r'[^\d.]'), ''),
+                                height: 40,
+                                color: pen.color,
+                                look: look,
+                              )
+                            : Text(main, style: look.text(40)),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      children: [
+                        pen.words(name, size: 10.5, width: width),
+                        if (small.isNotEmpty) ...[
+                          SizedBox(width: 6 * scale),
+                          Text(
+                            small,
+                            style: look.text(10.5 * scale, color: look.on),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      );
+    }
+
+    final bar = value == null
+        ? null
+        : TweenAnimationBuilder<double>(
+            tween: Tween(end: value),
+            duration: motion(context, 600),
+            curve: Curves.easeOutCubic,
+            builder: (context, v, _) => DeckBar(value: v, look: look),
+          );
+    final icon = DeckIcon(
+      charging ? 'lightning' : deckMetricIcon(metric),
+      size: (look.icons == DeckStroke.pixel
+          ? 12.0 * math.max(1, (scale * 1.1).round())
+          : (small ? 14 : 18) * scale),
+      color: iconColor,
+      stroke: look.icons,
+    );
+    Widget number(double px, double room) => SizedBox(
+      width: room,
+      height: px * 1.25 * scale,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: pen.number(main, px: px, width: room),
+      ),
+    );
+    final title = pen.words(
+      name,
+      size: 11,
+      width: math.max(1, width - 26 * scale),
+      pitches: const [1.1, 0.9],
+      opacity: 0.75,
+    );
+    final List<Widget> rows;
+    if (small) {
+      rows = [
+        icon,
+        SizedBox(height: 2 * scale),
+        // Its unit under it, when both don't fit.
+        pen.words(
+          metric == 'net_down' || metric == 'net_up'
+              ? !look.glyphs
+                    ? main.replaceFirst(' ', '\n')
+                    : main
+              : main,
+          size: 12,
+          width: width,
+          lines: main.contains(' ') ? 2 : 1,
+          center: true,
+          pitches: const [1.5, 1.2, 1],
+        ),
+        if (bar != null) ...[SizedBox(height: 3 * scale), bar],
+      ];
+    } else if (!roomy) {
+      // One row: what it is, how much at its end, the bar under both.
+      rows = [
+        Row(
+          children: [
+            icon,
+            SizedBox(width: 6 * scale),
+            if (tile.w > 1) Expanded(child: title),
+          ],
+        ),
+        const Spacer(),
+        if (bar == null)
+          number(17, width)
+        else
+          Row(
+            children: [
+              number(
+                look.letters == DeckLetters.segments ? 19 : 14,
+                math.min(width * 0.36, 60 * scale),
+              ),
+              SizedBox(width: 6 * scale),
+              Expanded(child: bar),
+            ],
+          ),
+      ];
+    } else {
+      rows = [
+        Row(
+          children: [
+            icon,
+            SizedBox(width: 6 * scale),
+            if (tile.w > 1) Expanded(child: title),
+          ],
+        ),
+        const Spacer(),
+        number(look.material == DeckMaterial.glass ? 46 : 28, width),
+        if (parted) ...[
+          SizedBox(height: 4 * scale),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: pen.words(
+              text,
+              size: 11,
+              width: width,
+              pitches: const [1.1, 0.9],
+              opacity: 0.7,
+            ),
+          ),
+        ],
+        if (bar != null) ...[SizedBox(height: 5 * scale), bar],
+      ];
+    }
+    return Semantics(
+      label: spoken,
+      excludeSemantics: true,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: small
+            ? CrossAxisAlignment.center
+            : CrossAxisAlignment.start,
+        children: rows,
+      ),
+    );
+  }
+}
+
+/// A gauge's name.
+String deckMetricName(AppLocalizations l, String? metric) => switch (metric) {
+  'cpu' => l.deckStatCpu,
+  'ram' => l.deckStatRam,
+  'swap' => l.deckStatSwap,
+  'disk' => l.deckStatDisk,
+  'battery' => l.deckStatBattery,
+  'temp' => l.deckStatTemp,
+  'net_down' => l.deckStatDown,
+  'net_up' => l.deckStatUp,
+  'uptime' => l.deckStatUptime,
+  _ => metric ?? '',
+};

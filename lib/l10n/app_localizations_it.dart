@@ -123,6 +123,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La localizzazione è disattivata in Super Connectify su questo telefono';
 
   @override
+  String get ctlTextsOff =>
+      'Gli SMS sono disattivati in Super Connectify su questo telefono';
+
+  @override
   String get ctlYourComputer => 'il tuo computer';
 
   @override
@@ -1067,9 +1071,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get commonSameWifi => 'Stessa Wi-Fi';
 
   @override
-  String get commonLocalNetwork => 'Rete locale';
-
-  @override
   String get commonConnectedByUsb => 'Connesso via USB';
 
   @override
@@ -1285,6 +1286,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingsLocatePermission =>
       'Per questo Super Connectify ha bisogno del permesso di localizzazione.';
+
+  @override
+  String get settingsTexts => 'SMS sui computer';
+
+  @override
+  String get settingsTextsCaption =>
+      'I computer associati possono leggere i tuoi SMS. Un SMS che uno vuole inviare aspetta qui il tuo sì.';
+
+  @override
+  String get settingsTextsPermission =>
+      'Consenti gli SMS per Super Connectify nelle impostazioni dell\'app. Se Android non mostra alcuna richiesta, apri lì il menu ⋮ e scegli prima Consenti impostazioni con restrizioni.';
 
   @override
   String get settingsPhotoFolder => 'Cartella delle foto';
@@ -1935,15 +1947,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get displayChooseScreen => 'Scegli schermo';
 
   @override
-  String get controlDirect => 'Diretto';
-
-  @override
-  String get controlMouse => 'Mouse';
-
-  @override
-  String get controlKeys => 'Tasti';
-
-  @override
   String displayChooseOn(String name) {
     return 'Scegli lo schermo su $name…';
   }
@@ -1952,18 +1955,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '“$title” chiuso';
   }
-
-  @override
-  String get terminalCopy => 'Copy';
-
-  @override
-  String get terminalPaste => 'Paste';
-
-  @override
-  String get terminalCopyOnSelect => 'Copy on selection';
-
-  @override
-  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String terminalTabEnded(String title, String name) {
@@ -3545,6 +3536,97 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get deckGridSmaller => 'Riquadri più piccoli';
+
+  @override
+  String get homeQuickMore => 'Altro';
+
+  @override
+  String get deckGauges => 'Il computer ora';
+
+  @override
+  String get deckStatCpu => 'CPU';
+
+  @override
+  String get deckStatRam => 'Memoria';
+
+  @override
+  String get deckStatSwap => 'Swap';
+
+  @override
+  String get deckStatDisk => 'Disco';
+
+  @override
+  String get deckStatBattery => 'Batteria';
+
+  @override
+  String get deckStatTemp => 'Temperatura';
+
+  @override
+  String get deckStatDown => 'Download';
+
+  @override
+  String get deckStatUp => 'Upload';
+
+  @override
+  String get deckStatUptime => 'Acceso da';
+
+  @override
+  String get deckThemeFluoro => 'Fluoro';
+
+  @override
+  String get deckThemePads => 'Pad';
+
+  @override
+  String get deckThemeCrystal => 'Cristallo';
+
+  @override
+  String get ctlTextNotAllowed =>
+      'Non inviato: il telefono non l\'ha consentito';
+
+  @override
+  String smsAskTitle(String name) {
+    return '$name vuole inviare un SMS';
+  }
+
+  @override
+  String smsAskTo(String to) {
+    return 'A $to';
+  }
+
+  @override
+  String smsAskAlways(String name) {
+    return 'Non chiedere più per $name';
+  }
+
+  @override
+  String get smsAskSend => 'Invia';
+
+  @override
+  String get smsAskDont => 'Non inviare';
+
+  @override
+  String get commonLocalNetwork => 'Rete locale';
+
+  @override
+  String get controlDirect => 'Diretto';
+
+  @override
+  String get controlMouse => 'Mouse';
+
+  @override
+  String get controlKeys => 'Tasti';
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
+
+  @override
+  String get terminalCopyOnSelect => 'Copy on selection';
+
+  @override
+  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String get deviceControlNoOverlayPermission =>

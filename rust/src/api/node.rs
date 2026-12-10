@@ -11,7 +11,7 @@ use std::sync::OnceLock;
 use flutter_rust_bridge::frb;
 use linksy_core::fs::{FsAnswer, MAX_CHUNK};
 use linksy_core::route::DirectPlan;
-use linksy_core::{AppInfo, AppProbe, AppSend, Battery, CallState, Config, ConversationMessage, DeviceKind, Error, Event, Fingerprint, FsRequest, Link, MediaCommand, Node, RemoteNotification, SessionKind, Settings, TerminalOpen, Uuid};
+use linksy_core::{AppInfo, AppProbe, AppSend, Battery, CallState, Config, ConversationMessage, DeviceKind, Error, Event, Fingerprint, FsRequest, Link, MediaCommand, Node, RemoteNotification, SessionKind, Settings, SmsMessage, SmsThread, TerminalOpen, Uuid};
 use tokio::runtime::Runtime;
 use tokio::sync::broadcast::error::RecvError;
 
@@ -606,6 +606,15 @@ impl LinksyNode {
         run(async move { node.deck_run(&id, &action, value).await }).await
     }
 
+    /// The layouts this phone made, for a computer that keeps them (§4.26): `layouts_json`
+    /// as the protocol has them, edited on its version `base_version`.
+    pub async fn deck_layout_save(&self, id: String, base_version: i64, layouts_json: String) -> Result<(), String> {
+        let id = fingerprint(&id)?;
+        let layouts = serde_json::from_str(&layouts_json).map_err(|e| format!("other:{e}"))?;
+        let node = self.node.clone();
+        run(async move { node.deck_layout_save(&id, base_version.max(0) as u64, &layouts).await }).await
+    }
+
     /// Photo auto-import: offers files into the computer's picture library.
     pub async fn import_files(&self, id: String, paths: Vec<String>) -> Result<String, String> {
         let id = fingerprint(&id)?;
@@ -661,6 +670,37 @@ impl LinksyNode {
         let id = fingerprint(&id)?;
         let node = self.node.clone();
         run(async move { node.refuse_location(&id, &reason).await }).await
+    }
+
+    /// Answers `sms_list_threads`. `threads_json`: a JSON array of `SmsThread`.
+    pub async fn sms_threads(&self, id: String, threads_json: String) -> Result<(), String> {
+        let id = fingerprint(&id)?;
+        let threads: Vec<SmsThread> = serde_json::from_str(&threads_json).map_err(|e| format!("other:{e}"))?;
+        let node = self.node.clone();
+        run(async move { node.sms_threads(&id, threads).await }).await
+    }
+
+    /// Answers `sms_list_messages`. `messages_json`: a JSON array of `SmsMessage`, newest first.
+    pub async fn sms_messages(&self, id: String, thread: String, messages_json: String, more: bool) -> Result<(), String> {
+        let id = fingerprint(&id)?;
+        let messages: Vec<SmsMessage> = serde_json::from_str(&messages_json).map_err(|e| format!("other:{e}"))?;
+        let node = self.node.clone();
+        run(async move { node.sms_messages(&id, &thread, messages, more).await }).await
+    }
+
+    /// Pushes one message that came in or went out. `message_json`: an `SmsMessage`.
+    pub async fn sms_message(&self, id: String, thread: String, message_json: String) -> Result<(), String> {
+        let id = fingerprint(&id)?;
+        let message: SmsMessage = serde_json::from_str(&message_json).map_err(|e| format!("other:{e}"))?;
+        let node = self.node.clone();
+        run(async move { node.sms_message(&id, &thread, message).await }).await
+    }
+
+    /// Answers `sms_send` with how it went.
+    pub async fn sms_sent(&self, id: String, client_id: String, ok: bool, error: Option<String>) -> Result<(), String> {
+        let id = fingerprint(&id)?;
+        let node = self.node.clone();
+        run(async move { node.sms_sent(&id, &client_id, ok, error.as_deref()).await }).await
     }
 
     /// Everything allowed from away for this device (screens, camera, files…).

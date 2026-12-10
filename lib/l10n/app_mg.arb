@@ -283,10 +283,6 @@
   "commonUsbCable": "Tariby USB",
   "commonAwayFromHome": "Lavitra ny trano",
   "commonSameWifi": "Wi-Fi iray ihany",
-  "commonLocalNetwork": "Tambajotra eo an-toerana",
-  "@commonLocalNetwork": {
-    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
-  },
   "commonConnectedByUsb": "Mifandray amin'ny USB",
   "commonConnectedAway": "Mifandray lavitra ny trano",
   "commonBattery": "Bateria {level} isan-jato",
@@ -521,19 +517,8 @@
   "displayControlHint": "Efijerin'i {name} · kasiho hipihana · miverena hampitsahatra",
   "displayWatchHint": "Efijerin'i {name} · miverena hampitsahatra",
   "displayChooseScreen": "Hifidy efijery",
-  "controlDirect": "Mivantana",
-  "controlMouse": "Tovo",
-  "controlKeys": "Fanalahidy",
   "displayChooseOn": "Fidio ny efijery ao amin'i {name}…",
   "terminalTabClosed": "Nikatona “{title}”",
-  "terminalCopy": "Copy",
-  "@terminalCopy": {
-    "description": "Context menu item to copy selected text from terminal"
-  },
-  "terminalPaste": "Paste",
-  "@terminalPaste": {
-    "description": "Context menu item to paste text into terminal"
-  },
   "terminalTabEnded": "Tapitra tao amin'i {name} “{title}”",
   "terminalCloseTitle": "Hakatona ity terminal ity?",
   "terminalCloseDetail": "Tapitra ao amin'i {name} ny shell, miaraka amin'izay mbola mandeha ao. Raha te hiverina aminy any aoriana, avelao handeha foana kosa.",
@@ -968,6 +953,45 @@
   "deckGridRows": "{count, plural, other{Andalana {count}}}",
   "deckGridBigger": "Bokotra lehibe kokoa",
   "deckGridSmaller": "Bokotra kely kokoa",
+  "homeQuickMore": "Bebe kokoa",
+  "deckGauges": "Ny solosaina izao",
+  "deckStatCpu": "CPU",
+  "deckStatRam": "Fitadidiana",
+  "deckStatSwap": "Swap",
+  "deckStatDisk": "Kapila",
+  "deckStatBattery": "Batery",
+  "deckStatTemp": "Hafanana",
+  "deckStatDown": "Midina",
+  "deckStatUp": "Miakatra",
+  "deckStatUptime": "Nandeha hatramin'ny",
+  "deckThemeFluoro": "Fluoro",
+  "deckThemePads": "Pads",
+  "deckThemeCrystal": "Kristaly",
+  "settingsTexts": "SMS amin'ny solosaina",
+  "settingsTextsCaption": "Afaka mamaky ny SMS-nao ny solosaina mifandray. Ny SMS tian'ny iray halefa dia miandry ny fanekenao eto.",
+  "settingsTextsPermission": "Avelao ny SMS ho an'i Super Connectify ao amin'ny fikirakiran'ny app. Raha tsy misy fanontaniana ataon'i Android, sokafy ny menio ⋮ ary safidio aloha ny Avelao ny fikirakirana voafetra.",
+  "ctlTextsOff": "Maty ny SMS ao amin'i Super Connectify amin'ity finday ity",
+  "ctlTextNotAllowed": "Tsy lasa: tsy navelan'ny finday",
+  "smsAskTitle": "Te handefa SMS i {name}",
+  "smsAskTo": "Ho an'i {to}",
+  "smsAskAlways": "Aza manontany intsony ho an'i {name}",
+  "smsAskSend": "Alefa",
+  "smsAskDont": "Aza alefa",
+  "commonLocalNetwork": "Tambajotra eo an-toerana",
+  "@commonLocalNetwork": {
+    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
+  },
+  "controlDirect": "Mivantana",
+  "controlMouse": "Tovo",
+  "controlKeys": "Fanalahidy",
+  "terminalCopy": "Copy",
+  "@terminalCopy": {
+    "description": "Context menu item to copy selected text from terminal"
+  },
+  "terminalPaste": "Paste",
+  "@terminalPaste": {
+    "description": "Context menu item to paste text into terminal"
+  },
   "homeScanQr": "Vakio ny QR code",
   "homePairByAddress": "Ampifandraiso amin'ny adiresy"
 }

@@ -121,6 +121,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Locating is turned off in Super Connectify on this phone';
 
   @override
+  String get ctlTextsOff =>
+      'Texting is turned off in Super Connectify on this phone';
+
+  @override
   String get ctlYourComputer => 'your computer';
 
   @override
@@ -1061,9 +1065,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonSameWifi => 'Same Wi-Fi';
 
   @override
-  String get commonLocalNetwork => 'Local Network';
-
-  @override
   String get commonConnectedByUsb => 'Connected by USB';
 
   @override
@@ -1276,6 +1277,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsLocatePermission =>
       'Super Connectify needs the location permission for this.';
+
+  @override
+  String get settingsTexts => 'Texts on computers';
+
+  @override
+  String get settingsTextsCaption =>
+      'Paired computers can read your texts. A text one wants to send waits for your yes here.';
+
+  @override
+  String get settingsTextsPermission =>
+      'Allow SMS for Super Connectify in the phone\'s app settings. If Android shows no permission dialog, open the ⋮ menu there and choose Allow restricted settings first.';
 
   @override
   String get settingsPhotoFolder => 'Photo folder';
@@ -1917,15 +1929,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get displayChooseScreen => 'Choose screen';
 
   @override
-  String get controlDirect => 'Direct';
-
-  @override
-  String get controlMouse => 'Mouse';
-
-  @override
-  String get controlKeys => 'Keys';
-
-  @override
   String displayChooseOn(String name) {
     return 'Pick the screen on $name…';
   }
@@ -1934,18 +1937,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '“$title” closed';
   }
-
-  @override
-  String get terminalCopy => 'Copy';
-
-  @override
-  String get terminalPaste => 'Paste';
-
-  @override
-  String get terminalCopyOnSelect => 'Copy on selection';
-
-  @override
-  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String terminalTabEnded(String title, String name) {
@@ -3518,6 +3509,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deckGridSmaller => 'Smaller tiles';
+
+  @override
+  String get homeQuickMore => 'More';
+
+  @override
+  String get deckGauges => 'The computer now';
+
+  @override
+  String get deckStatCpu => 'CPU';
+
+  @override
+  String get deckStatRam => 'Memory';
+
+  @override
+  String get deckStatSwap => 'Swap';
+
+  @override
+  String get deckStatDisk => 'Disk';
+
+  @override
+  String get deckStatBattery => 'Battery';
+
+  @override
+  String get deckStatTemp => 'Temperature';
+
+  @override
+  String get deckStatDown => 'Download';
+
+  @override
+  String get deckStatUp => 'Upload';
+
+  @override
+  String get deckStatUptime => 'Uptime';
+
+  @override
+  String get deckThemeFluoro => 'Fluoro';
+
+  @override
+  String get deckThemePads => 'Pads';
+
+  @override
+  String get deckThemeCrystal => 'Crystal';
+
+  @override
+  String get ctlTextNotAllowed => 'Not sent: the phone didn\'t allow it';
+
+  @override
+  String smsAskTitle(String name) {
+    return '$name wants to send a text';
+  }
+
+  @override
+  String smsAskTo(String to) {
+    return 'To $to';
+  }
+
+  @override
+  String smsAskAlways(String name) {
+    return 'Don\'t ask again for $name';
+  }
+
+  @override
+  String get smsAskSend => 'Send';
+
+  @override
+  String get smsAskDont => 'Don\'t send';
+
+  @override
+  String get commonLocalNetwork => 'Local Network';
+
+  @override
+  String get controlDirect => 'Direct';
+
+  @override
+  String get controlMouse => 'Mouse';
+
+  @override
+  String get controlKeys => 'Keys';
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
+
+  @override
+  String get terminalCopyOnSelect => 'Copy on selection';
+
+  @override
+  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String get deviceControlNoOverlayPermission =>

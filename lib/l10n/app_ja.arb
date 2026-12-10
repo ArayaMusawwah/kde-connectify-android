@@ -283,10 +283,6 @@
   "commonUsbCable": "USB ケーブル",
   "commonAwayFromHome": "外出先",
   "commonSameWifi": "同じ Wi-Fi",
-  "commonLocalNetwork": "ローカルネットワーク",
-  "@commonLocalNetwork": {
-    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
-  },
   "commonConnectedByUsb": "USB で接続中",
   "commonConnectedAway": "外出先から接続中",
   "commonBattery": "バッテリー {level} パーセント",
@@ -521,19 +517,8 @@
   "displayControlHint": "{name} の画面 · タッチでクリック · 戻ると停止",
   "displayWatchHint": "{name} の画面 · 戻ると停止",
   "displayChooseScreen": "画面を選ぶ",
-  "controlDirect": "直接",
-  "controlMouse": "マウス",
-  "controlKeys": "キー",
   "displayChooseOn": "{name} で画面を選んでください…",
   "terminalTabClosed": "「{title}」を閉じました",
-  "terminalCopy": "Copy",
-  "@terminalCopy": {
-    "description": "Context menu item to copy selected text from terminal"
-  },
-  "terminalPaste": "Paste",
-  "@terminalPaste": {
-    "description": "Context menu item to paste text into terminal"
-  },
   "terminalTabEnded": "「{title}」が {name} で終了しました",
   "terminalCloseTitle": "このターミナルを閉じますか？",
   "terminalCloseDetail": "{name} のシェルが、実行中のものと一緒に終了します。あとで戻るには、代わりに実行したままにしてください。",
@@ -968,6 +953,45 @@
   "deckGridRows": "{count, plural, other{{count} 行}}",
   "deckGridBigger": "タイルを大きく",
   "deckGridSmaller": "タイルを小さく",
+  "homeQuickMore": "その他",
+  "deckGauges": "現在のコンピューター",
+  "deckStatCpu": "CPU",
+  "deckStatRam": "メモリ",
+  "deckStatSwap": "スワップ",
+  "deckStatDisk": "ディスク",
+  "deckStatBattery": "バッテリー",
+  "deckStatTemp": "温度",
+  "deckStatDown": "下り",
+  "deckStatUp": "上り",
+  "deckStatUptime": "稼働時間",
+  "deckThemeFluoro": "蛍光管",
+  "deckThemePads": "パッド",
+  "deckThemeCrystal": "液晶",
+  "settingsTexts": "コンピューターでSMS",
+  "settingsTextsCaption": "ペアリングしたコンピューターがSMSを読めます。コンピューターが送ろうとするSMSは、ここであなたの許可を待ちます。",
+  "settingsTextsPermission": "アプリの設定でSuper ConnectifyにSMSを許可してください。ダイアログが出ない場合は、そこで ⋮ メニューを開き、先に「制限付き設定を許可」を選んでください。",
+  "ctlTextsOff": "このスマホのSuper ConnectifyではSMSがオフです",
+  "ctlTextNotAllowed": "送信されませんでした：スマホで許可されませんでした",
+  "smsAskTitle": "{name} がSMSを送ろうとしています",
+  "smsAskTo": "宛先：{to}",
+  "smsAskAlways": "{name} には今後確認しない",
+  "smsAskSend": "送信",
+  "smsAskDont": "送信しない",
+  "commonLocalNetwork": "ローカルネットワーク",
+  "@commonLocalNetwork": {
+    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
+  },
+  "controlDirect": "直接",
+  "controlMouse": "マウス",
+  "controlKeys": "キー",
+  "terminalCopy": "Copy",
+  "@terminalCopy": {
+    "description": "Context menu item to copy selected text from terminal"
+  },
+  "terminalPaste": "Paste",
+  "@terminalPaste": {
+    "description": "Context menu item to paste text into terminal"
+  },
   "homeScanQr": "QR コードを読み取る",
   "homePairByAddress": "アドレスでペアリング"
 }

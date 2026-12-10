@@ -122,6 +122,10 @@ class AppLocalizationsMg extends AppLocalizations {
       'Maty ao amin\'i Super Connectify amin\'ity finday ity ny fitadiavana toerana';
 
   @override
+  String get ctlTextsOff =>
+      'Maty ny SMS ao amin\'i Super Connectify amin\'ity finday ity';
+
+  @override
   String get ctlYourComputer => 'ny solosainao';
 
   @override
@@ -1069,9 +1073,6 @@ class AppLocalizationsMg extends AppLocalizations {
   String get commonSameWifi => 'Wi-Fi iray ihany';
 
   @override
-  String get commonLocalNetwork => 'Tambajotra eo an-toerana';
-
-  @override
   String get commonConnectedByUsb => 'Mifandray amin\'ny USB';
 
   @override
@@ -1284,6 +1285,17 @@ class AppLocalizationsMg extends AppLocalizations {
   @override
   String get settingsLocatePermission =>
       'Mila alalana hahafantatra ny toerana i Super Connectify amin\'ity.';
+
+  @override
+  String get settingsTexts => 'SMS amin\'ny solosaina';
+
+  @override
+  String get settingsTextsCaption =>
+      'Afaka mamaky ny SMS-nao ny solosaina mifandray. Ny SMS tian\'ny iray halefa dia miandry ny fanekenao eto.';
+
+  @override
+  String get settingsTextsPermission =>
+      'Avelao ny SMS ho an\'i Super Connectify ao amin\'ny fikirakiran\'ny app. Raha tsy misy fanontaniana ataon\'i Android, sokafy ny menio ⋮ ary safidio aloha ny Avelao ny fikirakirana voafetra.';
 
   @override
   String get settingsPhotoFolder => 'Lahatahiry sary';
@@ -1935,15 +1947,6 @@ class AppLocalizationsMg extends AppLocalizations {
   String get displayChooseScreen => 'Hifidy efijery';
 
   @override
-  String get controlDirect => 'Mivantana';
-
-  @override
-  String get controlMouse => 'Tovo';
-
-  @override
-  String get controlKeys => 'Fanalahidy';
-
-  @override
   String displayChooseOn(String name) {
     return 'Fidio ny efijery ao amin\'i $name…';
   }
@@ -1952,18 +1955,6 @@ class AppLocalizationsMg extends AppLocalizations {
   String terminalTabClosed(String title) {
     return 'Nikatona “$title”';
   }
-
-  @override
-  String get terminalCopy => 'Copy';
-
-  @override
-  String get terminalPaste => 'Paste';
-
-  @override
-  String get terminalCopyOnSelect => 'Copy on selection';
-
-  @override
-  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String terminalTabEnded(String title, String name) {
@@ -3550,6 +3541,96 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get deckGridSmaller => 'Bokotra kely kokoa';
+
+  @override
+  String get homeQuickMore => 'Bebe kokoa';
+
+  @override
+  String get deckGauges => 'Ny solosaina izao';
+
+  @override
+  String get deckStatCpu => 'CPU';
+
+  @override
+  String get deckStatRam => 'Fitadidiana';
+
+  @override
+  String get deckStatSwap => 'Swap';
+
+  @override
+  String get deckStatDisk => 'Kapila';
+
+  @override
+  String get deckStatBattery => 'Batery';
+
+  @override
+  String get deckStatTemp => 'Hafanana';
+
+  @override
+  String get deckStatDown => 'Midina';
+
+  @override
+  String get deckStatUp => 'Miakatra';
+
+  @override
+  String get deckStatUptime => 'Nandeha hatramin\'ny';
+
+  @override
+  String get deckThemeFluoro => 'Fluoro';
+
+  @override
+  String get deckThemePads => 'Pads';
+
+  @override
+  String get deckThemeCrystal => 'Kristaly';
+
+  @override
+  String get ctlTextNotAllowed => 'Tsy lasa: tsy navelan\'ny finday';
+
+  @override
+  String smsAskTitle(String name) {
+    return 'Te handefa SMS i $name';
+  }
+
+  @override
+  String smsAskTo(String to) {
+    return 'Ho an\'i $to';
+  }
+
+  @override
+  String smsAskAlways(String name) {
+    return 'Aza manontany intsony ho an\'i $name';
+  }
+
+  @override
+  String get smsAskSend => 'Alefa';
+
+  @override
+  String get smsAskDont => 'Aza alefa';
+
+  @override
+  String get commonLocalNetwork => 'Tambajotra eo an-toerana';
+
+  @override
+  String get controlDirect => 'Mivantana';
+
+  @override
+  String get controlMouse => 'Tovo';
+
+  @override
+  String get controlKeys => 'Fanalahidy';
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
+
+  @override
+  String get terminalCopyOnSelect => 'Copy on selection';
+
+  @override
+  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String get deviceControlNoOverlayPermission =>

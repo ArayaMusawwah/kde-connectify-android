@@ -283,10 +283,6 @@
   "commonUsbCable": "Cavo USB",
   "commonAwayFromHome": "Fuori casa",
   "commonSameWifi": "Stessa Wi-Fi",
-  "commonLocalNetwork": "Rete locale",
-  "@commonLocalNetwork": {
-    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
-  },
   "commonConnectedByUsb": "Connesso via USB",
   "commonConnectedAway": "Connesso fuori casa",
   "commonBattery": "Batteria al {level} percento",
@@ -521,19 +517,8 @@
   "displayControlHint": "Schermo di {name} · tocca per cliccare · torna indietro per interrompere",
   "displayWatchHint": "Schermo di {name} · torna indietro per interrompere",
   "displayChooseScreen": "Scegli schermo",
-  "controlDirect": "Diretto",
-  "controlMouse": "Mouse",
-  "controlKeys": "Tasti",
   "displayChooseOn": "Scegli lo schermo su {name}…",
   "terminalTabClosed": "“{title}” chiuso",
-  "terminalCopy": "Copy",
-  "@terminalCopy": {
-    "description": "Context menu item to copy selected text from terminal"
-  },
-  "terminalPaste": "Paste",
-  "@terminalPaste": {
-    "description": "Context menu item to paste text into terminal"
-  },
   "terminalTabEnded": "“{title}” terminato su {name}",
   "terminalCloseTitle": "Chiudere questo terminale?",
   "terminalCloseDetail": "La shell termina su {name}, insieme a tutto ciò che vi è ancora in esecuzione. Per tornarci più tardi, lasciala invece in esecuzione.",
@@ -968,6 +953,45 @@
   "deckGridRows": "{count, plural, =1{1 riga} other{{count} righe}}",
   "deckGridBigger": "Riquadri più grandi",
   "deckGridSmaller": "Riquadri più piccoli",
+  "homeQuickMore": "Altro",
+  "deckGauges": "Il computer ora",
+  "deckStatCpu": "CPU",
+  "deckStatRam": "Memoria",
+  "deckStatSwap": "Swap",
+  "deckStatDisk": "Disco",
+  "deckStatBattery": "Batteria",
+  "deckStatTemp": "Temperatura",
+  "deckStatDown": "Download",
+  "deckStatUp": "Upload",
+  "deckStatUptime": "Acceso da",
+  "deckThemeFluoro": "Fluoro",
+  "deckThemePads": "Pad",
+  "deckThemeCrystal": "Cristallo",
+  "settingsTexts": "SMS sui computer",
+  "settingsTextsCaption": "I computer associati possono leggere i tuoi SMS. Un SMS che uno vuole inviare aspetta qui il tuo sì.",
+  "settingsTextsPermission": "Consenti gli SMS per Super Connectify nelle impostazioni dell'app. Se Android non mostra alcuna richiesta, apri lì il menu ⋮ e scegli prima Consenti impostazioni con restrizioni.",
+  "ctlTextsOff": "Gli SMS sono disattivati in Super Connectify su questo telefono",
+  "ctlTextNotAllowed": "Non inviato: il telefono non l'ha consentito",
+  "smsAskTitle": "{name} vuole inviare un SMS",
+  "smsAskTo": "A {to}",
+  "smsAskAlways": "Non chiedere più per {name}",
+  "smsAskSend": "Invia",
+  "smsAskDont": "Non inviare",
+  "commonLocalNetwork": "Rete locale",
+  "@commonLocalNetwork": {
+    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
+  },
+  "controlDirect": "Diretto",
+  "controlMouse": "Mouse",
+  "controlKeys": "Tasti",
+  "terminalCopy": "Copy",
+  "@terminalCopy": {
+    "description": "Context menu item to copy selected text from terminal"
+  },
+  "terminalPaste": "Paste",
+  "@terminalPaste": {
+    "description": "Context menu item to paste text into terminal"
+  },
   "homeScanQr": "Scansiona codice QR",
   "homePairByAddress": "Associa tramite indirizzo"
 }

@@ -3,6 +3,7 @@
 /// bridge can map onto them one to one.
 library;
 
+import 'dart:async';
 import 'dart:typed_data';
 
 import '../ui/l10n.dart';
@@ -713,9 +714,13 @@ class DeckAction {
     required this.kind,
     this.group = '',
     this.confirm,
+    this.icon,
   });
   final String id;
   final String name;
+
+  /// Picked on the computer for one of its user's commands (§4.26).
+  final String? icon;
   final DeckKind kind;
   final String group;
 
@@ -769,6 +774,35 @@ class DeckLayoutReceived extends LinksyEvent {
   const DeckLayoutReceived({required this.from, required this.layouts});
   final DeviceInfo from;
   final Map<String, Object?> layouts;
+}
+
+/// The gauges its deck's tiles show, every two seconds while it's open
+/// (§4.28): all of them each time.
+class DeckStatsReceived extends LinksyEvent {
+  const DeckStatsReceived({required this.from, required this.stats});
+  final DeviceInfo from;
+  final List<DeckState> stats;
+}
+
+/// A computer didn't keep the layouts sent (§4.26): [code] is `stale`,
+/// `invalid` or `too_big`.
+class DeckLayoutRefused extends LinksyEvent {
+  const DeckLayoutRefused({
+    required this.from,
+    required this.code,
+    required this.reason,
+  });
+  final DeviceInfo from;
+  final String code;
+  final String reason;
+}
+
+/// A theme being made on a computer, to show on the deck now and keep
+/// nothing of; null: back to the layout's (§4.26).
+class DeckThemeDraft extends LinksyEvent {
+  const DeckThemeDraft({required this.from, required this.theme});
+  final DeviceInfo from;
+  final Map<String, Object?>? theme;
 }
 
 /// A computer answers one of this phone's notifications it shows (§4.5):
@@ -877,6 +911,51 @@ class TurnOnRequested extends LinksyEvent {
 class LocateRequested extends LinksyEvent {
   const LocateRequested(this.from);
   final DeviceInfo from;
+}
+
+/// A computer asks for this phone's text conversations (§4.5).
+class SmsListThreadsRequested extends LinksyEvent {
+  const SmsListThreadsRequested({required this.from, required this.limit});
+  final DeviceInfo from;
+  final int limit;
+}
+
+/// A computer asks for one conversation's messages, newest first.
+class SmsListMessagesRequested extends LinksyEvent {
+  const SmsListMessagesRequested({
+    required this.from,
+    required this.thread,
+    required this.beforeMs,
+    required this.limit,
+  });
+  final DeviceInfo from;
+  final String thread;
+  final int? beforeMs;
+  final int limit;
+}
+
+/// A computer asks this phone to send a text.
+class SmsSendRequested extends LinksyEvent {
+  const SmsSendRequested({
+    required this.from,
+    required this.clientId,
+    required this.to,
+    required this.text,
+  });
+  final DeviceInfo from;
+  final String clientId;
+  final List<String> to;
+  final String text;
+}
+
+/// A text a computer asked this phone to send, waiting for the user's yes
+/// (asked in the app, from LinksyController).
+class SmsAsk extends LinksyEvent {
+  SmsAsk(this.request);
+  final SmsSendRequested request;
+
+  /// Whether to send it.
+  final answer = Completer<bool>();
 }
 
 /// A computer wants this phone's clipboard as it changes, or no longer.

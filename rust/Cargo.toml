@@ -10,7 +10,7 @@ crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
 flutter_rust_bridge = "=2.13.0"
-# The protocol lives in linksy-desktop; use local path for KDE Connectify.
+# The protocol lives in linksy-desktop; use local path for Super Connectify.
 linksy-core = { path = "../../Project KDE Connectify/3rdparty/linksy-desktop/crates/linksy-core" }
 log = "0.4"
 serde = "1.0.229"

@@ -283,10 +283,6 @@
   "commonUsbCable": "USB 数据线",
   "commonAwayFromHome": "离家时",
   "commonSameWifi": "同一 Wi-Fi",
-  "commonLocalNetwork": "本地网络",
-  "@commonLocalNetwork": {
-    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
-  },
   "commonConnectedByUsb": "已通过 USB 连接",
   "commonConnectedAway": "已远程连接",
   "commonBattery": "电量百分之 {level}",
@@ -521,19 +517,8 @@
   "displayControlHint": "{name} 的屏幕 · 触摸即可点击 · 返回即可停止",
   "displayWatchHint": "{name} 的屏幕 · 返回即可停止",
   "displayChooseScreen": "选择屏幕",
-  "controlDirect": "直接",
-  "controlMouse": "鼠标",
-  "controlKeys": "按键",
   "displayChooseOn": "请在 {name} 上选择屏幕…",
   "terminalTabClosed": "“{title}”已关闭",
-  "terminalCopy": "Copy",
-  "@terminalCopy": {
-    "description": "Context menu item to copy selected text from terminal"
-  },
-  "terminalPaste": "Paste",
-  "@terminalPaste": {
-    "description": "Context menu item to paste text into terminal"
-  },
   "terminalTabEnded": "“{title}”已在 {name} 上结束",
   "terminalCloseTitle": "关闭此终端？",
   "terminalCloseDetail": "Shell 会在 {name} 上结束，其中仍在运行的内容也会一并结束。如果之后还想回来，请改为保持运行。",
@@ -968,6 +953,45 @@
   "deckGridRows": "{count, plural, other{{count} 行}}",
   "deckGridBigger": "更大的按钮",
   "deckGridSmaller": "更小的按钮",
+  "homeQuickMore": "更多",
+  "deckGauges": "电脑现状",
+  "deckStatCpu": "CPU",
+  "deckStatRam": "内存",
+  "deckStatSwap": "交换空间",
+  "deckStatDisk": "磁盘",
+  "deckStatBattery": "电池",
+  "deckStatTemp": "温度",
+  "deckStatDown": "下载",
+  "deckStatUp": "上传",
+  "deckStatUptime": "运行时间",
+  "deckThemeFluoro": "荧光管",
+  "deckThemePads": "打击垫",
+  "deckThemeCrystal": "液晶",
+  "settingsTexts": "电脑上的短信",
+  "settingsTextsCaption": "已配对的电脑可以读取你的短信。电脑想发送的短信会在这里等你同意。",
+  "settingsTextsPermission": "请在应用设置中为 Super Connectify 允许短信权限。如果 Android 没有弹出对话框，请先在那里打开 ⋮ 菜单并选择“允许受限设置”。",
+  "ctlTextsOff": "这部手机上的 Super Connectify 已关闭短信",
+  "ctlTextNotAllowed": "未发送：手机没有允许",
+  "smsAskTitle": "{name} 想发送一条短信",
+  "smsAskTo": "发给 {to}",
+  "smsAskAlways": "以后不再询问 {name}",
+  "smsAskSend": "发送",
+  "smsAskDont": "不发送",
+  "commonLocalNetwork": "本地网络",
+  "@commonLocalNetwork": {
+    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
+  },
+  "controlDirect": "直接",
+  "controlMouse": "鼠标",
+  "controlKeys": "按键",
+  "terminalCopy": "Copy",
+  "@terminalCopy": {
+    "description": "Context menu item to copy selected text from terminal"
+  },
+  "terminalPaste": "Paste",
+  "@terminalPaste": {
+    "description": "Context menu item to paste text into terminal"
+  },
   "homeScanQr": "扫描二维码",
   "homePairByAddress": "改用地址配对"
 }

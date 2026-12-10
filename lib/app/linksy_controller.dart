@@ -10,6 +10,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 
 import '../core/deck.dart';
+import '../core/deck_copy.dart';
 import '../core/deck_layouts.dart';
 import '../core/linksy_node.dart';
 import '../core/core_json.dart';
@@ -160,6 +161,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
   final Map<String, (String, int, bool)> _imports = {};
   bool _importing = false;
   Timer? _importTimer;
+  StreamSubscription<({String thread, String message})>? _smsSub;
   StreamSubscription<String>? _callSub;
   StreamSubscription<Map<String, Object?>>? _noticeSub;
   StreamSubscription<(String, bool)>? _noticeGoneSub;
@@ -527,6 +529,8 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
     settings = await node.settings();
     notifyListeners();
     _batterySub = LinksyPlatform.batteryChanges.listen(_onBattery);
+    _smsSub = LinksyPlatform.smsReceived.listen(_onSmsReceived);
+    if (textable) unawaited(_announce());
     _callSub = LinksyPlatform.callStates.listen(_onCall);
     _noticeSub = LinksyPlatform.phoneNotifications.listen(_onPhoneNotification);
     _preflightSub = node.preflightCalls.listen(_onPreflight);
@@ -824,6 +828,10 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _watchMemory(idle: false);
+      // A computer's text waiting for a yes, from its notification.
+      for (final ask in [...smsAsks]) {
+        _showSmsAsk(ask);
+      }
       _importAll();
       unawaited(_sendCopied());
       unawaited(_readCamera());
@@ -911,6 +919,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
     maker = phone.maker;
     sdk = phone.sdk;
     _updateKeepAlive();
+    if (_disposed) return;
     notifyListeners();
     addListener(_shareTargets);
     _shareTargets();
@@ -1150,6 +1159,150 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
       status: refused == null ? ActivityStatus.done : ActivityStatus.declined,
       text: refused,
     );
+  }
+
+  // Texting from a computer (§4.5): the phone's own SMS database, behind a
+  // switch since it needs the SMS permissions (proof of concept build).
+
+  /// This is the "sms" build (it asks for the SMS permissions).
+  bool smsBuild = false;
+
+  bool get textable => smsBuild && prefs['sms'] == 'on';
+
+  Future<bool> setTextable(bool on) async {
+    if (on && !await LinksyPlatform.requestPermission('sms')) return false;
+    await _setPref('sms', on ? 'on' : null);
+    // Off forgets every computer that could send without asking.
+    if (!on) {
+      for (final key in [...prefs.keys]) {
+        if (key.startsWith('sms_allow.')) await _setPref(key, null);
+      }
+    }
+    await _announce();
+    notifyListeners();
+    return true;
+  }
+
+  /// [id] may send texts without the phone asking each time.
+  bool smsAllowed(String id) => prefs['sms_allow.$id'] == 'on';
+
+  /// Texts computers asked to send, waiting for the user's yes or no.
+  final smsAsks = <SmsAsk>[];
+
+  /// Shown already, in the app or as a notification.
+  final _smsShown = <SmsAsk>{};
+
+  /// Asks the user about [ask]: in the app when it's in front, else with a
+  /// notification that opens it. No answer in 50 s (the computer waits 60):
+  /// not sent.
+  Future<bool> _askToSend(SmsAsk ask) {
+    smsAsks.add(ask);
+    _showSmsAsk(ask);
+    Timer(const Duration(seconds: 50), () => answerSms(ask, send: false));
+    return ask.answer.future;
+  }
+
+  void _showSmsAsk(SmsAsk ask) {
+    if (!_smsShown.add(ask)) return;
+    if (_onScreen) {
+      _prompts.add(ask);
+    } else {
+      _smsShown.remove(ask);
+      LinksyPlatform.noticeArrived(
+        'sms.${ask.request.clientId}',
+        tr.smsAskTitle(ask.request.from.name),
+        ask.request.text,
+      );
+    }
+  }
+
+  /// The user's answer; [always]: this computer sends without asking from now on.
+  Future<void> answerSms(
+    SmsAsk ask, {
+    required bool send,
+    bool always = false,
+  }) async {
+    if (ask.answer.isCompleted) return;
+    smsAsks.remove(ask);
+    _smsShown.remove(ask);
+    if (send && always) {
+      await _setPref('sms_allow.${ask.request.from.id}', 'on');
+    }
+    ask.answer.complete(send);
+    notifyListeners();
+  }
+
+  Future<void> _onSmsThreads(DeviceInfo from, int limit) async {
+    final json = textable ? await LinksyPlatform.smsThreads(limit) : '[]';
+    await node.smsThreads(from.id, json).catchError((Object _) {});
+  }
+
+  Future<void> _onSmsMessages(
+    DeviceInfo from,
+    String thread,
+    int? beforeMs,
+    int limit,
+  ) async {
+    final r = textable
+        ? await LinksyPlatform.smsMessages(thread, beforeMs, limit)
+        : (messages: '[]', more: false);
+    await node
+        .smsMessages(from.id, thread, r.messages, more: r.more)
+        .catchError((Object _) {});
+  }
+
+  Future<void> _onSmsSend(
+    DeviceInfo from,
+    String clientId,
+    List<String> to,
+    String text,
+  ) async {
+    if (!textable) {
+      await node
+          .smsSent(from.id, clientId, ok: false, error: tr.ctlTextsOff)
+          .catchError((Object _) {});
+      return;
+    }
+    // The user says yes on the phone, unless they let this computer send freely.
+    final yes =
+        smsAllowed(from.id) ||
+        await _askToSend(
+          SmsAsk(
+            SmsSendRequested(
+              from: from,
+              clientId: clientId,
+              to: to,
+              text: text,
+            ),
+          ),
+        );
+    if (!yes) {
+      await node
+          .smsSent(from.id, clientId, ok: false, error: tr.ctlTextNotAllowed)
+          .catchError((Object _) {});
+      return;
+    }
+    final r = await LinksyPlatform.smsSend(to, text);
+    await node
+        .smsSent(from.id, clientId, ok: r.ok, error: r.error)
+        .catchError((Object _) {});
+    // The sent text also goes out as news, to every connected computer.
+    if (r.ok && r.thread != null && r.message != null) {
+      _pushSms(r.thread!, r.message!);
+    }
+  }
+
+  void _onSmsReceived(({String thread, String message}) sms) {
+    if (textable) _pushSms(sms.thread, sms.message);
+  }
+
+  void _pushSms(String thread, String message) {
+    // Every connected computer (their feature lists don't carry `sms`: it's the phone's).
+    for (final v in devices.where(
+      (v) => v.connected && v.trusted && v.device.kind != DeviceKind.phone,
+    )) {
+      node.smsMessage(v.device.id, thread, message).catchError((Object _) {});
+    }
   }
 
   // Away from home (§4.13).
@@ -1598,6 +1751,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
       'snap',
       'sound',
       'computer_notifications',
+      'sms',
     };
     return [
       ...node.info.features.where((f) => !changing.contains(f)),
@@ -1607,6 +1761,8 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
       // AudioPlaybackCapture is Android 10.
       if (sdk >= 29) 'sound',
       if (computerNotifications) 'computer_notifications',
+      // Only while it's on: a computer then asks for texts, and gets them.
+      if (textable) 'sms',
     ];
   }
 
@@ -2672,6 +2828,11 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
         media.remove(id);
         volume.remove(id);
         commands.remove(id);
+        deckStats.remove(id);
+        deckDrafts.remove(id);
+        _deckVersion.remove(id);
+        _deckTried.remove(id);
+        _deckStrict.remove(id);
         _showMediaNotice();
         _toldPicture.remove(id);
         _clipWatching.remove(id);
@@ -2710,6 +2871,22 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
         _plugged[from.id] = phones;
         unawaited(_readUsbHost());
         notifyListeners();
+      case SmsListThreadsRequested(:final from, :final limit):
+        _onSmsThreads(from, limit);
+      case SmsListMessagesRequested(
+        :final from,
+        :final thread,
+        :final beforeMs,
+        :final limit,
+      ):
+        _onSmsMessages(from, thread, beforeMs, limit);
+      case SmsSendRequested(
+        :final from,
+        :final clientId,
+        :final to,
+        :final text,
+      ):
+        _onSmsSend(from, clientId, to, text);
       case ClipboardFileReceived(:final from, :final path):
         _onClipboardFile(from, path);
       case ClipboardWatchChanged():
@@ -2840,7 +3017,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
         LinksyPlatform.dismissNotification(key);
       case InboxHistoryRequested():
         _answerHistory(e);
-      case LocationReceived() || AppInstalled():
+      case LocationReceived() || AppInstalled() || SmsAsk():
         // Shown from the prompts.
         break;
       case TurnOnRequested():
@@ -2848,6 +3025,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
       case DeckActionsReceived(:final from, :final actions):
         deckActions[from.id] = actions;
         _deckFirstLayout(from.id, actions);
+        _syncDeck(from.id);
         notifyListeners();
       case DeckStateReceived(:final from, :final states):
         final now = deckStates.putIfAbsent(from.id, () => {});
@@ -2857,6 +3035,14 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
         notifyListeners();
       case DeckLayoutReceived(:final from, :final layouts):
         _onDeckLayouts(from.id, layouts);
+      case DeckStatsReceived(:final from, :final stats):
+        deckStats[from.id] = {for (final st in stats) st.id: st};
+        notifyListeners();
+      case DeckLayoutRefused(:final from, :final code, :final reason):
+        _onDeckRefused(from, code, reason);
+      case DeckThemeDraft(:final from, :final theme):
+        deckDrafts[from.id] = DeckThemeDef.parse(theme);
+        notifyListeners();
       // Turned off here since: nothing to answer.
       case NotificationReplyRequested() ||
           NotificationActionRequested() ||
@@ -3405,6 +3591,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> saveDeckHere(String id, DeckLayouts layouts) async {
     _laidHere[id] = layouts;
     notifyListeners();
+    _syncDeck(id);
     final file = _deckHereFile(id);
     if (file == null) return;
     try {
@@ -3419,6 +3606,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> dropDeckHere(String id) async {
     _laidHere[id] = null;
     notifyListeners();
+    _syncDeck(id);
     await _deckHereFile(id)?.delete().catchError((Object _) => File(''));
   }
 
@@ -3426,34 +3614,147 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
   /// it sent, kept on the phone; none until it sends some.
   DeckLayouts? deckLayouts(String id) {
     if (_deckHere(id) case final here?) return here;
-    if (_laid.containsKey(id)) return _laid[id];
-    String? saved;
-    try {
-      saved = _deckFile(id)?.readAsStringSync();
-    } on FileSystemException {
-      saved = null;
-    }
-    return _laid[id] = DeckLayouts.decode(saved);
+    final made = _madeThere(id);
+    // One nobody saved (version 0: the computer's own first one) is a new
+    // deck, and a new deck is Dot Matrix.
+    if (made == null || made.version > 0) return made;
+    return made.copyWith(
+      layouts: [
+        for (final l in made.layouts) l.copyWith(theme: DeckTheme.dots),
+      ],
+    );
   }
 
   File? _deckFile(String id) =>
       _decks == null ? null : File('${_decks.path}/$id.json');
 
-  /// Each set the computer sends is its current one: shown, and kept.
+  /// Each set the computer sends is its current one: shown, and kept. But
+  /// this phone's own copy coming back (see [_syncDeck]) only brings its
+  /// version and the computer's themes: what the computer had made stays, to
+  /// go back to.
   void _onDeckLayouts(String id, Map<String, Object?> json) {
     final layouts = DeckLayouts.parse(json);
     if (layouts == null) return;
-    _laid[id] = layouts;
+    _deckVersion[id] = layouts.version;
+    final content = deckContent(layouts);
+    _deckThere[id] = content;
+    deckDrafts.remove(id);
+    final made = _madeThere(id);
+    _laid[id] = made != null && _copiesOf(id).contains(content)
+        ? made.copyWith(themes: layouts.themes)
+        : layouts;
     notifyListeners();
-    final file = _deckFile(id);
+    _write(_deckFile(id), jsonEncode(_laid[id]!.toJson()));
+    _syncDeck(id);
+  }
+
+  /// What the computer had made, kept from before.
+  DeckLayouts? _madeThere(String id) {
+    if (!_laid.containsKey(id)) {
+      _laid[id] = DeckLayouts.decode(_read(_deckFile(id)));
+    }
+    return _laid[id];
+  }
+
+  String? _read(File? file) {
+    try {
+      return file?.readAsStringSync();
+    } on FileSystemException {
+      return null;
+    }
+  }
+
+  Future<void> _write(File? file, String text) async {
     if (file == null) return;
-    file.parent
-        .create(recursive: true)
-        .then((_) => file.writeAsString(jsonEncode(json)))
-        .catchError((Object e) {
-          log.add('Deck layouts not kept: $e');
-          return file;
-        });
+    try {
+      await file.parent.create(recursive: true);
+      await file.writeAsString(text);
+    } on FileSystemException catch (e) {
+      log.add('Deck not kept: $e');
+    }
+  }
+
+  // The phone's deck on the computer (§4.26).
+
+  /// The gauges each computer's deck shows, by `stat.<metric>` (§4.28).
+  final deckStats = <String, Map<String, DeckState>>{};
+
+  /// A theme a computer shows on the deck while it's being made.
+  final deckDrafts = <String, DeckThemeDef?>{};
+
+  /// The custom themes [id] has.
+  List<DeckThemeDef> deckThemes(String id) =>
+      _madeThere(id)?.themes ?? const [];
+
+  /// What the computer has now: its version, and its content.
+  final _deckVersion = <String, int>{};
+  final _deckThere = <String, String>{};
+
+  /// The copy last sent, until it's answered: never the same one twice on a
+  /// version.
+  final _deckTried = <String, (int, String)>{};
+
+  /// Computers that refused tiles of actions they don't offer this phone.
+  final _deckStrict = <String>{};
+
+  /// The last copies sent from this phone, kept between runs: one of them
+  /// coming back is this phone's, not something made on the computer.
+  final _deckCopies = <String, List<String>>{};
+
+  File? _deckCopyFile(String id) =>
+      _decks == null ? null : File('${_decks.path}/$id.copy.json');
+
+  List<String> _copiesOf(String id) => _deckCopies[id] ??= [
+    for (final line in (_read(_deckCopyFile(id)) ?? '').split('\n'))
+      if (line.isNotEmpty) line,
+  ];
+
+  /// Gives a computer that keeps decks a copy of the one laid out here, as
+  /// far as it takes it, once its own version is known. Back to what the
+  /// computer had made: that again.
+  void _syncDeck(String id) {
+    final version = _deckVersion[id];
+    final actions = deckActions[id];
+    if (version == null || actions == null) return;
+    if (!(device(id)?.device.features.contains('deck_layout_save') ?? false)) {
+      return;
+    }
+    final here = _deckHere(id);
+    final deck = here ?? (_copiesOf(id).isEmpty ? null : _madeThere(id));
+    if (deck == null) return;
+    final copy = deckForComputer(
+      deck,
+      actions: _deckStrict.contains(id)
+          ? {for (final a in actions) a.id}
+          : null,
+      themes: {for (final t in deckThemes(id)) t.id},
+    ).copyWith(version: version);
+    final content = deckContent(copy);
+    if (content == _deckThere[id]) {
+      // Back as the computer made it: no longer this phone's.
+      if (here == null) {
+        _deckCopies[id] = [];
+        _deckCopyFile(id)?.delete().catchError((Object _) => File(''));
+      }
+      return;
+    }
+    if (_deckTried[id] == (version, content)) return;
+    _deckTried[id] = (version, content);
+    final copies = _deckCopies[id] = [
+      content,
+      ..._copiesOf(id).where((c) => c != content).take(2),
+    ];
+    _write(_deckCopyFile(id), copies.join('\n'));
+    node.deckLayoutSave(id, version, copy.toJson()).catchError((Object e) {
+      _deckTried.remove(id);
+      log.add('Deck not sent to ${_who(id)}: $e');
+    });
+  }
+
+  void _onDeckRefused(DeviceInfo from, String code, String reason) {
+    log.add('Deck not kept by ${from.name}: $code $reason');
+    // Stale: its current deck follows, and the copy goes again on that.
+    if (code == 'invalid' && _deckStrict.add(from.id)) _syncDeck(from.id);
   }
 
   /// The theme picked on the phone for [layout] on [id], drawn instead of
@@ -3467,6 +3768,11 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> _forgetDeck(String id) async {
     _laid.remove(id);
     _laidHere.remove(id);
+    _deckCopies.remove(id);
+    _deckVersion.remove(id);
+    _deckThere.remove(id);
+    _deckTried.remove(id);
+    await _deckCopyFile(id)?.delete().catchError((Object _) => File(''));
     await _deckHereFile(id)?.delete().catchError((Object _) => File(''));
     _phoneDecks.remove(id);
     await _deckFile(id)?.delete().catchError((Object _) => File(''));
@@ -3489,8 +3795,11 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   /// …and stopped: it stops sending.
-  Future<void> closeDeck(String id) =>
-      node.deckOpen(id, open: false).catchError((Object _) {});
+  Future<void> closeDeck(String id) {
+    deckStats.remove(id);
+    deckDrafts.remove(id);
+    return node.deckOpen(id, open: false).catchError((Object _) {});
+  }
 
   final _slid = <String, double>{};
   final _sliding = <String, Timer>{};
@@ -3743,8 +4052,11 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
+  bool _disposed = false;
+
   @override
   void dispose() {
+    _disposed = true;
     _memoryTimer?.cancel();
     for (final w in _interrupted.values) {
       w.timer.cancel();
@@ -3759,6 +4071,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
     }
     _sub?.cancel();
     _batterySub?.cancel();
+    _smsSub?.cancel();
     _callSub?.cancel();
     _noticeSub?.cancel();
     _preflightSub?.cancel();

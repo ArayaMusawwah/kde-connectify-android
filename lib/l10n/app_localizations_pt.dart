@@ -123,6 +123,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'A localização está desativada no Super Connectify deste celular';
 
   @override
+  String get ctlTextsOff =>
+      'O SMS está desativado no Super Connectify neste telefone';
+
+  @override
   String get ctlYourComputer => 'seu computador';
 
   @override
@@ -1065,9 +1069,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commonSameWifi => 'Mesmo Wi-Fi';
 
   @override
-  String get commonLocalNetwork => 'Rede local';
-
-  @override
   String get commonConnectedByUsb => 'Conectado por USB';
 
   @override
@@ -1282,6 +1283,17 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsLocatePermission =>
       'O Super Connectify precisa da permissão de localização para isso.';
+
+  @override
+  String get settingsTexts => 'SMS nos computadores';
+
+  @override
+  String get settingsTextsCaption =>
+      'Computadores pareados podem ler seus SMS. Um SMS que um deles quiser enviar espera seu sim aqui.';
+
+  @override
+  String get settingsTextsPermission =>
+      'Permita SMS para o Super Connectify nas configurações do app. Se o Android não mostrar nenhum pedido, abra o menu ⋮ e escolha primeiro Permitir configurações restritas.';
 
   @override
   String get settingsPhotoFolder => 'Pasta de fotos';
@@ -1927,15 +1939,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get displayChooseScreen => 'Escolher tela';
 
   @override
-  String get controlDirect => 'Direto';
-
-  @override
-  String get controlMouse => 'Mouse';
-
-  @override
-  String get controlKeys => 'Teclas';
-
-  @override
   String displayChooseOn(String name) {
     return 'Escolha a tela em $name…';
   }
@@ -1944,18 +1947,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '“$title” fechado';
   }
-
-  @override
-  String get terminalCopy => 'Copy';
-
-  @override
-  String get terminalPaste => 'Paste';
-
-  @override
-  String get terminalCopyOnSelect => 'Copy on selection';
-
-  @override
-  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String terminalTabEnded(String title, String name) {
@@ -3537,6 +3528,96 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deckGridSmaller => 'Blocos menores';
+
+  @override
+  String get homeQuickMore => 'Mais';
+
+  @override
+  String get deckGauges => 'O computador agora';
+
+  @override
+  String get deckStatCpu => 'CPU';
+
+  @override
+  String get deckStatRam => 'Memória';
+
+  @override
+  String get deckStatSwap => 'Swap';
+
+  @override
+  String get deckStatDisk => 'Disco';
+
+  @override
+  String get deckStatBattery => 'Bateria';
+
+  @override
+  String get deckStatTemp => 'Temperatura';
+
+  @override
+  String get deckStatDown => 'Download';
+
+  @override
+  String get deckStatUp => 'Upload';
+
+  @override
+  String get deckStatUptime => 'Ligado há';
+
+  @override
+  String get deckThemeFluoro => 'Fluoro';
+
+  @override
+  String get deckThemePads => 'Pads';
+
+  @override
+  String get deckThemeCrystal => 'Cristal';
+
+  @override
+  String get ctlTextNotAllowed => 'Não enviado: o telefone não permitiu';
+
+  @override
+  String smsAskTitle(String name) {
+    return '$name quer enviar um SMS';
+  }
+
+  @override
+  String smsAskTo(String to) {
+    return 'Para $to';
+  }
+
+  @override
+  String smsAskAlways(String name) {
+    return 'Não perguntar de novo para $name';
+  }
+
+  @override
+  String get smsAskSend => 'Enviar';
+
+  @override
+  String get smsAskDont => 'Não enviar';
+
+  @override
+  String get commonLocalNetwork => 'Rede local';
+
+  @override
+  String get controlDirect => 'Direto';
+
+  @override
+  String get controlMouse => 'Mouse';
+
+  @override
+  String get controlKeys => 'Teclas';
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
+
+  @override
+  String get terminalCopyOnSelect => 'Copy on selection';
+
+  @override
+  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String get deviceControlNoOverlayPermission =>

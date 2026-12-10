@@ -306,6 +306,22 @@ LinksyEvent? eventFromJson(Json j) {
       id: j['id'] as String,
       reason: j['reason'] as String?,
     ),
+    'sms_list_threads' => SmsListThreadsRequested(
+      from: device('from'),
+      limit: _int(j['limit']),
+    ),
+    'sms_list_messages' => SmsListMessagesRequested(
+      from: device('from'),
+      thread: j['thread'] as String? ?? '',
+      beforeMs: (j['before_ms'] as num?)?.toInt(),
+      limit: _int(j['limit']),
+    ),
+    'sms_send' => SmsSendRequested(
+      from: device('from'),
+      clientId: j['client_id'] as String? ?? '',
+      to: (j['to'] as List? ?? const []).cast<String>(),
+      text: j['text'] as String? ?? '',
+    ),
     'clipboard_watch' => ClipboardWatchChanged(
       from: device('from'),
       on: j['on'] as bool? ?? false,
@@ -331,20 +347,26 @@ LinksyEvent? eventFromJson(Json j) {
             kind: DeckKind.parse(a['kind'] as String?),
             group: a['group'] as String? ?? '',
             confirm: a['confirm'] as String?,
+            icon: a['icon'] as String?,
           ),
       ],
     ),
     'deck_state' => DeckStateReceived(
       from: device('from'),
-      states: [
-        for (final d in (j['states'] as List? ?? const []).cast<Json>())
-          DeckState(
-            id: d['id'] as String,
-            on: d['on'] as bool?,
-            value: (d['value'] as num?)?.toDouble(),
-            text: d['text'] as String?,
-          ),
-      ],
+      states: _deckStates(j['states']),
+    ),
+    'deck_stats' => DeckStatsReceived(
+      from: device('from'),
+      stats: _deckStates(j['stats']),
+    ),
+    'deck_layout_refused' => DeckLayoutRefused(
+      from: device('from'),
+      code: j['code'] as String? ?? '',
+      reason: j['reason'] as String? ?? '',
+    ),
+    'deck_theme_draft' => DeckThemeDraft(
+      from: device('from'),
+      theme: j['theme'] as Json?,
     ),
     'deck_layout' => DeckLayoutReceived(
       from: device('from'),
@@ -353,3 +375,13 @@ LinksyEvent? eventFromJson(Json j) {
     _ => null,
   };
 }
+
+List<DeckState> _deckStates(Object? list) => [
+  for (final d in (list as List? ?? const []).cast<Json>())
+    DeckState(
+      id: d['id'] as String,
+      on: d['on'] as bool?,
+      value: (d['value'] as num?)?.toDouble(),
+      text: d['text'] as String?,
+    ),
+];

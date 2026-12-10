@@ -177,6 +177,14 @@ abstract interface class LinksyNode {
   /// Runs one of [id]'s deck actions: a tap, or a slider's [value] (0 to 1).
   Future<void> deckRun(String id, String action, {double? value});
 
+  /// The deck's [layouts] for a computer that keeps them (§4.26), made on its
+  /// version [base]: answered by its `deck_layout`, or a refusal.
+  Future<void> deckLayoutSave(
+    String id,
+    int base,
+    Map<String, Object?> layouts,
+  );
+
   /// A step of a direct link this phone hosts, to [id] (docs/protocol.md
   /// §4.17): `{'type': 'invite', 'address': ...}`, `connecting`, `up` with
   /// `ip` and `port`, or `end` with a `reason`.
@@ -256,6 +264,29 @@ abstract interface class LinksyNode {
 
   /// Answers a locate request with why not.
   Future<void> refuseLocation(String id, String reason);
+
+  /// Answers a texts request with the conversations (a JSON array of
+  /// `SmsThread`), newest first.
+  Future<void> smsThreads(String id, String threadsJson);
+
+  /// Answers a conversation request (a JSON array of `SmsMessage`, newest first).
+  Future<void> smsMessages(
+    String id,
+    String thread,
+    String messagesJson, {
+    required bool more,
+  });
+
+  /// Pushes one text that came in or went out (a JSON `SmsMessage`).
+  Future<void> smsMessage(String id, String thread, String messageJson);
+
+  /// Answers a send request with how it went.
+  Future<void> smsSent(
+    String id,
+    String clientId, {
+    required bool ok,
+    String? error,
+  });
 
   /// Allow everything from away for [id] (screens, files, camera…).
   Future<void> setAwayAll(String id, {required bool on});

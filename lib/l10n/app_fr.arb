@@ -283,10 +283,6 @@
   "commonUsbCable": "Câble USB",
   "commonAwayFromHome": "Hors de chez vous",
   "commonSameWifi": "Même Wi-Fi",
-  "commonLocalNetwork": "Réseau local",
-  "@commonLocalNetwork": {
-    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
-  },
   "commonConnectedByUsb": "Connecté par USB",
   "commonConnectedAway": "Connecté à distance",
   "commonBattery": "Batterie à {level} pour cent",
@@ -521,19 +517,8 @@
   "displayControlHint": "Écran de {name} · touchez pour cliquer · revenez en arrière pour arrêter",
   "displayWatchHint": "Écran de {name} · revenez en arrière pour arrêter",
   "displayChooseScreen": "Choisir l’écran",
-  "controlDirect": "Direct",
-  "controlMouse": "Souris",
-  "controlKeys": "Touches",
   "displayChooseOn": "Choisissez l’écran sur {name}…",
   "terminalTabClosed": "« {title} » fermé",
-  "terminalCopy": "Copy",
-  "@terminalCopy": {
-    "description": "Context menu item to copy selected text from terminal"
-  },
-  "terminalPaste": "Paste",
-  "@terminalPaste": {
-    "description": "Context menu item to paste text into terminal"
-  },
   "terminalTabEnded": "« {title} » s’est terminé sur {name}",
   "terminalCloseTitle": "Fermer ce terminal ?",
   "terminalCloseDetail": "Le shell se termine sur {name}, avec tout ce qui y tourne encore. Pour y revenir plus tard, laissez-le plutôt tourner.",
@@ -968,6 +953,45 @@
   "deckGridRows": "{count, plural, =1{1 ligne} other{{count} lignes}}",
   "deckGridBigger": "Tuiles plus grandes",
   "deckGridSmaller": "Tuiles plus petites",
+  "homeQuickMore": "Plus",
+  "deckGauges": "L'ordinateur maintenant",
+  "deckStatCpu": "Processeur",
+  "deckStatRam": "Mémoire",
+  "deckStatSwap": "Swap",
+  "deckStatDisk": "Disque",
+  "deckStatBattery": "Batterie",
+  "deckStatTemp": "Température",
+  "deckStatDown": "Réception",
+  "deckStatUp": "Envoi",
+  "deckStatUptime": "Allumé depuis",
+  "deckThemeFluoro": "Fluo",
+  "deckThemePads": "Pads",
+  "deckThemeCrystal": "Cristal",
+  "settingsTexts": "SMS sur les ordinateurs",
+  "settingsTextsCaption": "Les ordinateurs associés peuvent lire vos SMS. Un SMS qu'ils veulent envoyer attend votre accord ici.",
+  "settingsTextsPermission": "Autorisez les SMS pour Super Connectify dans les paramètres de l'application. Si Android n'affiche aucune demande, ouvrez le menu ⋮ et choisissez d'abord Autoriser les paramètres restreints.",
+  "ctlTextsOff": "Les SMS sont désactivés dans Super Connectify sur ce téléphone",
+  "ctlTextNotAllowed": "Non envoyé : le téléphone ne l'a pas autorisé",
+  "smsAskTitle": "{name} veut envoyer un SMS",
+  "smsAskTo": "À {to}",
+  "smsAskAlways": "Ne plus demander pour {name}",
+  "smsAskSend": "Envoyer",
+  "smsAskDont": "Ne pas envoyer",
+  "commonLocalNetwork": "Réseau local",
+  "@commonLocalNetwork": {
+    "description": "Connection status label when the device is reachable on the local network, such as over a phone hotspot."
+  },
+  "controlDirect": "Direct",
+  "controlMouse": "Souris",
+  "controlKeys": "Touches",
+  "terminalCopy": "Copy",
+  "@terminalCopy": {
+    "description": "Context menu item to copy selected text from terminal"
+  },
+  "terminalPaste": "Paste",
+  "@terminalPaste": {
+    "description": "Context menu item to paste text into terminal"
+  },
   "homeScanQr": "Scanner le QR code",
   "homePairByAddress": "Associer plutôt par adresse"
 }

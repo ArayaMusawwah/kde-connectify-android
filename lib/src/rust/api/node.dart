@@ -42,6 +42,14 @@ abstract class LinksyNode implements RustOpaqueInterface {
   /// Connect over the internet now (away from home).
   Future<void> connectAway({required String id});
 
+  /// The layouts this phone made, for a computer that keeps them (§4.26): `layouts_json`
+  /// as the protocol has them, edited on its version `base_version`.
+  Future<void> deckLayoutSave({
+    required String id,
+    required PlatformInt64 baseVersion,
+    required String layoutsJson,
+  });
+
   /// This phone's deck for that computer shows (`open`) or stopped (§4.19).
   Future<void> deckOpen({required String id, required bool open});
 
@@ -356,6 +364,32 @@ abstract class LinksyNode implements RustOpaqueInterface {
   void shareFiles({required bool on_});
 
   Future<void> shutdown();
+
+  /// Pushes one message that came in or went out. `message_json`: an `SmsMessage`.
+  Future<void> smsMessage({
+    required String id,
+    required String thread,
+    required String messageJson,
+  });
+
+  /// Answers `sms_list_messages`. `messages_json`: a JSON array of `SmsMessage`, newest first.
+  Future<void> smsMessages({
+    required String id,
+    required String thread,
+    required String messagesJson,
+    required bool more,
+  });
+
+  /// Answers `sms_send` with how it went.
+  Future<void> smsSent({
+    required String id,
+    required String clientId,
+    required bool ok,
+    String? error,
+  });
+
+  /// Answers `sms_list_threads`. `threads_json`: a JSON array of `SmsThread`.
+  Future<void> smsThreads({required String id, required String threadsJson});
 
   /// Touchpad, keyboard and presentation remote: asks the computer for an
   /// `input` session (its user allows it there). Returns the session id to

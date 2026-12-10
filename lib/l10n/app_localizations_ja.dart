@@ -117,6 +117,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ctlLocateOff => 'このスマートフォンの Super Connectify で位置の確認がオフになっています';
 
   @override
+  String get ctlTextsOff => 'このスマホのSuper ConnectifyではSMSがオフです';
+
+  @override
   String get ctlYourComputer => 'お使いのコンピュータ';
 
   @override
@@ -1043,9 +1046,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonSameWifi => '同じ Wi-Fi';
 
   @override
-  String get commonLocalNetwork => 'ローカルネットワーク';
-
-  @override
   String get commonConnectedByUsb => 'USB で接続中';
 
   @override
@@ -1256,6 +1256,17 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsLocatePermission =>
       'この機能には、Super Connectify に位置情報の許可が必要です。';
+
+  @override
+  String get settingsTexts => 'コンピューターでSMS';
+
+  @override
+  String get settingsTextsCaption =>
+      'ペアリングしたコンピューターがSMSを読めます。コンピューターが送ろうとするSMSは、ここであなたの許可を待ちます。';
+
+  @override
+  String get settingsTextsPermission =>
+      'アプリの設定でSuper ConnectifyにSMSを許可してください。ダイアログが出ない場合は、そこで ⋮ メニューを開き、先に「制限付き設定を許可」を選んでください。';
 
   @override
   String get settingsPhotoFolder => '写真フォルダ';
@@ -1885,15 +1896,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get displayChooseScreen => '画面を選ぶ';
 
   @override
-  String get controlDirect => '直接';
-
-  @override
-  String get controlMouse => 'マウス';
-
-  @override
-  String get controlKeys => 'キー';
-
-  @override
   String displayChooseOn(String name) {
     return '$name で画面を選んでください…';
   }
@@ -1902,18 +1904,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String terminalTabClosed(String title) {
     return '「$title」を閉じました';
   }
-
-  @override
-  String get terminalCopy => 'Copy';
-
-  @override
-  String get terminalPaste => 'Paste';
-
-  @override
-  String get terminalCopyOnSelect => 'Copy on selection';
-
-  @override
-  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String terminalTabEnded(String title, String name) {
@@ -3456,6 +3446,96 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deckGridSmaller => 'タイルを小さく';
+
+  @override
+  String get homeQuickMore => 'その他';
+
+  @override
+  String get deckGauges => '現在のコンピューター';
+
+  @override
+  String get deckStatCpu => 'CPU';
+
+  @override
+  String get deckStatRam => 'メモリ';
+
+  @override
+  String get deckStatSwap => 'スワップ';
+
+  @override
+  String get deckStatDisk => 'ディスク';
+
+  @override
+  String get deckStatBattery => 'バッテリー';
+
+  @override
+  String get deckStatTemp => '温度';
+
+  @override
+  String get deckStatDown => '下り';
+
+  @override
+  String get deckStatUp => '上り';
+
+  @override
+  String get deckStatUptime => '稼働時間';
+
+  @override
+  String get deckThemeFluoro => '蛍光管';
+
+  @override
+  String get deckThemePads => 'パッド';
+
+  @override
+  String get deckThemeCrystal => '液晶';
+
+  @override
+  String get ctlTextNotAllowed => '送信されませんでした：スマホで許可されませんでした';
+
+  @override
+  String smsAskTitle(String name) {
+    return '$name がSMSを送ろうとしています';
+  }
+
+  @override
+  String smsAskTo(String to) {
+    return '宛先：$to';
+  }
+
+  @override
+  String smsAskAlways(String name) {
+    return '$name には今後確認しない';
+  }
+
+  @override
+  String get smsAskSend => '送信';
+
+  @override
+  String get smsAskDont => '送信しない';
+
+  @override
+  String get commonLocalNetwork => 'ローカルネットワーク';
+
+  @override
+  String get controlDirect => '直接';
+
+  @override
+  String get controlMouse => 'マウス';
+
+  @override
+  String get controlKeys => 'キー';
+
+  @override
+  String get terminalCopy => 'Copy';
+
+  @override
+  String get terminalPaste => 'Paste';
+
+  @override
+  String get terminalCopyOnSelect => 'Copy on selection';
+
+  @override
+  String get terminalAutocorrect => 'Keyboard autocorrect';
 
   @override
   String get deviceControlNoOverlayPermission =>

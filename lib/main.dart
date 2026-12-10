@@ -19,8 +19,8 @@ import 'ui/l10n.dart';
 const _demo = bool.fromEnvironment('LINKSY_DEMO');
 
 /// What this phone does for computers (docs/protocol.md §4.10). Not `control`
-/// or `sms` (each needs a permission that gets sideloaded apps blocked at
-/// install), nor `media_state` or `clipboard_watch` (Android doesn't let apps
+/// (or `sms`, which the "sms" build announces while Texts on computers is on;
+/// each needs a permission that gets sideloaded apps blocked at install), nor `media_state` or `clipboard_watch` (Android doesn't let apps
 /// watch either in the background). `notifications` is added while they're
 /// mirrored: Notification access, the one such permission the user chose to
 /// give (Play Protect may stop the install over it).
@@ -47,6 +47,8 @@ const _features = [
   'picture',
   'locate',
   'deck_layout',
+  'deck_stats',
+  'deck_themes',
   'turn_on',
   'phone_controls',
   'preflight',
@@ -67,6 +69,8 @@ Future<void> main() async {
   final received = Directory('${paths.external ?? paths.support}/Received')
     ..createSync(recursive: true);
   final name = await LinksyPlatform.deviceName();
+  // The "sms" build also texts for computers: it asks for the SMS permissions.
+  final smsBuild = await LinksyPlatform.smsBuild();
 
   final service = ServiceInfoStore(File('${support.path}/service.json'));
 
@@ -132,6 +136,7 @@ Future<void> main() async {
     controller.prefs['theme'],
   );
   controller.reduceMotion.value = controller.prefs['motion'] == 'less';
+  controller.smsBuild = smsBuild;
   await controller.start();
   runApp(LinksyApp(controller: controller));
 }

@@ -40,30 +40,38 @@ class AppRelease {
   /// File name to download link.
   final Map<String, String> assets;
 
+  /// It has the "sms" build's files.
+  bool get hasSms => assets.containsKey('linksy-$version-sms.apk');
+
   /// The APK for a phone whose preferred ABI is [abi], the universal one
-  /// when there's none for it.
-  String apkName(String? abi) {
+  /// when there's none for it. An [sms] build (the one that texts for
+  /// computers) gets the `-sms` files, so updating doesn't take texting away;
+  /// a release without them gives the normal ones.
+  String apkName(String? abi, {bool sms = false}) {
+    final base = sms && assets.containsKey('linksy-$version-sms.apk')
+        ? 'linksy-$version-sms'
+        : 'linksy-$version';
+    final scBase = sms && assets.containsKey('superconnectify-v$version-sms.apk')
+        ? 'superconnectify-v$version-sms'
+        : 'superconnectify-v$version';
+    final scSplit = switch (abi) {
+      'arm64-v8a' => '$scBase-arm64.apk',
+      'armeabi-v7a' => '$scBase-armv7.apk',
+      'x86_64' => '$scBase-x86_64.apk',
+      _ => null,
+    };
+    if (scSplit != null && assets.containsKey(scSplit)) return scSplit;
+    if (assets.containsKey('$scBase.apk')) return '$scBase.apk';
+
     final split = switch (abi) {
-      'arm64-v8a' => 'superconnectify-v$version-arm64.apk',
-      'armeabi-v7a' => 'superconnectify-v$version-armv7.apk',
-      'x86_64' => 'superconnectify-v$version-x86_64.apk',
+      'arm64-v8a' => '$base-arm64.apk',
+      'armeabi-v7a' => '$base-armv7.apk',
+      'x86_64' => '$base-x86_64.apk',
       _ => null,
     };
-    if (split != null && assets.containsKey(split)) return split;
-    if (assets.containsKey('superconnectify-v$version.apk')) {
-      return 'superconnectify-v$version.apk';
-    }
-    final legacySplit = switch (abi) {
-      'arm64-v8a' => 'linksy-$version-arm64.apk',
-      'armeabi-v7a' => 'linksy-$version-armv7.apk',
-      'x86_64' => 'linksy-$version-x86_64.apk',
-      _ => null,
-    };
-    return legacySplit != null && assets.containsKey(legacySplit)
-        ? legacySplit
-        : (assets.containsKey('linksy-$version.apk')
-            ? 'linksy-$version.apk'
-            : 'superconnectify-v$version.apk');
+    return split != null && assets.containsKey(split)
+        ? split
+        : (assets.containsKey('$base.apk') ? '$base.apk' : '$scBase.apk');
   }
 
   /// The newest Android release in a GitHub releases list; null if none.
@@ -214,9 +222,10 @@ Future<(File, String)> downloadUpdate(
   AppRelease release,
   String? abi,
   Directory dir, {
+  bool sms = false,
   void Function(double progress)? onProgress,
 }) async {
-  final name = release.apkName(abi);
+  final name = release.apkName(abi, sms: sms);
   final sumsUrl = release.assets['SHA256SUMS'];
   final sums = sumsUrl == null
       ? null

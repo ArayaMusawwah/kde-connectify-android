@@ -4,6 +4,51 @@ All notable changes to Linksy for Android. Format: [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [0.3.13] - 2026-12-01
+
+> [!IMPORTANT]
+> **If Play Protect stops the install,** pause **Scan apps with Play Protect** while installing (Play Store › your picture › Play Protect › the gear at the top right), then turn it back on.
+
+### Added
+
+- **A second build, "sms", for texting from a computer.** Your computer can show the phone's text conversations (the whole history, not just new notifications), and you can answer from the computer. It is a separate APK, `linksy-X.Y.Z-sms.apk`, the same app and package: it installs over the normal one and keeps your pairings, and installing the normal APK over it goes back. It is separate because Android blocks apps with SMS permissions in places (Play Protect's fraud protection in some countries, and "restricted settings"). Plain SMS only; MMS and RCS chats are not included. Needs Linksy for Linux 0.19.1 (mobile#37, thanks @yurividal). A text the computer wants to send waits for your yes on the phone (or tick "Don't ask again" for that computer), and from away it all needs Allow Everything From Away.
+  **To turn it on:**
+  1. Install the `-sms` APK over Linksy (if Play Protect refuses it, use the normal build).
+  2. In Linksy, Settings › **Texts on computers** › turn it on. Android may show no permission dialog.
+  3. Then open Android Settings › Apps › Linksy › the ⋮ menu (top right) › **Allow restricted settings** (Android 13 or later; the entry can appear only after the first refusal).
+  4. Still in the app's settings, Permissions › allow **SMS** and **Contacts** (for names).
+  5. Back in Linksy, turn **Texts on computers** on again. The computer's Inbox now lists your texts.
+
+### Changed
+
+- Linksy's core is the one of Linux 0.19.1: pairing is answered only while Add a device is open, and texts follow the away rule.
+
+## [0.3.12] - 2026-11-25
+
+> [!IMPORTANT]
+> **If Play Protect stops the install,** pause **Scan apps with Play Protect** while installing (Play Store › your picture › Play Protect › the gear at the top right), then turn it back on.
+
+### Added
+
+- **Gauges on the deck** (needs Linksy for Linux 0.18): the computer's CPU, memory, swap, disk, battery, temperature, download, upload and uptime, under The computer now in Add.
+- **Three new deck looks:** Fluoro, a glowing tube display; Pads, rubber pads lit from behind with a real fader and knobs; and Crystal, a light pocket computer screen. The accent picks the glow, the light or the tint of the glass.
+- **Custom deck themes** made on the computer show in the deck's themes, and one being made there shows on the deck as it goes.
+- Your own commands show the icon picked for them on the computer.
+- The computer keeps a copy of the deck laid out on the phone, as far as it takes one. Shortcuts, the touchpad, free sizes and the phone's own themes stay on the phone.
+- **Quick actions on Home** (mobile#24): the button on a computer's card is now More, with Send files, Clipboard, Ping, Find it, Snap, Remote, Deck, Terminal, play, previous, next and mute, without opening the computer first.
+
+### Fixed
+
+- A new deck is always Dot Matrix; one the computer made itself came in Stock.
+- Leaving the deck from its Remote page ends Remote Input and gives the status bar back, as from any other page.
+- A deck with more than 12 rows or columns is no longer squeezed into 12 when the app restarts.
+- Viewing a computer's screen no longer crashes the app when the phone's video decoder stops (mobile#26, thanks @bearyjd).
+- After editing the deck, it stays on the page you were on, and the dots match it (Discussion #79).
+
+### Security
+
+- A link in a Linksy announcement opens only over https, and Android's own web clients in the app refuse plain http. A release can no longer be built without the release key (thanks @bearyjd).
+
 ## [0.3.11] - 2026-11-19
 
 > [!IMPORTANT]

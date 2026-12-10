@@ -312,6 +312,12 @@ abstract class AppLocalizations {
   /// **'Locating is turned off in Super Connectify on this phone'**
   String get ctlLocateOff;
 
+  /// Sent to the computer when it asks this phone to send a text but texting is off
+  ///
+  /// In en, this message translates to:
+  /// **'Texting is turned off in Super Connectify on this phone'**
+  String get ctlTextsOff;
+
   /// Fallback name for a computer whose name is unknown, used inside sentences
   ///
   /// In en, this message translates to:
@@ -1812,12 +1818,6 @@ abstract class AppLocalizations {
   /// **'Same Wi-Fi'**
   String get commonSameWifi;
 
-  /// Connection status label when the device is reachable on the local network, such as over a phone hotspot.
-  ///
-  /// In en, this message translates to:
-  /// **'Local Network'**
-  String get commonLocalNetwork;
-
   /// A device's status: connected over a USB cable.
   ///
   /// In en, this message translates to:
@@ -2135,6 +2135,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Super Connectify needs the location permission for this.'**
   String get settingsLocatePermission;
+
+  /// Settings switch (SMS build only): let paired computers read and send this phone's text messages
+  ///
+  /// In en, this message translates to:
+  /// **'Texts on computers'**
+  String get settingsTexts;
+
+  /// Caption of the texts switch
+  ///
+  /// In en, this message translates to:
+  /// **'Paired computers can read your texts. A text one wants to send waits for your yes here.'**
+  String get settingsTextsCaption;
+
+  /// Message when the SMS permissions were refused or are blocked as restricted settings
+  ///
+  /// In en, this message translates to:
+  /// **'Allow SMS for Super Connectify in the phone\'s app settings. If Android shows no permission dialog, open the ⋮ menu there and choose Allow restricted settings first.'**
+  String get settingsTextsPermission;
 
   /// Settings row: the camera folder backed up to computers
   ///
@@ -3222,24 +3240,6 @@ abstract class AppLocalizations {
   /// **'Choose screen'**
   String get displayChooseScreen;
 
-  /// Control mode: the touch point is where the mouse goes
-  ///
-  /// In en, this message translates to:
-  /// **'Direct'**
-  String get controlDirect;
-
-  /// Control mode: dragging moves the mouse, like a mouse or touchpad
-  ///
-  /// In en, this message translates to:
-  /// **'Mouse'**
-  String get controlMouse;
-
-  /// Button on a computer's screen viewer: show the on-screen keys
-  ///
-  /// In en, this message translates to:
-  /// **'Keys'**
-  String get controlKeys;
-
   /// Shown after Choose screen, while the computer's user picks
   ///
   /// In en, this message translates to:
@@ -3251,30 +3251,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“{title}” closed'**
   String terminalTabClosed(String title);
-
-  /// Context menu item to copy selected text from terminal
-  ///
-  /// In en, this message translates to:
-  /// **'Copy'**
-  String get terminalCopy;
-
-  /// Context menu item to paste text into terminal
-  ///
-  /// In en, this message translates to:
-  /// **'Paste'**
-  String get terminalPaste;
-
-  /// Terminal menu toggle: automatically copy selected text to clipboard
-  ///
-  /// In en, this message translates to:
-  /// **'Copy on selection'**
-  String get terminalCopyOnSelect;
-
-  /// Terminal menu toggle: enable Android keyboard autocorrect and suggestions
-  ///
-  /// In en, this message translates to:
-  /// **'Keyboard autocorrect'**
-  String get terminalAutocorrect;
 
   /// Message: the shell ended on the computer
   ///
@@ -5879,6 +5855,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Smaller tiles'**
   String get deckGridSmaller;
+
+  /// Home: a computer card, opens the rest of its quick actions
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get homeQuickMore;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'The computer now'**
+  String get deckGauges;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'CPU'**
+  String get deckStatCpu;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get deckStatRam;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'Swap'**
+  String get deckStatSwap;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'Disk'**
+  String get deckStatDisk;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get deckStatBattery;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get deckStatTemp;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get deckStatDown;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get deckStatUp;
+
+  /// Deck: the computer's gauges
+  ///
+  /// In en, this message translates to:
+  /// **'Uptime'**
+  String get deckStatUptime;
+
+  /// Deck look
+  ///
+  /// In en, this message translates to:
+  /// **'Fluoro'**
+  String get deckThemeFluoro;
+
+  /// Deck look
+  ///
+  /// In en, this message translates to:
+  /// **'Pads'**
+  String get deckThemePads;
+
+  /// Deck look
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal'**
+  String get deckThemeCrystal;
+
+  /// Texts from a computer (sms build)
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent: the phone didn\'t allow it'**
+  String get ctlTextNotAllowed;
+
+  /// Texts from a computer (sms build)
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to send a text'**
+  String smsAskTitle(String name);
+
+  /// Texts from a computer (sms build)
+  ///
+  /// In en, this message translates to:
+  /// **'To {to}'**
+  String smsAskTo(String to);
+
+  /// Texts from a computer (sms build)
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t ask again for {name}'**
+  String smsAskAlways(String name);
+
+  /// Texts from a computer (sms build)
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get smsAskSend;
+
+  /// Texts from a computer (sms build)
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t send'**
+  String get smsAskDont;
+
+  /// Connection status label when the device is reachable on the local network, such as over a phone hotspot.
+  ///
+  /// In en, this message translates to:
+  /// **'Local Network'**
+  String get commonLocalNetwork;
+
+  /// Control mode: the touch point is where the mouse goes
+  ///
+  /// In en, this message translates to:
+  /// **'Direct'**
+  String get controlDirect;
+
+  /// Control mode: dragging moves the mouse, like a mouse or touchpad
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse'**
+  String get controlMouse;
+
+  /// Button on a computer's screen viewer: show the on-screen keys
+  ///
+  /// In en, this message translates to:
+  /// **'Keys'**
+  String get controlKeys;
+
+  /// Context menu item to copy selected text from terminal
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get terminalCopy;
+
+  /// Context menu item to paste text into terminal
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get terminalPaste;
+
+  /// Terminal menu toggle: automatically copy selected text to clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Copy on selection'**
+  String get terminalCopyOnSelect;
+
+  /// Terminal menu toggle: enable Android keyboard autocorrect and suggestions
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard autocorrect'**
+  String get terminalAutocorrect;
 
   /// Error when the draw-over-apps permission was refused for a control session
   ///
