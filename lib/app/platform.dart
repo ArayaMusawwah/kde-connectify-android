@@ -32,7 +32,7 @@ class SharedFiles extends SharedIn {
 
 /// The few things only Android knows (android/…/MainActivity.kt).
 abstract final class LinksyPlatform {
-  static const _channel = MethodChannel('org.kde.connectify/platform');
+  static const _channel = MethodChannel('org.kde.superconnectify/platform');
   static final _links = StreamController<String>.broadcast();
   static final _displaySizes =
       StreamController<(String, double, double)>.broadcast();

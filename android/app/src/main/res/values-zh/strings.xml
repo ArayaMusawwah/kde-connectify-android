@@ -4,13 +4,13 @@
     <string name="channel_incoming_files">收到的文件</string>
     <string name="accept">接受</string>
     <string name="decline">拒绝</string>
-    <string name="keep_alive_default">KDE Connectify 已连接</string>
+    <string name="keep_alive_default">Super Connectify 已连接</string>
     <string name="your_computer">你的电脑</string>
-    <string name="locate_not_allowed">KDE Connectify 无权使用这部手机的位置信息</string>
+    <string name="locate_not_allowed">Super Connectify 无权使用这部手机的位置信息</string>
     <string name="locate_off">这部手机的位置信息已关闭</string>
     <string name="locate_timeout">这部手机未能及时找到自己的位置</string>
-    <string name="locate_open_app">在手机上打开 KDE Connectify 才能共享它的位置</string>
-    <string name="channel_news">KDE Connectify 动态</string>
+    <string name="locate_open_app">在手机上打开 Super Connectify 才能共享它的位置</string>
+    <string name="channel_news">Super Connectify 动态</string>
     <string name="channel_staying">保持连接</string>
     <string name="channel_transfers">文件传输</string>
     <string name="camera_didnt_start">相机未能启动。</string>
@@ -34,7 +34,7 @@
     <string name="channel_arrived">来自你的电脑</string>
     <string name="controlled_from">正在由 %1$s 控制</string>
     <string name="copy_to_computer">复制到电脑</string>
-    <string name="keep_alive_boot">KDE Connectify 已为你的电脑准备好</string>
+    <string name="keep_alive_boot">Super Connectify 已为你的电脑准备好</string>
     <string name="phone_storage">手机存储</string>
     <string name="snap_no_camera">这台手机没有相机应用</string>
     <string name="snap_to_computer">拍照到电脑</string>

@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'dart:io';
 
 const _github =
-    'https://api.github.com/repos/ArayaMusawwah/kde-connectify-android/releases?per_page=20';
+    'https://api.github.com/repos/ArayaMusawwah/superconnectify-android/releases?per_page=20';
 
 /// A test build may ask a test server instead (`--dart-define=CONNECTIFY_RELEASES=`),
 /// over plain HTTP too. Releases never set it.
@@ -44,14 +44,14 @@ class AppRelease {
   /// when there's none for it.
   String apkName(String? abi) {
     final split = switch (abi) {
-      'arm64-v8a' => 'kde-connectify-v$version-arm64.apk',
-      'armeabi-v7a' => 'kde-connectify-v$version-armv7.apk',
-      'x86_64' => 'kde-connectify-v$version-x86_64.apk',
+      'arm64-v8a' => 'superconnectify-v$version-arm64.apk',
+      'armeabi-v7a' => 'superconnectify-v$version-armv7.apk',
+      'x86_64' => 'superconnectify-v$version-x86_64.apk',
       _ => null,
     };
     if (split != null && assets.containsKey(split)) return split;
-    if (assets.containsKey('kde-connectify-v$version.apk')) {
-      return 'kde-connectify-v$version.apk';
+    if (assets.containsKey('superconnectify-v$version.apk')) {
+      return 'superconnectify-v$version.apk';
     }
     final legacySplit = switch (abi) {
       'arm64-v8a' => 'linksy-$version-arm64.apk',
@@ -63,7 +63,7 @@ class AppRelease {
         ? legacySplit
         : (assets.containsKey('linksy-$version.apk')
             ? 'linksy-$version.apk'
-            : 'kde-connectify-v$version.apk');
+            : 'superconnectify-v$version.apk');
   }
 
   /// The newest Android release in a GitHub releases list; null if none.
@@ -92,7 +92,8 @@ class AppRelease {
               _allowed(a['browser_download_url'] as String))
             a['name'] as String: a['browser_download_url'] as String,
       };
-      if (!assets.containsKey('kde-connectify-v$version.apk') &&
+      if (!assets.containsKey('superconnectify-v$version.apk') &&
+          !assets.containsKey('kde-connectify-v$version.apk') &&
           !assets.containsKey('linksy-$version.apk')) {
         continue;
       }

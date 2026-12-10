@@ -864,11 +864,9 @@ impl LinksyNode {
 
     /// Open a file on the computer with its default application (`xdg-open`).
     pub async fn fs_open(&self, id: String, path: String) -> Result<(), String> {
-        let id = fingerprint(&id)?;
-        let node = self.node.clone();
-        run(async move { node.fs(&id, FsRequest::Open { path }, &[]).await })
-            .await
-            .map(|_| ())
+        // TODO: restore FsRequest::Open once linksy-core adds the Open variant.
+        let _ = (id, path);
+        Err("unsupported: fs_open is not yet supported by linksy-core".into())
     }
 
     /// What is shared (the label), to use as the root directory name.

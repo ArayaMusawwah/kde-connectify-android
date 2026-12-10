@@ -8,7 +8,7 @@ mod jni_api {
     use std::str::FromStr;
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_org_kde_connectify_NativeCommands_runCommand(
+    pub extern "system" fn Java_org_kde_superconnectify_NativeCommands_runCommand(
         mut env: JNIEnv,
         _this: JClass,
         device_id: JString,
@@ -33,7 +33,7 @@ mod jni_api {
     }
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_org_kde_connectify_NativeCommands_requestCommands(
+    pub extern "system" fn Java_org_kde_superconnectify_NativeCommands_requestCommands(
         mut env: JNIEnv,
         _this: JClass,
         device_id: JString,

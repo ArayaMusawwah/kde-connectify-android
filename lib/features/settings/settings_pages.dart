@@ -522,12 +522,15 @@ class _Path extends StatelessWidget {
                     children: [
                       Icon(Ph.folderSimple, color: Sig.blue, size: 16),
                       const SizedBox(width: 6),
-                      Text(
-                        parts[i],
-                        style: TextStyle(
-                          color: s.ink,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
+                      Flexible(
+                        child: Text(
+                          parts[i],
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: s.ink,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],

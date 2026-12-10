@@ -37,7 +37,7 @@ void main() {
 
   Future<void> pump(WidgetTester tester, List<Activity> entries) async {
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('org.kde.connectify/platform'),
+      const MethodChannel('org.kde.superconnectify/platform'),
       (call) async => null,
     );
     await tester.pumpWidget(

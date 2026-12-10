@@ -1,10 +1,10 @@
 {
   "@@locale": "en",
-  "appTitle": "KDE Connectify",
+  "appTitle": "Super Connectify",
   "@appTitle": {
     "description": "The app's name; not translated."
   },
-  "onboardingWelcome": "Welcome to KDE Connectify",
+  "onboardingWelcome": "Welcome to Super Connectify",
   "@onboardingWelcome": {
     "description": "First screen title."
   },
@@ -14,9 +14,9 @@
   "@onboardingLanguageHint": {},
   "onboardingContinue": "Continue",
   "@onboardingContinue": {},
-  "onboardingSetUpTitle": "Set up KDE Connectify",
+  "onboardingSetUpTitle": "Set up Super Connectify",
   "@onboardingSetUpTitle": {},
-  "onboardingSetUpSubtitle": "Choose what KDE Connectify may do. Nothing leaves this phone until you say so.",
+  "onboardingSetUpSubtitle": "Choose what Super Connectify may do. Nothing leaves this phone until you say so.",
   "@onboardingSetUpSubtitle": {},
   "onboardingNotifications": "Notifications",
   "@onboardingNotifications": {},
@@ -32,7 +32,7 @@
   "@onboardingAwayDetail": {},
   "onboardingBackground": "Keep running in the background",
   "@onboardingBackground": {},
-  "onboardingBackgroundDetail": "Files and calls keep working when KDE Connectify is closed. Shows a quiet notification.",
+  "onboardingBackgroundDetail": "Files and calls keep working when Super Connectify is closed. Shows a quiet notification.",
   "@onboardingBackgroundDetail": {},
   "onboardingFolder": "Share a folder with computers",
   "@onboardingFolder": {},
@@ -64,7 +64,7 @@
   },
   "onboardingAnytime": "You can turn any of these on or off anytime in Settings.",
   "@onboardingAnytime": {},
-  "onboardingStart": "Start using KDE Connectify",
+  "onboardingStart": "Start using Super Connectify",
   "@onboardingStart": {},
   "onboardingBack": "Back",
   "@onboardingBack": {},
@@ -80,7 +80,7 @@
   "@ctlClipboardCopyFailed": {
     "description": "Activity reason: a file received for the clipboard couldn't be copied"
   },
-  "ctlLocateOff": "Locating is turned off in KDE Connectify on this phone",
+  "ctlLocateOff": "Locating is turned off in Super Connectify on this phone",
   "@ctlLocateOff": {
     "description": "Sent to the computer (and shown) when it asks for the phone's location but locating is off"
   },
@@ -103,7 +103,7 @@
   },
   "ctlStayingConnected": "Staying connected to your computers",
   "@ctlStayingConnected": {
-    "description": "Persistent notification while KDE Connectify keeps running in the background"
+    "description": "Persistent notification while Super Connectify keeps running in the background"
   },
   "ctlTransferRequest": "{count, plural, =1{{name} wants to send you a file} other{{name} wants to send you {count} files}}",
   "@ctlTransferRequest": {
@@ -150,11 +150,11 @@
   "@ctlScreenPermission": {
     "description": "Error when Android screen capture permission was refused"
   },
-  "ctlCameraPermission": "KDE Connectify needs the camera permission to work as a webcam.",
+  "ctlCameraPermission": "Super Connectify needs the camera permission to work as a webcam.",
   "@ctlCameraPermission": {
     "description": "Error when the camera permission was refused"
   },
-  "ctlMicrophonePermission": "KDE Connectify needs the microphone permission to be a microphone.",
+  "ctlMicrophonePermission": "Super Connectify needs the microphone permission to be a microphone.",
   "@ctlMicrophonePermission": {
     "description": "Error when the microphone permission was refused"
   },
@@ -1017,11 +1017,11 @@
       }
     }
   },
-  "homeUpdateTitle": "Update KDE Connectify to keep connecting",
+  "homeUpdateTitle": "Update Super Connectify to keep connecting",
   "@homeUpdateTitle": {
     "description": "Title of a warning card when the computers run a newer protocol than this app."
   },
-  "homeUpdateBody": "Your computers now speak a newer KDE Connectify than this app.",
+  "homeUpdateBody": "Your computers now speak a newer Super Connectify than this app.",
   "@homeUpdateBody": {
     "description": "Body of the update warning card."
   },
@@ -1037,7 +1037,7 @@
   "@homePair": {
     "description": "Button on a nearby unpaired device row that starts pairing."
   },
-  "homeStepOpen": "Open KDE Connectify on your computer",
+  "homeStepOpen": "Open Super Connectify on your computer",
   "@homeStepOpen": {
     "description": "Step 1 of 'Connect your first device'."
   },
@@ -1061,7 +1061,7 @@
   "@pairingAddDevice": {
     "description": "Title of the 'Add a device' bottom sheet."
   },
-  "pairingAddDeviceHint": "On the other device, open KDE Connectify and choose “Add Device”.",
+  "pairingAddDeviceHint": "On the other device, open Super Connectify and choose “Add Device”.",
   "@pairingAddDeviceHint": {
     "description": "Hint in the 'Add a device' sheet. “Pair with QR Code” is the desktop app's menu item."
   },
@@ -1095,7 +1095,7 @@
   "@pairingWithOtherDevice": {
     "description": "Snack bar while pairing starts from a pairing link that carries no device name."
   },
-  "pairingAddressHint": "It’s in KDE Connectify’s Preferences on the other device.",
+  "pairingAddressHint": "It’s in Super Connectify’s Preferences on the other device.",
   "@pairingAddressHint": {
     "description": "Hint in the 'Pair by address' dialog: where to find the address."
   },
@@ -1151,7 +1151,7 @@
   "@pairingCodesMatch": {
     "description": "Button in the pairing dialog to accept: the codes on both screens are the same."
   },
-  "scanNeedsCamera": "KDE Connectify needs the camera to scan the pairing code. Allow it, or pair by address.",
+  "scanNeedsCamera": "Super Connectify needs the camera to scan the pairing code. Allow it, or pair by address.",
   "@scanNeedsCamera": {
     "description": "Shown in the scanner when camera permission was refused."
   },
@@ -1167,11 +1167,11 @@
   "@scanTitle": {
     "description": "Large title over the QR scanner's camera view."
   },
-  "scanWrongCode": "That’s not a KDE Connectify code. On your computer, open KDE Connectify → Pair with QR Code.",
+  "scanWrongCode": "That’s not a Super Connectify code. On your computer, open Super Connectify → Pair with QR Code.",
   "@scanWrongCode": {
-    "description": "Shown in the scanner when a QR code that isn't a KDE Connectify pairing code was scanned. 'Pair with QR Code' is the desktop app's menu item."
+    "description": "Shown in the scanner when a QR code that isn't a Super Connectify pairing code was scanned. 'Pair with QR Code' is the desktop app's menu item."
   },
-  "scanHint": "On your computer, open KDE Connectify and choose “Add Device”.",
+  "scanHint": "On your computer, open Super Connectify and choose “Add Device”.",
   "@scanHint": {
     "description": "Hint at the bottom of the QR scanner. “Pair with QR Code” is the desktop app's menu item."
   },
@@ -1181,7 +1181,7 @@
   },
   "shareSheetSendFiles": "{count, plural, =1{Send a file} other{Send {count} files}}",
   "@shareSheetSendFiles": {
-    "description": "Title of the share sheet when files were shared to KDE Connectify from another app.",
+    "description": "Title of the share sheet when files were shared to Super Connectify from another app.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -1196,7 +1196,7 @@
   "@shareSheetSendToClipboard": {
     "description": "Title of the share sheet when text was shared: it goes to a computer's clipboard."
   },
-  "shareSheetNoClipboardFiles": "None of your computers takes files on its clipboard yet. Update KDE Connectify there.",
+  "shareSheetNoClipboardFiles": "None of your computers takes files on its clipboard yet. Update Super Connectify there.",
   "@shareSheetNoClipboardFiles": {
     "description": "Share sheet, no computer supports files on its clipboard."
   },
@@ -1393,7 +1393,7 @@
       }
     }
   },
-  "appCouldntStart": "KDE Connectify couldn’t start",
+  "appCouldntStart": "Super Connectify couldn’t start",
   "@appCouldntStart": {
     "description": "Title of the screen shown when the app fails to start; an error message follows."
   },
@@ -1517,7 +1517,7 @@
   },
   "formatPhone": "Phone",
   "@formatPhone": {
-    "description": "Name of this phone's main storage in folder paths, like 'Phone › Download › KDE Connectify'."
+    "description": "Name of this phone's main storage in folder paths, like 'Phone › Download › Super Connectify'."
   },
   "settingsBack": "Back",
   "@settingsBack": {
@@ -1565,9 +1565,9 @@
       }
     }
   },
-  "settingsSaveLocationPath": "Downloads › KDE Connectify",
+  "settingsSaveLocationPath": "Downloads › Super Connectify",
   "@settingsSaveLocationPath": {
-    "description": "Settings row caption: the folder received files go to (Downloads folder, then KDE Connectify subfolder)"
+    "description": "Settings row caption: the folder received files go to (Downloads folder, then Super Connectify subfolder)"
   },
   "settingsAcceptFromMyDevices": "Accept from my devices",
   "@settingsAcceptFromMyDevices": {
@@ -1597,15 +1597,15 @@
   "@settingsKeepRunning": {
     "description": "Settings switch: keep the app running when closed"
   },
-  "settingsKeepRunningCaption": "Files, photo backup and calls keep working when KDE Connectify is closed. Shows a quiet notification.",
+  "settingsKeepRunningCaption": "Files, photo backup and calls keep working when Super Connectify is closed. Shows a quiet notification.",
   "@settingsKeepRunningCaption": {
     "description": "Caption of the background switch"
   },
   "settingsStartAtBoot": "Start when the phone starts",
   "@settingsStartAtBoot": {
-    "description": "Settings switch: start KDE Connectify in the background when the phone restarts"
+    "description": "Settings switch: start Super Connectify in the background when the phone restarts"
   },
-  "settingsStartAtBootCaption": "After a restart, your computers see this phone without opening KDE Connectify. Shows a quiet notification.",
+  "settingsStartAtBootCaption": "After a restart, your computers see this phone without opening Super Connectify. Shows a quiet notification.",
   "@settingsStartAtBootCaption": {
     "description": "Caption of the start-at-boot switch"
   },
@@ -1621,11 +1621,11 @@
   "@settingsRelay": {
     "description": "Settings row: the relay used away from home; opens a dialog to change it"
   },
-  "settingsRelayDefault": "KDE Connectify’s own",
+  "settingsRelayDefault": "Super Connectify’s own",
   "@settingsRelayDefault": {
     "description": "Caption of the Relay server row when no relay of the user's own is set"
   },
-  "settingsRelayCaption": "The address of a relay you host yourself, like https://relay.example.com. Leave it empty for KDE Connectify’s own. Set the same relay on every device.",
+  "settingsRelayCaption": "The address of a relay you host yourself, like https://relay.example.com. Leave it empty for Super Connectify’s own. Set the same relay on every device.",
   "@settingsRelayCaption": {
     "description": "Caption of the dialog that asks for the relay's address"
   },
@@ -1648,7 +1648,7 @@
   "settingsFilesFolder": "A folder you choose",
   "settingsFilesAll": "All files",
   "settingsFilesAllCaption": "Your computers can open every file on this phone.",
-  "settingsFilesAllAllow": "Allow “All files access” for KDE Connectify in Android’s settings.",
+  "settingsFilesAllAllow": "Allow “All files access” for Super Connectify in Android’s settings.",
   "@settingsFilesFolder": {
     "description": "Browse files: computers see one folder the user picks"
   },
@@ -1694,11 +1694,11 @@
   "@settingsLocate": {
     "description": "Settings switch: allow computers to ask for the phone location"
   },
-  "settingsLocateCaption": "A computer can ask where this phone is, once, to find it. Nothing is kept or tracked. Works while KDE Connectify is open.",
+  "settingsLocateCaption": "A computer can ask where this phone is, once, to find it. Nothing is kept or tracked. Works while Super Connectify is open.",
   "@settingsLocateCaption": {
     "description": "Caption of the locate switch"
   },
-  "settingsLocatePermission": "KDE Connectify needs the location permission for this.",
+  "settingsLocatePermission": "Super Connectify needs the location permission for this.",
   "@settingsLocatePermission": {
     "description": "Message when the location permission was refused"
   },
@@ -1731,7 +1731,7 @@
   "@settingsDemo": {
     "description": "Settings section label for the demo tools"
   },
-  "settingsDemoCaption": "Simulated devices until the KDE Connectify core is connected. These start what another device would.",
+  "settingsDemoCaption": "Simulated devices until the Super Connectify core is connected. These start what another device would.",
   "@settingsDemoCaption": {
     "description": "Explanation of the demo section"
   },
@@ -1789,7 +1789,7 @@
   "@settingsPermissionsRow": {
     "description": "Settings row that opens the permissions sheet"
   },
-  "settingsPermissionsWhat": "What KDE Connectify asks Android for, and why.",
+  "settingsPermissionsWhat": "What Super Connectify asks Android for, and why.",
   "@settingsPermissionsWhat": {
     "description": "Caption of the permissions row while loading"
   },
@@ -1810,7 +1810,7 @@
   "@permissionsTitle": {
     "description": "Title of the permissions sheet"
   },
-  "permissionsIntro": "KDE Connectify asks only for what it needs, and you can change any of these later in Settings.",
+  "permissionsIntro": "Super Connectify asks only for what it needs, and you can change any of these later in Settings.",
   "@permissionsIntro": {
     "description": "Intro text of the permissions sheet"
   },
@@ -1859,7 +1859,7 @@
       }
     }
   },
-  "remoteAsks": "KDE Connectify on {name} asks whether this phone may move its pointer and type.",
+  "remoteAsks": "Super Connectify on {name} asks whether this phone may move its pointer and type.",
   "@remoteAsks": {
     "description": "Detail while waiting for the computer to allow remote control",
     "placeholders": {
@@ -2442,7 +2442,7 @@
       }
     }
   },
-  "sharingCameraRequestDetail": "{name} gets this phone’s camera as a webcam until you stop. Zoom, focus, light, lenses and rotation are in KDE Connectify while it runs.",
+  "sharingCameraRequestDetail": "{name} gets this phone’s camera as a webcam until you stop. Zoom, focus, light, lenses and rotation are in Super Connectify while it runs.",
   "@sharingCameraRequestDetail": {
     "description": "Webcam request explanation",
     "placeholders": {
@@ -2637,6 +2637,14 @@
   "@terminalPaste": {
     "description": "Context menu item to paste text into terminal"
   },
+  "terminalCopyOnSelect": "Copy on selection",
+  "@terminalCopyOnSelect": {
+    "description": "Terminal menu toggle: automatically copy selected text to clipboard"
+  },
+  "terminalAutocorrect": "Keyboard autocorrect",
+  "@terminalAutocorrect": {
+    "description": "Terminal menu toggle: enable Android keyboard autocorrect and suggestions"
+  },
   "@terminalTabClosed": {
     "description": "Message: a terminal tab was closed here",
     "placeholders": {
@@ -2818,7 +2826,7 @@
   "@terminalCodeTitle": {
     "description": "Code sheet title"
   },
-  "terminalCodeDetail": "The code set on {name} in Preferences › Terminal. KDE Connectify never keeps it.",
+  "terminalCodeDetail": "The code set on {name} in Preferences › Terminal. Super Connectify never keeps it.",
   "@terminalCodeDetail": {
     "description": "Code sheet explanation; Preferences › Terminal is the desktop app's menu path",
     "placeholders": {
@@ -2986,7 +2994,7 @@
   "@newsTitle": {
     "description": "Title of the What's New page"
   },
-  "newsHeading": "What’s New in KDE Connectify {version}",
+  "newsHeading": "What’s New in Super Connectify {version}",
   "@newsHeading": {
     "description": "Heading on the What's New page",
     "placeholders": {
@@ -3008,11 +3016,11 @@
   "@newsContinue": {
     "description": "Button that closes What's New"
   },
-  "newsStar": "Star KDE Connectify on GitHub",
+  "newsStar": "Star Super Connectify on GitHub",
   "@newsStar": {
-    "description": "Button that opens KDE Connectify on GitHub"
+    "description": "Button that opens Super Connectify on GitHub"
   },
-  "newsStarCaption": "KDE Connectify is free and open source. A star on GitHub helps others find it.",
+  "newsStarCaption": "Super Connectify is free and open source. A star on GitHub helps others find it.",
   "@newsStarCaption": {
     "description": "Under the GitHub star button"
   },
@@ -3040,7 +3048,7 @@
   "@news024NewsBody": {
     "description": "0.2.4 highlight body"
   },
-  "updateAvailable": "KDE Connectify {version} Is Available",
+  "updateAvailable": "Super Connectify {version} Is Available",
   "@updateAvailable": {
     "description": "Card and sheet title when a newer version is out",
     "placeholders": {
@@ -3049,7 +3057,7 @@
       }
     }
   },
-  "updateBody": "This is {current}. KDE Connectify downloads the update and checks it, then Android asks you to install it.",
+  "updateBody": "This is {current}. Super Connectify downloads the update and checks it, then Android asks you to install it.",
   "@updateBody": {
     "description": "Update sheet text",
     "placeholders": {
@@ -3092,7 +3100,7 @@
   "@updateInstalling": {
     "description": "While Android's installer runs"
   },
-  "updateNewest": "KDE Connectify {version} is the newest version.",
+  "updateNewest": "Super Connectify {version} is the newest version.",
   "@updateNewest": {
     "description": "After Check for Updates finds nothing newer",
     "placeholders": {
@@ -3113,9 +3121,9 @@
   "@updateFailedCheck": {
     "description": "Checksum mismatch or missing"
   },
-  "updateAllow": "Allow KDE Connectify to install apps, then tap Update Now again.",
+  "updateAllow": "Allow Super Connectify to install apps, then tap Update Now again.",
   "@updateAllow": {
-    "description": "KDE Connectify may not install apps yet"
+    "description": "Super Connectify may not install apps yet"
   },
   "updateFailedInstall": "Android didn’t install it: {message}",
   "@updateFailedInstall": {
@@ -3285,7 +3293,7 @@
   "@news028DirectTitle": {
     "description": "What's New 0.2.8: Wi-Fi Direct (title)"
   },
-  "news028DirectBody": "Files of 256 MB or more go straight to your computer over a Wi-Fi link of their own, much faster than through the router. Needs KDE Connectify 0.9.9 on the computer.",
+  "news028DirectBody": "Files of 256 MB or more go straight to your computer over a Wi-Fi link of their own, much faster than through the router. Needs Super Connectify 0.9.9 on the computer.",
   "@news028DirectBody": {
     "description": "What's New 0.2.8: Wi-Fi Direct (body)"
   },
@@ -3308,12 +3316,12 @@
   "logsCopied": "Copied",
   "logsEmpty": "Nothing yet. Connections, transfers and Wi-Fi Direct steps show up here.",
   "news029PhonesTitle": "Wi-Fi Direct between phones",
-  "news029PhonesBody": "Big files between two phones now go straight from one to the other, without the router. Both need KDE Connectify 0.2.9. You can turn it off in Settings.",
+  "news029PhonesBody": "Big files between two phones now go straight from one to the other, without the router. Both need Super Connectify 0.2.9. You can turn it off in Settings.",
   "news029LogsTitle": "Logs",
   "news029LogsBody": "Settings › Logs shows this phone and what happened lately, to copy into a bug report. They stay on this phone.",
-  "pairingUpdateOlder": "Updating KDE Connectify on {name} makes pairing even safer.",
+  "pairingUpdateOlder": "Updating Super Connectify on {name} makes pairing even safer.",
   "@pairingUpdateOlder": {
-    "description": "Small dim line under the pairing code when the other device has an older KDE Connectify (pairing still works).",
+    "description": "Small dim line under the pairing code when the other device has an older Super Connectify (pairing still works).",
     "placeholders": {
       "name": {
         "type": "String"
@@ -3340,7 +3348,7 @@
   "@noticeAccessGreyed": {
     "description": "Android 13+: Notification access is greyed out for apps installed from a browser (restricted settings)"
   },
-  "noticeAccessStepInfo": "Open App info for KDE Connectify.",
+  "noticeAccessStepInfo": "Open App info for Super Connectify.",
   "@noticeAccessStepInfo": {
     "description": "Step 1 of the restricted settings guide"
   },
@@ -3348,21 +3356,21 @@
   "@noticeAccessStepRestricted": {
     "description": "Step 2: Android's own label is Allow restricted settings"
   },
-  "noticeAccessStepAgain": "Open Notification access again and turn KDE Connectify on.",
+  "noticeAccessStepAgain": "Open Notification access again and turn Super Connectify on.",
   "@noticeAccessStepAgain": {
     "description": "Step 3; Try again is the button below"
   },
-  "noticeAccessPlain": "Turn KDE Connectify on in Android's Notification access, then come back.",
+  "noticeAccessPlain": "Turn Super Connectify on in Android's Notification access, then come back.",
   "@noticeAccessPlain": {
-    "description": "Before Android 13: just turn KDE Connectify on in Notification access"
+    "description": "Before Android 13: just turn Super Connectify on in Notification access"
   },
   "commonOpenAppInfo": "Open App info",
   "@commonOpenAppInfo": {
-    "description": "Button opening Android's App info page for KDE Connectify"
+    "description": "Button opening Android's App info page for Super Connectify"
   },
-  "batteryGuide": "Keep KDE Connectify alive",
+  "batteryGuide": "Keep Super Connectify alive",
   "@batteryGuide": {
-    "description": "Settings › Connection row and page title: per-brand steps so Android doesn't close KDE Connectify"
+    "description": "Settings › Connection row and page title: per-brand steps so Android doesn't close Super Connectify"
   },
   "batteryGuideCaption": "What to change on this {maker} phone",
   "@batteryGuideCaption": {
@@ -3373,7 +3381,7 @@
       }
     }
   },
-  "batteryIntro": "To save battery, some phones close apps in the background, and KDE Connectify then misses files and notifications. On this {maker} phone:",
+  "batteryIntro": "To save battery, some phones close apps in the background, and Super Connectify then misses files and notifications. On this {maker} phone:",
   "@batteryIntro": {
     "description": "Intro of the battery guide page",
     "placeholders": {
@@ -3390,7 +3398,7 @@
   "@batteryXiaomiSaver": {
     "description": "Battery guide step (Xiaomi)"
   },
-  "batteryLockRecents": "In recent apps, hold KDE Connectify and tap the lock, so clearing them leaves it running.",
+  "batteryLockRecents": "In recent apps, hold Super Connectify and tap the lock, so clearing them leaves it running.",
   "@batteryLockRecents": {
     "description": "Battery guide step (Xiaomi, OPPO, realme, OnePlus, vivo, Huawei): lock the app in the recent apps screen"
   },
@@ -3398,7 +3406,7 @@
   "@batterySamsungUnrestricted": {
     "description": "Battery guide step (Samsung)"
   },
-  "batterySamsungSleeping": "Settings › Battery › Background usage limits: take KDE Connectify out of Sleeping and Deep sleeping apps.",
+  "batterySamsungSleeping": "Settings › Battery › Background usage limits: take Super Connectify out of Sleeping and Deep sleeping apps.",
   "@batterySamsungSleeping": {
     "description": "Battery guide step (Samsung)"
   },
@@ -3406,11 +3414,11 @@
   "@batteryOppoBackground": {
     "description": "Battery guide step (OPPO, realme, OnePlus)"
   },
-  "batteryVivoBackground": "Settings › Battery › Background power consumption: allow KDE Connectify.",
+  "batteryVivoBackground": "Settings › Battery › Background power consumption: allow Super Connectify.",
   "@batteryVivoBackground": {
     "description": "Battery guide step (vivo, iQOO)"
   },
-  "batteryHuaweiLaunch": "Settings › Battery › App launch › KDE Connectify: manage manually, with Auto-launch, Secondary launch and Run in background on.",
+  "batteryHuaweiLaunch": "Settings › Battery › App launch › Super Connectify: manage manually, with Auto-launch, Secondary launch and Run in background on.",
   "@batteryHuaweiLaunch": {
     "description": "Battery guide step (Huawei, Honor)"
   },
@@ -3418,7 +3426,7 @@
   "@batteryUnrestricted": {
     "description": "Battery guide step (Pixel and other phones)"
   },
-  "batteryKeepRunning": "In KDE Connectify: Settings › Connection › Keep running in the background.",
+  "batteryKeepRunning": "In Super Connectify: Settings › Connection › Keep running in the background.",
   "@batteryKeepRunning": {
     "description": "Last step of the battery guide, for every phone"
   },
@@ -3426,9 +3434,9 @@
   "@batteryNames": {
     "description": "Small note under the battery guide's steps"
   },
-  "updatePlayProtect": "KDE Connectify can show your notifications on your computers, so Play Protect may stop the install. If it does:",
+  "updatePlayProtect": "Super Connectify can show your notifications on your computers, so Play Protect may stop the install. If it does:",
   "@updatePlayProtect": {
-    "description": "Update sheet, Important box: Play Protect may block installing KDE Connectify (it can read notifications); steps follow"
+    "description": "Update sheet, Important box: Play Protect may block installing Super Connectify (it can read notifications); steps follow"
   },
   "updateProtectStep1": "Play Store › your picture › Play Protect › ⚙.",
   "@updateProtectStep1": {
@@ -3450,11 +3458,11 @@
   "@news032NotificationsBody": {
     "description": "What's New body; mentions Android 13+ restricted settings"
   },
-  "news032BatteryTitle": "Keep KDE Connectify alive",
+  "news032BatteryTitle": "Keep Super Connectify alive",
   "@news032BatteryTitle": {
     "description": "What's New: the per-brand battery guide (same name as its Settings row)"
   },
-  "news032BatteryBody": "Settings › Connection › Keep KDE Connectify alive shows what to change on your phone's brand so KDE Connectify keeps running in the background.",
+  "news032BatteryBody": "Settings › Connection › Keep Super Connectify alive shows what to change on your phone's brand so Super Connectify keeps running in the background.",
   "@news032BatteryBody": {
     "description": "What's New body"
   },
@@ -3505,7 +3513,7 @@
       }
     }
   },
-  "deckNothingOffered": "{name} lets the deck do nothing yet. Turn its actions on in KDE Connectify on the computer.",
+  "deckNothingOffered": "{name} lets the deck do nothing yet. Turn its actions on in Super Connectify on the computer.",
   "@deckNothingOffered": {
     "description": "Deck screen when the computer turned on no actions for this phone",
     "placeholders": {
@@ -3614,7 +3622,7 @@
   "@settingsGalleryCaption": {
     "description": "Deck"
   },
-  "settingsGalleryDenied": "Allow KDE Connectify to see your photos in Android's settings.",
+  "settingsGalleryDenied": "Allow Super Connectify to see your photos in Android's settings.",
   "@settingsGalleryDenied": {
     "description": "Snack bar when Android didn't allow photo access"
   },
@@ -3669,7 +3677,7 @@
   },
   "deckThemeSignal": "Signal",
   "@deckThemeSignal": {
-    "description": "Deck theme of the phone: KDE Connectify's own colours (Signal is the name of KDE Connectify's design)"
+    "description": "Deck theme of the phone: Super Connectify's own colours (Signal is the name of Super Connectify's design)"
   },
   "deckThemeGlass": "Glass",
   "@deckThemeGlass": {
@@ -3801,7 +3809,7 @@
   "@deckRealCoversCaption": {
     "description": "Caption of the album art switch"
   },
-  "deckNoLayouts": "{name} has no deck for this phone yet. Make one in KDE Connectify on the computer.",
+  "deckNoLayouts": "{name} has no deck for this phone yet. Make one in Super Connectify on the computer.",
   "@deckNoLayouts": {
     "description": "Deck screen when the computer sent layouts but none for this phone",
     "placeholders": {
@@ -3826,7 +3834,7 @@
   "@news033DeckTitle": {
     "description": "What's New 0.3.3: the deck, the phone as buttons for the computer, laid out on the computer"
   },
-  "news033DeckBody": "Play, volume, mute, Wi-Fi and your own commands, laid out in KDE Connectify on the computer and used from here: its page › Control › Deck. Hold the deck's name to change its look. Needs the newest KDE Connectify on the computer.",
+  "news033DeckBody": "Play, volume, mute, Wi-Fi and your own commands, laid out in Super Connectify on the computer and used from here: its page › Control › Deck. Hold the deck's name to change its look. Needs the newest Super Connectify on the computer.",
   "@news033DeckBody": {
     "description": "Its page › Control › Deck are the app's own labels"
   },
@@ -3900,13 +3908,13 @@
   "@settingsDemoAsk": {
     "description": "Demo mode only: a computer's Ask the Phone comes 4 seconds after the tap"
   },
-  "noticeAccessStepSwitch": "Open Notification access and turn KDE Connectify on. If its switch is greyed out, tap it anyway: Android refuses, and that makes the next step possible.",
+  "noticeAccessStepSwitch": "Open Notification access and turn Super Connectify on. If its switch is greyed out, tap it anyway: Android refuses, and that makes the next step possible.",
   "noticeAccessOpen": "Open Notification access",
   "@noticeAccessStepSwitch": {
     "description": "First step for a switch Android greys out: Allow restricted settings only appears in App info after Android refused once (tested on Android 15)"
   },
   "@noticeAccessOpen": {
-    "description": "Button opening Android's Notification access page for KDE Connectify"
+    "description": "Button opening Android's Notification access page for Super Connectify"
   },
   "phoneClipboard": "Send clipboard",
   "@phoneClipboard": {
@@ -3978,7 +3986,7 @@
   "@phoneAllowPhotos": {
     "description": "Phone to phone (§4.22)"
   },
-  "phoneAllowPhotosCaption": "KDE Connectify needs this to show your photos here. Nothing goes until you send it.",
+  "phoneAllowPhotosCaption": "Super Connectify needs this to show your photos here. Nothing goes until you send it.",
   "@phoneAllowPhotosCaption": {
     "description": "Phone to phone (§4.22)"
   },
@@ -4151,7 +4159,7 @@
       }
     }
   },
-  "warnCantInstall": "{name} needs to allow installs from KDE Connectify first",
+  "warnCantInstall": "{name} needs to allow installs from Super Connectify first",
   "@warnCantInstall": {
     "description": "Phone to phone (§4.22)",
     "placeholders": {
@@ -4160,7 +4168,7 @@
       }
     }
   },
-  "warnCantInstallHow": "On {name}: Android's Settings › Apps › Special app access › Install unknown apps › KDE Connectify.",
+  "warnCantInstallHow": "On {name}: Android's Settings › Apps › Special app access › Install unknown apps › Super Connectify.",
   "@warnCantInstallHow": {
     "description": "Phone to phone (§4.22)",
     "placeholders": {
@@ -4206,7 +4214,7 @@
   "@phoneInstall": {
     "description": "Phone to phone (§4.22)"
   },
-  "phoneInstallAllowBody": "Android needs your OK once before KDE Connectify can install apps. Turn on Allow from this source, then come back.",
+  "phoneInstallAllowBody": "Android needs your OK once before Super Connectify can install apps. Turn on Allow from this source, then come back.",
   "@phoneInstallAllowBody": {
     "description": "Phone to phone (§4.22)"
   },
@@ -4277,7 +4285,7 @@
   "@news035AppsTitle": {
     "description": "What's New 0.3.5"
   },
-  "news035AppsBody": "KDE Connectify shows what's missing or older there, and Android asks before installing. An app's data and logins stay behind.",
+  "news035AppsBody": "Super Connectify shows what's missing or older there, and Android asks before installing. An app's data and logins stay behind.",
   "@news035AppsBody": {
     "description": "What's New 0.3.5"
   },
@@ -4335,7 +4343,7 @@
   "@settingsSendCopied": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
-  "settingsSendCopiedCaption": "Each time you come back to KDE Connectify, what you copied goes to connected computers. Passwords too, so leave it off if unsure.",
+  "settingsSendCopiedCaption": "Each time you come back to Super Connectify, what you copied goes to connected computers. Passwords too, so leave it off if unsure.",
   "@settingsSendCopiedCaption": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
@@ -4351,7 +4359,7 @@
   "@doctorAllGood": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
-  "doctorAllGoodDetail": "If your computer still doesn't show, its firewall may be in the way, or KDE Connectify isn't running there.",
+  "doctorAllGoodDetail": "If your computer still doesn't show, its firewall may be in the way, or Super Connectify isn't running there.",
   "@doctorAllGoodDetail": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
@@ -4379,11 +4387,11 @@
   "@doctorVpnDetail": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
-  "doctorBattery": "Battery saving can stop KDE Connectify",
+  "doctorBattery": "Battery saving can stop Super Connectify",
   "@doctorBattery": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
-  "doctorBatteryDetail": "{maker} phones can close KDE Connectify in the background.",
+  "doctorBatteryDetail": "{maker} phones can close Super Connectify in the background.",
   "@doctorBatteryDetail": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button.",
     "placeholders": {
@@ -4396,7 +4404,7 @@
   "@doctorPowerSave": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
-  "doctorPowerSaveDetail": "It limits what KDE Connectify can do while the screen is off.",
+  "doctorPowerSaveDetail": "It limits what Super Connectify can do while the screen is off.",
   "@doctorPowerSaveDetail": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
@@ -4404,7 +4412,7 @@
   "@doctorDataSaver": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
-  "doctorDataSaverDetail": "It can stop KDE Connectify from connecting in the background.",
+  "doctorDataSaverDetail": "It can stop Super Connectify from connecting in the background.",
   "@doctorDataSaverDetail": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
@@ -4444,7 +4452,7 @@
   "@news035CopyBody": {
     "description": "Snap, Copy to Computer, Connection Doctor or USB button."
   },
-  "controlsNoDnd": "Allow Do Not Disturb access to KDE Connectify on the phone first",
+  "controlsNoDnd": "Allow Do Not Disturb access to Super Connectify on the phone first",
   "@controlsNoDnd": {
     "description": "Phone controls, computer notifications, snap."
   },
@@ -4456,7 +4464,7 @@
   "@controlsDenied": {
     "description": "Phone controls, computer notifications, snap."
   },
-  "snapNoCamera": "KDE Connectify needs the camera permission",
+  "snapNoCamera": "Super Connectify needs the camera permission",
   "@snapNoCamera": {
     "description": "Phone controls, computer notifications, snap."
   },
@@ -4731,7 +4739,7 @@
   "@deckGridSmaller": {
     "description": "Deck grid: more cells, smaller tiles (plus button)"
   },
-  "deviceControlNoOverlayPermission": "Letting a computer control this phone needs the 'Display over other apps' permission. Enable it in Android settings for KDE Connectify.",
+  "deviceControlNoOverlayPermission": "Letting a computer control this phone needs the 'Display over other apps' permission. Enable it in Android settings for Super Connectify.",
   "@deviceControlNoOverlayPermission": {
     "description": "Error when the draw-over-apps permission was refused for a control session"
   },
@@ -4805,7 +4813,7 @@
   },
   "deviceDownloaded": "Saved {name}",
   "@deviceDownloaded": {
-    "description": "File saved into Downloads/KDE Connectify"
+    "description": "File saved into Downloads/Super Connectify"
   },
   "deviceUploadedTo": "Uploaded to {name}",
   "@deviceUploadedTo": {

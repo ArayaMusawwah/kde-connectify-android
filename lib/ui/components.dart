@@ -766,7 +766,7 @@ class KdeConnectifyMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'KDE Connectify',
+    label: 'Super Connectify',
     image: true,
     child: CustomPaint(
       size: Size.square(size),
@@ -843,7 +843,7 @@ class _Mark extends CustomPainter {
       old.sender != sender || old.receiver != receiver;
 }
 
-/// Mark plus the "KDE Connectify" name.
+/// Mark plus the "Super Connectify" name.
 class Wordmark extends StatelessWidget {
   const Wordmark({
     super.key,
@@ -877,7 +877,7 @@ class Wordmark extends StatelessWidget {
           LinksyMark(key: markKey, size: 30, onBlue: onBlue),
         const SizedBox(width: 8),
         Text(
-          'KDE Connectify',
+          'Super Connectify',
           style: sora(
             24,
             weight: FontWeight.w700,

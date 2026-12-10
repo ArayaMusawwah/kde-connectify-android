@@ -68,15 +68,15 @@ void main() {
     expect(r.apkName(null), 'linksy-0.2.4.apk');
   });
 
-  test('the APK for kde-connectify asset names', () {
+  test('the APK for superconnectify asset names', () {
     final r = AppRelease.newest(
       jsonEncode([
-        _release('v0.2.4', ['kde-connectify-v0.2.4.apk', 'kde-connectify-v0.2.4-arm64.apk']),
+        _release('v0.2.4', ['superconnectify-v0.2.4.apk', 'superconnectify-v0.2.4-arm64.apk']),
       ]),
     )!;
-    expect(r.apkName('arm64-v8a'), 'kde-connectify-v0.2.4-arm64.apk');
-    expect(r.apkName('armeabi-v7a'), 'kde-connectify-v0.2.4.apk');
-    expect(r.apkName(null), 'kde-connectify-v0.2.4.apk');
+    expect(r.apkName('arm64-v8a'), 'superconnectify-v0.2.4-arm64.apk');
+    expect(r.apkName('armeabi-v7a'), 'superconnectify-v0.2.4.apk');
+    expect(r.apkName(null), 'superconnectify-v0.2.4.apk');
   });
 
   test('versions compare by number', () {

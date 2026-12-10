@@ -4,13 +4,13 @@
     <string name="channel_incoming_files">Rakitra miditra</string>
     <string name="accept">Ekena</string>
     <string name="decline">Lavina</string>
-    <string name="keep_alive_default">Mifandray i KDE Connectify</string>
+    <string name="keep_alive_default">Mifandray i Super Connectify</string>
     <string name="your_computer">Ny solosainao</string>
-    <string name="locate_not_allowed">Tsy nahazo alalana hampiasa ny toerana misy ity finday ity i KDE Connectify</string>
+    <string name="locate_not_allowed">Tsy nahazo alalana hampiasa ny toerana misy ity finday ity i Super Connectify</string>
     <string name="locate_off">Maty ny toerana (localisation) amin\'ity finday ity</string>
     <string name="locate_timeout">Tsy hitan\'ity finday ity ara-potoana ny toerana misy azy</string>
-    <string name="locate_open_app">Sokafy i KDE Connectify amin\'ny finday hizarana ny toerana misy azy</string>
-    <string name="channel_news">Vaovao avy amin\'i KDE Connectify</string>
+    <string name="locate_open_app">Sokafy i Super Connectify amin\'ny finday hizarana ny toerana misy azy</string>
+    <string name="channel_news">Vaovao avy amin\'i Super Connectify</string>
     <string name="channel_staying">Mitoetra mifandray</string>
     <string name="channel_transfers">Fandefasana rakitra</string>
     <string name="camera_didnt_start">Tsy nandeha ny fakantsary.</string>
@@ -34,7 +34,7 @@
     <string name="channel_arrived">Avy amin\'ny solosainao</string>
     <string name="controlled_from">Fehezina avy amin\'i %1$s</string>
     <string name="copy_to_computer">Adikao any amin\'ny solosaina</string>
-    <string name="keep_alive_boot">Vonona ho an\'ny solosainao i KDE Connectify</string>
+    <string name="keep_alive_boot">Vonona ho an\'ny solosainao i Super Connectify</string>
     <string name="phone_storage">Fitehirizan\'ny finday</string>
     <string name="snap_no_camera">Tsy misy app fakan-tsary amin\'ity finday ity</string>
     <string name="snap_to_computer">Sary mankany amin\'ny solosaina</string>

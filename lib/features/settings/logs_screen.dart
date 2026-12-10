@@ -34,10 +34,10 @@ class _LogsScreenState extends State<LogsScreen> {
     if (!mounted) return;
     setState(
       () => _phone = {
-        'KDE Connectify': version ?? '?',
+        'Super Connectify': version ?? '?',
         'ID': c.node.info.shortId,
         ...report,
-        'Wi-Fi Direct in KDE Connectify': c.directOn ? 'on' : 'off',
+        'Wi-Fi Direct in Super Connectify': c.directOn ? 'on' : 'off',
       },
     );
   }

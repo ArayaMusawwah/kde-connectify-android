@@ -603,7 +603,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
     });
     unawaited(
       log.load().then((_) async {
-        log.add('KDE Connectify ${await LinksyPlatform.appVersion() ?? ''} started');
+        log.add('Super Connectify ${await LinksyPlatform.appVersion() ?? ''} started');
       }),
     );
     unawaited(_loadPlatform());
@@ -1868,7 +1868,7 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
     return remote;
   }
 
-  /// Saves a file from the computer into Downloads/KDE Connectify, where the
+  /// Saves a file from the computer into Downloads/Super Connectify, where the
   /// file manager finds it; answers where it landed.
   Future<String> fsDownloadToPhone(
     String id,

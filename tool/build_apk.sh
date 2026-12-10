@@ -12,9 +12,9 @@ flutter build apk --target-platform android-arm64 --release
 
 # Ensure friendly named APK is copied into flutter-apk directory
 V=$(sed -n 's/^version: \([0-9.]*\)+.*/\1/p' pubspec.yaml)
-NAMED_APK="build/app/outputs/flutter-apk/kde-connectify-v$V-arm64.apk"
-if [ -f "build/app/outputs/apk/release/kde-connectify-v$V.apk" ]; then
-    cp "build/app/outputs/apk/release/kde-connectify-v$V.apk" "$NAMED_APK"
+NAMED_APK="build/app/outputs/flutter-apk/superconnectify-v$V-arm64.apk"
+if [ -f "build/app/outputs/apk/release/superconnectify-v$V.apk" ]; then
+    cp "build/app/outputs/apk/release/superconnectify-v$V.apk" "$NAMED_APK"
 elif [ -f "build/app/outputs/flutter-apk/app-release.apk" ]; then
     cp "build/app/outputs/flutter-apk/app-release.apk" "$NAMED_APK"
 fi

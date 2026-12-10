@@ -33,7 +33,7 @@ void main() {
     calls.clear();
     access = photos = false;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('org.kde.connectify/platform'),
+      const MethodChannel('org.kde.superconnectify/platform'),
       (call) async {
         calls.add(call);
         return switch (call.method) {
@@ -91,7 +91,7 @@ void main() {
   Future<void> taps(WidgetTester tester, String feature) async {
     tapped = {'name': 'Studio Desktop', 'feature': feature};
     await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
-      'org.kde.connectify/platform',
+      'org.kde.superconnectify/platform',
       const StandardMethodCodec().encodeMethodCall(const MethodCall('turnOn')),
       (_) {},
     );

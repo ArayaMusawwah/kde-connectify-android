@@ -9,10 +9,10 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'KDE Connectify';
+  String get appTitle => 'Super Connectify';
 
   @override
-  String get onboardingWelcome => '欢迎使用 KDE Connectify';
+  String get onboardingWelcome => '欢迎使用 Super Connectify';
 
   @override
   String get onboardingChooseLanguage => '选择语言';
@@ -24,11 +24,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingContinue => '继续';
 
   @override
-  String get onboardingSetUpTitle => '设置 KDE Connectify';
+  String get onboardingSetUpTitle => '设置 Super Connectify';
 
   @override
   String get onboardingSetUpSubtitle =>
-      '选择 KDE Connectify 可以做什么。除非你同意，任何内容都不会离开这部手机。';
+      '选择 Super Connectify 可以做什么。除非你同意，任何内容都不会离开这部手机。';
 
   @override
   String get onboardingNotifications => '通知';
@@ -54,7 +54,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingBackgroundDetail =>
-      'KDE Connectify 关闭后，文件和来电功能仍可使用。会显示一条安静的通知。';
+      'Super Connectify 关闭后，文件和来电功能仍可使用。会显示一条安静的通知。';
 
   @override
   String get onboardingFolder => '与电脑共享文件夹';
@@ -92,7 +92,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingAnytime => '这些选项都可以随时在“设置”中开启或关闭。';
 
   @override
-  String get onboardingStart => '开始使用 KDE Connectify';
+  String get onboardingStart => '开始使用 Super Connectify';
 
   @override
   String get onboardingBack => '返回';
@@ -110,7 +110,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ctlClipboardCopyFailed => '无法放到剪贴板';
 
   @override
-  String get ctlLocateOff => '这部手机上的 KDE Connectify 已关闭定位';
+  String get ctlLocateOff => '这部手机上的 Super Connectify 已关闭定位';
 
   @override
   String get ctlYourComputer => '你的电脑';
@@ -161,10 +161,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ctlScreenPermission => '共享屏幕需要 Android 授予录屏权限。';
 
   @override
-  String get ctlCameraPermission => 'KDE Connectify 需要相机权限才能用作摄像头。';
+  String get ctlCameraPermission => 'Super Connectify 需要相机权限才能用作摄像头。';
 
   @override
-  String get ctlMicrophonePermission => 'KDE Connectify 需要麦克风权限才能用作麦克风。';
+  String get ctlMicrophonePermission => 'Super Connectify 需要麦克风权限才能用作麦克风。';
 
   @override
   String get ctlTerminalTitle => '终端';
@@ -756,10 +756,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeUpdateTitle => '更新 KDE Connectify 以保持连接';
+  String get homeUpdateTitle => '更新 Super Connectify 以保持连接';
 
   @override
-  String get homeUpdateBody => '你的电脑使用的 KDE Connectify 比此应用更新。';
+  String get homeUpdateBody => '你的电脑使用的 Super Connectify 比此应用更新。';
 
   @override
   String get homeGetUpdate => '获取更新';
@@ -771,7 +771,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homePair => '配对';
 
   @override
-  String get homeStepOpen => '在电脑上打开 KDE Connectify';
+  String get homeStepOpen => '在电脑上打开 Super Connectify';
 
   @override
   String get homeStepChoose => '选择“添加设备”';
@@ -789,7 +789,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairingAddDevice => '添加设备';
 
   @override
-  String get pairingAddDeviceHint => '在另一台设备上打开 KDE Connectify，然后选择“添加设备”。';
+  String get pairingAddDeviceHint => '在另一台设备上打开 Super Connectify，然后选择“添加设备”。';
 
   @override
   String get pairingScanQr => '扫描二维码';
@@ -812,7 +812,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairingWithOtherDevice => '正在与另一台设备配对…';
 
   @override
-  String get pairingAddressHint => '可在另一台设备上 KDE Connectify 的“偏好设置”中找到。';
+  String get pairingAddressHint => '可在另一台设备上 Super Connectify 的“偏好设置”中找到。';
 
   @override
   String pairingPortHint(String port) {
@@ -844,7 +844,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pairingCodesMatch => '代码一致';
 
   @override
-  String get scanNeedsCamera => 'KDE Connectify 需要相机来扫描配对码。请允许使用，或通过地址配对。';
+  String get scanNeedsCamera => 'Super Connectify 需要相机来扫描配对码。请允许使用，或通过地址配对。';
 
   @override
   String get scanCameraUnavailable => '相机不可用。';
@@ -857,10 +857,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scanWrongCode =>
-      '这不是 KDE Connectify 代码。请在电脑上打开 KDE Connectify → 用二维码配对。';
+      '这不是 Super Connectify 代码。请在电脑上打开 Super Connectify → 用二维码配对。';
 
   @override
-  String get scanHint => '在电脑上打开 KDE Connectify，然后选择“添加设备”。';
+  String get scanHint => '在电脑上打开 Super Connectify，然后选择“添加设备”。';
 
   @override
   String get shareSheetPutOnClipboard => '放到剪贴板';
@@ -884,7 +884,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareSheetNoClipboardFiles =>
-      '你的电脑都还不支持把文件放到剪贴板。请在电脑上更新 KDE Connectify。';
+      '你的电脑都还不支持把文件放到剪贴板。请在电脑上更新 Super Connectify。';
 
   @override
   String get shareSheetNoComputers => '先配对一台电脑，然后就能从任意应用分享给它。';
@@ -997,7 +997,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get appCouldntStart => 'KDE Connectify 无法启动';
+  String get appCouldntStart => 'Super Connectify 无法启动';
 
   @override
   String get commonDismiss => '关闭';
@@ -1135,7 +1135,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get settingsSaveLocationPath => '下载 › KDE Connectify';
+  String get settingsSaveLocationPath => '下载 › Super Connectify';
 
   @override
   String get settingsAcceptFromMyDevices => '自动接受我的设备';
@@ -1160,14 +1160,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsKeepRunningCaption =>
-      'KDE Connectify 关闭后，文件、照片备份和来电功能仍可使用。会显示一条安静的通知。';
+      'Super Connectify 关闭后，文件、照片备份和来电功能仍可使用。会显示一条安静的通知。';
 
   @override
   String get settingsStartAtBoot => '手机启动时启动';
 
   @override
   String get settingsStartAtBootCaption =>
-      '重启后，无需打开 KDE Connectify，你的电脑也能看到这部手机。会显示一条静默通知。';
+      '重启后，无需打开 Super Connectify，你的电脑也能看到这部手机。会显示一条静默通知。';
 
   @override
   String get settingsAwayFromHome => '离家时';
@@ -1180,11 +1180,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsRelay => '中继服务器';
 
   @override
-  String get settingsRelayDefault => 'KDE Connectify 自带';
+  String get settingsRelayDefault => 'Super Connectify 自带';
 
   @override
   String get settingsRelayCaption =>
-      '你自己托管的中继地址，例如 https://relay.example.com。留空则使用 KDE Connectify 的中继。请在每台设备上设置相同的中继。';
+      '你自己托管的中继地址，例如 https://relay.example.com。留空则使用 Super Connectify 的中继。请在每台设备上设置相同的中继。';
 
   @override
   String get settingsWithYourComputers => '与你的电脑';
@@ -1208,7 +1208,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsFilesAllCaption => '你的电脑可以打开这部手机上的所有文件。';
 
   @override
-  String get settingsFilesAllAllow => '在 Android 设置中允许 KDE Connectify“访问所有文件”。';
+  String get settingsFilesAllAllow =>
+      '在 Android 设置中允许 Super Connectify“访问所有文件”。';
 
   @override
   String get settingsBrowseFilesChoose =>
@@ -1236,10 +1237,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsLocateCaption =>
-      '电脑可以询问一次这部手机的位置来找到它。不会保留或追踪任何信息。KDE Connectify 打开时可用。';
+      '电脑可以询问一次这部手机的位置来找到它。不会保留或追踪任何信息。Super Connectify 打开时可用。';
 
   @override
-  String get settingsLocatePermission => 'KDE Connectify 需要位置权限才能使用此功能。';
+  String get settingsLocatePermission => 'Super Connectify 需要位置权限才能使用此功能。';
 
   @override
   String get settingsPhotoFolder => '照片文件夹';
@@ -1263,7 +1264,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsDemoCaption =>
-      '连接 KDE Connectify 核心前的模拟设备。这些操作会模拟另一台设备发起的动作。';
+      '连接 Super Connectify 核心前的模拟设备。这些操作会模拟另一台设备发起的动作。';
 
   @override
   String get settingsDemoReceiveFiles => '接收文件';
@@ -1303,7 +1304,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsPermissionsRow => '通知和相机';
 
   @override
-  String get settingsPermissionsWhat => 'KDE Connectify 向 Android 申请哪些权限，以及原因。';
+  String get settingsPermissionsWhat =>
+      'Super Connectify 向 Android 申请哪些权限，以及原因。';
 
   @override
   String get settingsPermissionsBoth => '均已允许。';
@@ -1322,7 +1324,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get permissionsTitle => '权限';
 
   @override
-  String get permissionsIntro => 'KDE Connectify 只申请必要的权限，你之后可以在“设置”中更改任何一项。';
+  String get permissionsIntro => 'Super Connectify 只申请必要的权限，你之后可以在“设置”中更改任何一项。';
 
   @override
   String get permissionsNotifications => '通知';
@@ -1358,7 +1360,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String remoteAsks(String name) {
-    return '$name 上的 KDE Connectify 正在询问是否允许这部手机移动其指针并输入文字。';
+    return '$name 上的 Super Connectify 正在询问是否允许这部手机移动其指针并输入文字。';
   }
 
   @override
@@ -1761,7 +1763,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String sharingCameraRequestDetail(String name) {
-    return '在你停止之前，$name 会把这部手机的相机用作摄像头。运行期间，可在 KDE Connectify 中调整缩放、对焦、光线、镜头和旋转。';
+    return '在你停止之前，$name 会把这部手机的相机用作摄像头。运行期间，可在 Super Connectify 中调整缩放、对焦、光线、镜头和旋转。';
   }
 
   @override
@@ -1887,6 +1889,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get terminalPaste => 'Paste';
 
   @override
+  String get terminalCopyOnSelect => 'Copy on selection';
+
+  @override
+  String get terminalAutocorrect => 'Keyboard autocorrect';
+
+  @override
   String terminalTabEnded(String title, String name) {
     return '“$title”已在 $name 上结束';
   }
@@ -1999,7 +2007,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String terminalCodeDetail(String name) {
-    return '即在 $name 的“偏好设置 › 终端”中设置的代码。KDE Connectify 从不保存它。';
+    return '即在 $name 的“偏好设置 › 终端”中设置的代码。Super Connectify 从不保存它。';
   }
 
   @override
@@ -2125,7 +2133,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String newsHeading(String version) {
-    return 'KDE Connectify $version 新功能';
+    return 'Super Connectify $version 新功能';
   }
 
   @override
@@ -2137,11 +2145,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get newsContinue => '继续';
 
   @override
-  String get newsStar => '在 GitHub 上为 KDE Connectify 点星';
+  String get newsStar => '在 GitHub 上为 Super Connectify 点星';
 
   @override
   String get newsStarCaption =>
-      'KDE Connectify 是自由开源软件。在 GitHub 上点个星，能帮助更多人发现它。';
+      'Super Connectify 是自由开源软件。在 GitHub 上点个星，能帮助更多人发现它。';
 
   @override
   String get news024PrivateTitle => '在任何网络上都不暴露';
@@ -2164,12 +2172,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String updateAvailable(String version) {
-    return 'KDE Connectify $version 已推出';
+    return 'Super Connectify $version 已推出';
   }
 
   @override
   String updateBody(String current) {
-    return '当前是 $current。KDE Connectify 会下载并校验更新，然后 Android 会请你确认安装。';
+    return '当前是 $current。Super Connectify 会下载并校验更新，然后 Android 会请你确认安装。';
   }
 
   @override
@@ -2196,7 +2204,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String updateNewest(String version) {
-    return 'KDE Connectify $version 已是最新版本。';
+    return 'Super Connectify $version 已是最新版本。';
   }
 
   @override
@@ -2209,7 +2217,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateFailedCheck => '下载的文件与该版本的校验和不符，因此没有安装。';
 
   @override
-  String get updateAllow => '请允许 KDE Connectify 安装应用，然后再点一次“立即更新”。';
+  String get updateAllow => '请允许 Super Connectify 安装应用，然后再点一次“立即更新”。';
 
   @override
   String updateFailedInstall(String message) {
@@ -2335,7 +2343,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get news028DirectBody =>
-      '256 MB 及以上的文件通过专属 Wi-Fi 连接直接传到电脑，比经过路由器快得多。电脑需要 KDE Connectify 0.9.9。';
+      '256 MB 及以上的文件通过专属 Wi-Fi 连接直接传到电脑，比经过路由器快得多。电脑需要 Super Connectify 0.9.9。';
 
   @override
   String get news028BackgroundTitle => '大文件，后台传输';
@@ -2378,7 +2386,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get news029PhonesBody =>
-      '两台手机之间的大文件现在直接传输，不经过路由器。两台都需要 KDE Connectify 0.2.9。可以在设置中关闭。';
+      '两台手机之间的大文件现在直接传输，不经过路由器。两台都需要 Super Connectify 0.2.9。可以在设置中关闭。';
 
   @override
   String get news029LogsTitle => '日志';
@@ -2389,7 +2397,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pairingUpdateOlder(String name) {
-    return '更新 $name 上的 KDE Connectify，配对会更安全。';
+    return '更新 $name 上的 Super Connectify，配对会更安全。';
   }
 
   @override
@@ -2408,22 +2416,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noticeAccessGreyed => '对于从网页安装的应用，Android 会将此开关变灰。要允许它：';
 
   @override
-  String get noticeAccessStepInfo => '打开 KDE Connectify 的应用信息。';
+  String get noticeAccessStepInfo => '打开 Super Connectify 的应用信息。';
 
   @override
   String get noticeAccessStepRestricted => '点按右上角的 ⋮，然后点按“允许受限制的设置”。';
 
   @override
-  String get noticeAccessStepAgain => '再次打开“通知使用权”并开启 KDE Connectify。';
+  String get noticeAccessStepAgain => '再次打开“通知使用权”并开启 Super Connectify。';
 
   @override
-  String get noticeAccessPlain => '在 Android 的“通知使用权”中开启 KDE Connectify，然后返回。';
+  String get noticeAccessPlain =>
+      '在 Android 的“通知使用权”中开启 Super Connectify，然后返回。';
 
   @override
   String get commonOpenAppInfo => '打开应用信息';
 
   @override
-  String get batteryGuide => '让 KDE Connectify 保持运行';
+  String get batteryGuide => '让 Super Connectify 保持运行';
 
   @override
   String batteryGuideCaption(String maker) {
@@ -2432,7 +2441,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String batteryIntro(String maker) {
-    return '为了省电，有些手机会关闭后台应用，KDE Connectify 就会漏收文件和通知。在这部 $maker 手机上：';
+    return '为了省电，有些手机会关闭后台应用，Super Connectify 就会漏收文件和通知。在这部 $maker 手机上：';
   }
 
   @override
@@ -2442,37 +2451,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String get batteryXiaomiSaver => '应用信息 › 省电策略：无限制。';
 
   @override
-  String get batteryLockRecents => '在最近任务中，长按 KDE Connectify 并点按锁，这样清理时它会继续运行。';
+  String get batteryLockRecents =>
+      '在最近任务中，长按 Super Connectify 并点按锁，这样清理时它会继续运行。';
 
   @override
   String get batterySamsungUnrestricted => '应用信息 › 电池：不受限制。';
 
   @override
   String get batterySamsungSleeping =>
-      '设置 › 电池 › 后台使用限制：把 KDE Connectify 移出休眠应用和深度休眠应用。';
+      '设置 › 电池 › 后台使用限制：把 Super Connectify 移出休眠应用和深度休眠应用。';
 
   @override
   String get batteryOppoBackground => '应用信息 › 耗电管理：允许后台运行、前台运行和自动启动。';
 
   @override
-  String get batteryVivoBackground => '设置 › 电池 › 后台耗电管理：允许 KDE Connectify。';
+  String get batteryVivoBackground => '设置 › 电池 › 后台耗电管理：允许 Super Connectify。';
 
   @override
   String get batteryHuaweiLaunch =>
-      '设置 › 电池 › 应用启动管理 › KDE Connectify：手动管理，开启自动启动、关联启动和后台活动。';
+      '设置 › 电池 › 应用启动管理 › Super Connectify：手动管理，开启自动启动、关联启动和后台活动。';
 
   @override
   String get batteryUnrestricted => '应用信息 › 应用的电池用量：无限制。';
 
   @override
-  String get batteryKeepRunning => '在 KDE Connectify 中：设置 › 连接 › 在后台保持运行。';
+  String get batteryKeepRunning => '在 Super Connectify 中：设置 › 连接 › 在后台保持运行。';
 
   @override
   String get batteryNames => '不同版本的 Android 中名称会略有不同。';
 
   @override
   String get updatePlayProtect =>
-      'KDE Connectify 可以在你的电脑上显示通知，因此 Play 保护机制可能会阻止安装。如果出现这种情况：';
+      'Super Connectify 可以在你的电脑上显示通知，因此 Play 保护机制可能会阻止安装。如果出现这种情况：';
 
   @override
   String get updateProtectStep1 => 'Play 商店 › 你的头像 › Play 保护机制 › ⚙。';
@@ -2491,11 +2501,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '消息和其他通知会显示在已配对的电脑上，并可直接回复。在 设置 › 与你的电脑 中开启。如果 Android 将开关变灰：应用信息 › ⋮ › 允许受限制的设置。';
 
   @override
-  String get news032BatteryTitle => '让 KDE Connectify 保持运行';
+  String get news032BatteryTitle => '让 Super Connectify 保持运行';
 
   @override
   String get news032BatteryBody =>
-      '设置 › 连接 › 让 KDE Connectify 保持运行 会按你的手机品牌说明需要更改的设置，让 KDE Connectify 在后台继续运行。';
+      '设置 › 连接 › 让 Super Connectify 保持运行 会按你的手机品牌说明需要更改的设置，让 Super Connectify 在后台继续运行。';
 
   @override
   String get settingsReduceMotion => '减少动态效果';
@@ -2529,7 +2539,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deckNothingOffered(String name) {
-    return '$name 还没有允许控制面板做任何事。请在电脑上的 KDE Connectify 中开启相应操作。';
+    return '$name 还没有允许控制面板做任何事。请在电脑上的 Super Connectify 中开启相应操作。';
   }
 
   @override
@@ -2608,7 +2618,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsGalleryCaption => '你的电脑可以浏览这部手机上的照片和视频，并保存你选中的。';
 
   @override
-  String get settingsGalleryDenied => '请在 Android 设置中允许 KDE Connectify 查看你的照片。';
+  String get settingsGalleryDenied =>
+      '请在 Android 设置中允许 Super Connectify 查看你的照片。';
 
   @override
   String get deckGroupNetwork => '网络';
@@ -2744,7 +2755,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String deckNoLayouts(String name) {
-    return '$name 还没有为这部手机设置控制面板。请在电脑上的 KDE Connectify 中创建一个。';
+    return '$name 还没有为这部手机设置控制面板。请在电脑上的 Super Connectify 中创建一个。';
   }
 
   @override
@@ -2761,7 +2772,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get news033DeckBody =>
-      '播放、音量、静音、Wi-Fi 和你自己的命令，在电脑上的 KDE Connectify 中布置，在这里使用：电脑页面 › 控制 › 控制面板。长按控制面板的名称可更换外观。需要电脑上最新版的 KDE Connectify。';
+      '播放、音量、静音、Wi-Fi 和你自己的命令，在电脑上的 Super Connectify 中布置，在这里使用：电脑页面 › 控制 › 控制面板。长按控制面板的名称可更换外观。需要电脑上最新版的 Super Connectify。';
 
   @override
   String get news033PhotosTitle => '在电脑上查看你的照片';
@@ -2816,7 +2827,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noticeAccessStepSwitch =>
-      '打开“通知使用权”并开启 KDE Connectify。如果开关是灰色的，也请点按一下：Android 会拒绝，之后才能进行下一步。';
+      '打开“通知使用权”并开启 Super Connectify。如果开关是灰色的，也请点按一下：Android 会拒绝，之后才能进行下一步。';
 
   @override
   String get noticeAccessOpen => '打开通知使用权';
@@ -2868,7 +2879,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get phoneAllowPhotosCaption =>
-      'KDE Connectify 需要此权限才能在此显示照片。在你发送之前不会传出任何内容。';
+      'Super Connectify 需要此权限才能在此显示照片。在你发送之前不会传出任何内容。';
 
   @override
   String get phoneFiles => '文件和文件夹';
@@ -2978,12 +2989,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String warnCantInstall(String name) {
-    return '$name 需要先允许 KDE Connectify 安装应用';
+    return '$name 需要先允许 Super Connectify 安装应用';
   }
 
   @override
   String warnCantInstallHow(String name) {
-    return '在 $name 上:Android 设置 › 应用 › 特殊应用权限 › 安装未知应用 › KDE Connectify。';
+    return '在 $name 上:Android 设置 › 应用 › 特殊应用权限 › 安装未知应用 › Super Connectify。';
   }
 
   @override
@@ -3015,7 +3026,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get phoneInstallAllowBody =>
-      'KDE Connectify 安装应用前需要你在 Android 中同意一次。请打开“允许来自此来源”,然后返回。';
+      'Super Connectify 安装应用前需要你在 Android 中同意一次。请打开“允许来自此来源”,然后返回。';
 
   @override
   String get phoneInstallAllow => '允许安装';
@@ -3056,7 +3067,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get news035AppsBody =>
-      'KDE Connectify 会显示那边缺少或较旧的应用,安装前 Android 会询问。应用数据和登录信息不会迁移。';
+      'Super Connectify 会显示那边缺少或较旧的应用,安装前 Android 会询问。应用数据和登录信息不会迁移。';
 
   @override
   String get phoneNote => '便条';
@@ -3097,7 +3108,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsSendCopiedCaption =>
-      '每次回到 KDE Connectify，你复制的内容都会发送到已连接的电脑。密码也会发送，如不确定请保持关闭。';
+      '每次回到 Super Connectify，你复制的内容都会发送到已连接的电脑。密码也会发送，如不确定请保持关闭。';
 
   @override
   String get doctorTitle => '为什么看不到我的电脑?';
@@ -3110,7 +3121,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get doctorAllGoodDetail =>
-      '如果电脑仍未显示，可能是防火墙阻止了连接，或电脑上没有运行 KDE Connectify。';
+      '如果电脑仍未显示，可能是防火墙阻止了连接，或电脑上没有运行 Super Connectify。';
 
   @override
   String get doctorWifi => '未连接 Wi-Fi';
@@ -3131,24 +3142,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get doctorVpnDetail => '它可能使这台手机看不到电脑。请关闭它，或允许本地网络。';
 
   @override
-  String get doctorBattery => '省电功能可能会停止 KDE Connectify';
+  String get doctorBattery => '省电功能可能会停止 Super Connectify';
 
   @override
   String doctorBatteryDetail(String maker) {
-    return '$maker 手机可能会在后台关闭 KDE Connectify。';
+    return '$maker 手机可能会在后台关闭 Super Connectify。';
   }
 
   @override
   String get doctorPowerSave => '省电模式已开启';
 
   @override
-  String get doctorPowerSaveDetail => '它会限制 KDE Connectify 在屏幕关闭时的工作。';
+  String get doctorPowerSaveDetail => '它会限制 Super Connectify 在屏幕关闭时的工作。';
 
   @override
   String get doctorDataSaver => '流量节省模式已开启';
 
   @override
-  String get doctorDataSaverDetail => '它可能阻止 KDE Connectify 在后台连接。';
+  String get doctorDataSaverDetail => '它可能阻止 Super Connectify 在后台连接。';
 
   @override
   String get doctorOpenSettings => '打开设置';
@@ -3178,7 +3189,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get news035CopyBody => '在任意应用中选择文本，然后选“复制到电脑”。如果无法连接，设置 › 连接会告诉你原因。';
 
   @override
-  String get controlsNoDnd => '请先在手机上允许 KDE Connectify 访问“勿扰”';
+  String get controlsNoDnd => '请先在手机上允许 Super Connectify 访问“勿扰”';
 
   @override
   String get controlsNoFlashlight => '手电筒现在无法使用';
@@ -3187,7 +3198,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get controlsDenied => 'Android 不允许此操作';
 
   @override
-  String get snapNoCamera => 'KDE Connectify 需要相机权限';
+  String get snapNoCamera => 'Super Connectify 需要相机权限';
 
   @override
   String snapAsked(String name) {
@@ -3394,7 +3405,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deviceControlNoOverlayPermission =>
-      'Letting a computer control this phone needs the \'Display over other apps\' permission. Enable it in Android settings for KDE Connectify.';
+      'Letting a computer control this phone needs the \'Display over other apps\' permission. Enable it in Android settings for Super Connectify.';
 
   @override
   String get deviceSavedCommands => 'Saved Commands';

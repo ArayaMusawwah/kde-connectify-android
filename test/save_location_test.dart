@@ -24,7 +24,7 @@ void main() {
   Future<LinksyController> pumpFiles(WidgetTester tester) async {
     calls.clear();
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('org.kde.connectify/platform'),
+      const MethodChannel('org.kde.superconnectify/platform'),
       (call) async {
         calls.add(call);
         return switch (call.method) {

@@ -61,8 +61,22 @@ class TerminalScreen extends StatefulWidget {
 class _TerminalScreenState extends State<TerminalScreen> {
   TerminalTab? _current;
   final _focus = FocusNode();
+  final _imeKey = GlobalKey<_TerminalImeState>();
   StreamSubscription<TerminalTab>? _gone;
   late final TerminalController _terminalController = TerminalController();
+  String? _composingText;
+  String? _toast;
+  Timer? _toastTimer;
+  String? _lastAutoCopied;
+  bool _selectionChangedDuringTouch = false;
+
+  /// Copy selected text automatically when the finger lifts.
+  late bool _copyOnSelection =
+      LinksyScope.read(context).prefs['term_copy_on_sel'] != 'false';
+
+  /// Enable Android keyboard autocorrect and suggestions.
+  late bool _autocorrect =
+      LinksyScope.read(context).prefs['term_autocorrect'] != 'false';
 
   /// The terminal's text size, pinched; kept for next time.
   late double _fontSize =
@@ -103,64 +117,109 @@ class _TerminalScreenState extends State<TerminalScreen> {
     if (_pointers.length < 2 && _pinchStart != null) {
       _pinchStart = null;
       LinksyScope.read(context).setPref('term_font', '$_fontSize');
+      _showToast('${_fontSize.toStringAsFixed(_fontSize % 1 == 0 ? 0 : 1)}pt');
+    }
+    if (_pointers.isEmpty && _copyOnSelection && _selectionChangedDuringTouch) {
+      _selectionChangedDuringTouch = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _autoCopySelection();
+      });
     }
   }
 
-  void _onLongPress(LongPressStartDetails details) {
-    if (_terminalController.selection == null) return;
-    final selection = _terminalController.selection!;
-    final text = _current!.term.buffer.getText(selection);
-    if (text.isEmpty) return;
-
-    // Show context menu for copy
-    showMenu<String>(
-      context: context,
-      position: RelativeRect.fromLTRB(
-        details.globalPosition.dx,
-        details.globalPosition.dy,
-        details.globalPosition.dx,
-        details.globalPosition.dy,
-      ),
-      items: [
-        PopupMenuItem<String>(
-          value: 'copy',
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.copy, size: 18),
-              const SizedBox(width: 8),
-              Text(context.l10n.terminalCopy),
-            ],
-          ),
-        ),
-        PopupMenuItem<String>(
-          value: 'paste',
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.content_paste, size: 18),
-              const SizedBox(width: 8),
-              Text(context.l10n.terminalPaste),
-            ],
-          ),
-        ),
-      ],
-    ).then((value) {
-      if (value == 'copy') {
-        Clipboard.setData(ClipboardData(text: text));
-      } else if (value == 'paste') {
-        Clipboard.getData('text/plain').then((data) {
-          if (data != null && data.text != null && data.text!.isNotEmpty) {
-            _current!.term.paste(data.text!);
-          }
-        });
-      }
+  void _showToast(String msg) {
+    _toastTimer?.cancel();
+    setState(() => _toast = msg);
+    _toastTimer = Timer(const Duration(milliseconds: 1400), () {
+      if (mounted) setState(() => _toast = null);
     });
+  }
+
+  String _selectedText(TerminalTab? tab) {
+    final sel = _terminalController.selection;
+    if (tab == null || sel == null) return '';
+    final raw = tab.term.buffer.getText(sel);
+    return raw
+        .replaceAll('\r\n', '\n')
+        .split('\n')
+        .map((line) => line.trimRight())
+        .join('\n');
+  }
+
+  void _autoCopySelection() {
+    final tab = _activeTab;
+    final text = _selectedText(tab);
+    if (text.isEmpty || text == _lastAutoCopied) return;
+    _lastAutoCopied = text;
+    Clipboard.setData(ClipboardData(text: text));
+    _showToast(context.l10n.activityCopied);
+  }
+
+  void _copySelection(TerminalTab tab) {
+    final text = _selectedText(tab);
+    if (text.isEmpty) return;
+    _lastAutoCopied = text;
+    Clipboard.setData(ClipboardData(text: text));
+    _terminalController.clearSelection();
+    _showToast(context.l10n.activityCopied);
+  }
+
+  Future<void> _paste(TerminalTab tab) async {
+    final data = await Clipboard.getData('text/plain');
+    final raw = data?.text;
+    if (!mounted || raw == null || raw.isEmpty) return;
+    if (tab.ctrl) tab.toggleCtrl();
+    if (tab.alt) tab.toggleAlt();
+    final normalized = raw.replaceAll('\r\n', '\n');
+    if (tab.term.bracketedPasteMode) {
+      tab.term.paste(normalized);
+    } else {
+      tab.term.textInput(normalized.replaceAll('\n', '\r'));
+    }
+    _terminalController.clearSelection();
+    _imeKey.currentState?.resetBuffer();
+  }
+
+  void _toggleCopyOnSelection() {
+    final next = !_copyOnSelection;
+    setState(() => _copyOnSelection = next);
+    LinksyScope.read(context).setPref('term_copy_on_sel', '$next');
+  }
+
+  void _toggleAutocorrect() {
+    final next = !_autocorrect;
+    setState(() {
+      _autocorrect = next;
+      _composingText = null;
+    });
+    LinksyScope.read(context).setPref('term_autocorrect', '$next');
+  }
+
+  void _commitImeText(TerminalTab tab, String text) {
+    if (text.isEmpty) return;
+    final parts = text.split('\n');
+    for (var i = 0; i < parts.length; i++) {
+      final part = parts[i];
+      if (part.isNotEmpty) {
+        tab.term.textInput(part);
+      }
+      if (i < parts.length - 1) {
+        tab.special(TerminalKey.enter);
+      }
+    }
+  }
+
+  TerminalTab? get _activeTab {
+    final tabs = LinksyScope.read(context).terminals.of(widget.deviceId);
+    final tab = _current;
+    if (tab == null || !tabs.contains(tab)) return tabs.lastOrNull;
+    return tab;
   }
 
   @override
   void initState() {
     super.initState();
+    _terminalController.addListener(_onSelectionChanged);
     // `exit` typed in the shell (or Close): the tab goes, and says so.
     _gone = LinksyScope.read(context).terminals.gone.listen((t) {
       if (!mounted || t.deviceId != widget.deviceId) return;
@@ -177,8 +236,21 @@ class _TerminalScreenState extends State<TerminalScreen> {
     });
   }
 
+  void _onSelectionChanged() {
+    if (_terminalController.selection == null) {
+      _lastAutoCopied = null;
+      _selectionChangedDuringTouch = false;
+    } else {
+      _selectionChangedDuringTouch = true;
+    }
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    _toastTimer?.cancel();
+    _terminalController.removeListener(_onSelectionChanged);
+    _terminalController.dispose();
     _gone?.cancel();
     _focus.dispose();
     super.dispose();
@@ -271,6 +343,13 @@ class _TerminalScreenState extends State<TerminalScreen> {
                     deviceId: widget.deviceId,
                     name: _name,
                     tab: tab,
+                    copyOnSelection: _copyOnSelection,
+                    autocorrect: _autocorrect,
+                    onToggleCopyOnSelection: _toggleCopyOnSelection,
+                    onToggleAutocorrect: _toggleAutocorrect,
+                    onPaste: tab == null || tab.state != TabState.live
+                        ? null
+                        : () => _paste(tab!),
                     onDetach: tab == null || tab.state != TabState.live
                         ? null
                         : () => tab!.detach(),
@@ -313,8 +392,28 @@ class _TerminalScreenState extends State<TerminalScreen> {
                                       onPointerMove: _pointerMove,
                                       onPointerUp: _pointerUp,
                                       onPointerCancel: _pointerUp,
-                                      child: GestureDetector(
-                                        onLongPressStart: _onLongPress,
+                                      child: _TerminalIme(
+                                        key: _imeKey,
+                                        focusNode: _focus,
+                                        enabled:
+                                            _autocorrect &&
+                                            tab.state == TabState.live,
+                                        onCommit: (text) =>
+                                            _commitImeText(tab!, text),
+                                        onBackspace: (count) {
+                                          for (var i = 0; i < count; i++) {
+                                            tab!.special(TerminalKey.backspace);
+                                          }
+                                        },
+                                        onEnter: () =>
+                                            tab!.special(TerminalKey.enter),
+                                        onComposing: (text) {
+                                          if (_composingText != text) {
+                                            setState(
+                                              () => _composingText = text,
+                                            );
+                                          }
+                                        },
                                         child: TerminalView(
                                           tab.term,
                                           key: ObjectKey(tab),
@@ -322,8 +421,18 @@ class _TerminalScreenState extends State<TerminalScreen> {
                                           focusNode: _focus,
                                           autofocus: tab.state == TabState.live,
                                           readOnly: tab.state != TabState.live,
+                                          hardwareKeyboardOnly: _autocorrect,
                                           keyboardType: TextInputType.multiline,
                                           controller: _terminalController,
+                                          onTapUp: (_, _) {
+                                            if (_autocorrect &&
+                                                tab!.state == TabState.live &&
+                                                _terminalController.selection ==
+                                                    null) {
+                                              _imeKey.currentState
+                                                  ?.requestKeyboard();
+                                            }
+                                          },
                                           // Nerd Font symbols for prompts
                                           // (starship, powerline) and logos.
                                           textStyle: TerminalStyle(
@@ -364,6 +473,114 @@ class _TerminalScreenState extends State<TerminalScreen> {
                                           ),
                                   ),
                                 ),
+                                Positioned(
+                                  right: 12,
+                                  bottom: 12,
+                                  child: _SelectionBar(
+                                    visible:
+                                        _terminalController.selection != null,
+                                    onCopy: () => _copySelection(tab!),
+                                    onPaste: tab.state == TabState.live
+                                        ? () => _paste(tab!)
+                                        : null,
+                                    onClear: () =>
+                                        _terminalController.clearSelection(),
+                                  ),
+                                ),
+                                if (_toast != null)
+                                  Positioned(
+                                    top: 10,
+                                    right: 12,
+                                    child: IgnorePointer(
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 6,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: _panel,
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          border: Border.all(
+                                            color: Sig.cyan.withValues(
+                                              alpha: 0.5,
+                                            ),
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(
+                                              PhBold.check,
+                                              color: Sig.cyan,
+                                              size: 14,
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Text(
+                                              _toast!,
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 12.5,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                if (_composingText != null &&
+                                    _composingText!.isNotEmpty)
+                                  Positioned(
+                                    left: 12,
+                                    bottom: 12,
+                                    child: IgnorePointer(
+                                      child: Container(
+                                        constraints: const BoxConstraints(
+                                          maxWidth: 240,
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 5,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: _panel,
+                                          borderRadius: BorderRadius.circular(
+                                            14,
+                                          ),
+                                          border: Border.all(
+                                            color: Sig.cyan.withValues(
+                                              alpha: 0.45,
+                                            ),
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Icon(
+                                              Ph.textAa,
+                                              color: Sig.cyan,
+                                              size: 14,
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Flexible(
+                                              child: Text(
+                                                _composingText!,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(
+                                                  color: Colors.white,
+                                                  fontFamily: 'monospace',
+                                                  fontSize: 12.5,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                 Positioned.fill(
                                   child: AnimatedSwitcher(
                                     duration: motion(context),
@@ -381,7 +598,14 @@ class _TerminalScreenState extends State<TerminalScreen> {
                     ),
                   ),
                   if (tab != null && tab.state == TabState.live)
-                    _KeyBar(tab: tab),
+                    _KeyBar(
+                      tab: tab,
+                      onPaste: () => _paste(tab!),
+                      onResetIme: () => _imeKey.currentState?.resetBuffer(),
+                      onToggleKeyboard: _autocorrect
+                          ? () => _imeKey.currentState?.toggleKeyboard()
+                          : null,
+                    ),
                 ],
               ),
             ),
@@ -396,6 +620,11 @@ class _Header extends StatelessWidget {
   const _Header({
     required this.name,
     required this.tab,
+    required this.copyOnSelection,
+    required this.autocorrect,
+    required this.onToggleCopyOnSelection,
+    required this.onToggleAutocorrect,
+    required this.onPaste,
     required this.onDetach,
     required this.onClose,
     required this.deviceId,
@@ -404,6 +633,11 @@ class _Header extends StatelessWidget {
   final String deviceId;
   final String name;
   final TerminalTab? tab;
+  final bool copyOnSelection;
+  final bool autocorrect;
+  final VoidCallback onToggleCopyOnSelection;
+  final VoidCallback onToggleAutocorrect;
+  final VoidCallback? onPaste;
   final VoidCallback? onDetach;
   final VoidCallback? onClose;
 
@@ -465,14 +699,76 @@ class _Header extends StatelessWidget {
             color: Colors.white,
             round: false,
           ),
-          if (tab != null && onDetach != null)
-            PopupMenuButton<String>(
-              tooltip: l.terminalMenu,
-              icon: const Icon(Ph.dotsThree, color: Colors.white),
-              color: _panel,
-              onSelected: (v) =>
-                  v == 'detach' ? onDetach?.call() : onClose?.call(),
-              itemBuilder: (_) => [
+          PopupMenuButton<String>(
+            tooltip: l.terminalMenu,
+            icon: const Icon(Ph.dotsThree, color: Colors.white),
+            color: _panel,
+            onSelected: (v) {
+              switch (v) {
+                case 'paste':
+                  onPaste?.call();
+                case 'copy_sel':
+                  onToggleCopyOnSelection();
+                case 'autocorrect':
+                  onToggleAutocorrect();
+                case 'detach':
+                  onDetach?.call();
+              }
+            },
+            itemBuilder: (_) => [
+              if (onPaste != null)
+                PopupMenuItem(
+                  value: 'paste',
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Ph.clipboardText,
+                        color: Colors.white,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 10),
+                      Text(
+                        l.terminalPaste,
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+              PopupMenuItem(
+                value: 'copy_sel',
+                child: Row(
+                  children: [
+                    Icon(
+                      PhBold.check,
+                      color: copyOnSelection ? Sig.cyan : Colors.transparent,
+                      size: 16,
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      l.terminalCopyOnSelect,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+              PopupMenuItem(
+                value: 'autocorrect',
+                child: Row(
+                  children: [
+                    Icon(
+                      PhBold.check,
+                      color: autocorrect ? Sig.cyan : Colors.transparent,
+                      size: 16,
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      l.terminalAutocorrect,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+              if (tab != null && onDetach != null)
                 PopupMenuItem(
                   value: 'detach',
                   child: Text(
@@ -480,8 +776,8 @@ class _Header extends StatelessWidget {
                     style: const TextStyle(color: Colors.white),
                   ),
                 ),
-              ],
-            ),
+            ],
+          ),
           if (tab != null)
             Padding(
               padding: const EdgeInsets.only(left: 4),
@@ -797,9 +1093,17 @@ class _StateCard extends StatelessWidget {
 /// Keys a phone keyboard lacks, above it: Esc, Ctrl and Alt (for the next
 /// key), Tab, arrows and the symbols shells want.
 class _KeyBar extends StatelessWidget {
-  const _KeyBar({required this.tab});
+  const _KeyBar({
+    required this.tab,
+    required this.onPaste,
+    this.onResetIme,
+    this.onToggleKeyboard,
+  });
 
   final TerminalTab tab;
+  final VoidCallback onPaste;
+  final VoidCallback? onResetIme;
+  final VoidCallback? onToggleKeyboard;
 
   @override
   Widget build(BuildContext context) {
@@ -812,7 +1116,10 @@ class _KeyBar extends StatelessWidget {
     }) => Padding(
       padding: const EdgeInsets.only(right: 6),
       child: Pressable.builder(
-        onTap: onTap,
+        onTap: () {
+          onResetIme?.call();
+          onTap();
+        },
         scale: 0.9,
         semanticLabel: label,
         builder: (context, down) => AnimatedContainer(
@@ -856,6 +1163,9 @@ class _KeyBar extends StatelessWidget {
             key('Ctrl', tab.toggleCtrl, on: tab.ctrl),
             key('Alt', tab.toggleAlt, on: tab.alt),
             key('Tab', () => tab.special(TerminalKey.tab)),
+            key(l.terminalPaste, onPaste, icon: Ph.clipboardText),
+            if (onToggleKeyboard != null)
+              key('IME', onToggleKeyboard!, icon: Ph.keyboard),
             key(
               l.terminalKeyLeft,
               () => tab.special(TerminalKey.arrowLeft),
@@ -1051,4 +1361,291 @@ class _CodeSheetState extends State<_CodeSheet> {
       ),
     );
   }
+}
+
+/// Floating Termius-style selection action bar (Copy / Paste / Clear).
+class _SelectionBar extends StatelessWidget {
+  const _SelectionBar({
+    required this.visible,
+    required this.onCopy,
+    required this.onPaste,
+    required this.onClear,
+  });
+
+  final bool visible;
+  final VoidCallback onCopy;
+  final VoidCallback? onPaste;
+  final VoidCallback onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AnimatedSwitcher(
+      duration: motion(context, 150),
+      child: !visible
+          ? const SizedBox.shrink()
+          : Material(
+              color: _panel,
+              elevation: 6,
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: _raised),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SmallAction(
+                      label: l.terminalCopy,
+                      icon: Ph.copy,
+                      onTap: onCopy,
+                      color: Colors.white,
+                      fill: Sig.blue,
+                      height: 36,
+                    ),
+                    if (onPaste != null) ...[
+                      const SizedBox(width: 4),
+                      SmallAction(
+                        label: l.terminalPaste,
+                        icon: Ph.clipboardText,
+                        onTap: onPaste,
+                        color: Colors.white,
+                        fill: _raised,
+                        height: 36,
+                      ),
+                    ],
+                    const SizedBox(width: 4),
+                    Pressable(
+                      onTap: onClear,
+                      semanticLabel: l.terminalClose,
+                      child: const SizedBox(
+                        width: 34,
+                        height: 34,
+                        child: Icon(Ph.x, color: _muted, size: 16),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+}
+
+/// Native Android IME bridge that keeps autocorrect and suggestions enabled
+/// (xterm 4.0.0 hardcodes `autocorrect: false` and `enableSuggestions: false`).
+class _TerminalIme extends StatefulWidget {
+  const _TerminalIme({
+    super.key,
+    required this.focusNode,
+    required this.enabled,
+    required this.onCommit,
+    required this.onBackspace,
+    required this.onEnter,
+    required this.onComposing,
+    required this.child,
+  });
+
+  final FocusNode focusNode;
+  final bool enabled;
+  final ValueChanged<String> onCommit;
+  final ValueChanged<int> onBackspace;
+  final VoidCallback onEnter;
+  final ValueChanged<String?> onComposing;
+  final Widget child;
+
+  @override
+  State<_TerminalIme> createState() => _TerminalImeState();
+}
+
+class _TerminalImeState extends State<_TerminalIme> with TextInputClient {
+  static const _sentinel = '  ';
+  static const _initState = TextEditingValue(
+    text: _sentinel,
+    selection: TextSelection.collapsed(offset: _sentinel.length),
+  );
+
+  TextInputConnection? _connection;
+  TextEditingValue _current = _initState;
+  String _syncedText = _sentinel;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.focusNode.addListener(_onFocusChanged);
+    if (widget.enabled && widget.focusNode.hasFocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) requestKeyboard();
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(_TerminalIme oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.focusNode != widget.focusNode) {
+      oldWidget.focusNode.removeListener(_onFocusChanged);
+      widget.focusNode.addListener(_onFocusChanged);
+    }
+    if (!widget.enabled && oldWidget.enabled) {
+      _closeConnection();
+    } else if (widget.enabled &&
+        !oldWidget.enabled &&
+        widget.focusNode.hasFocus) {
+      requestKeyboard();
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.focusNode.removeListener(_onFocusChanged);
+    _closeConnection();
+    super.dispose();
+  }
+
+  void _onFocusChanged() {
+    if (!widget.enabled) return;
+    if (widget.focusNode.hasFocus) {
+      requestKeyboard();
+    } else {
+      _closeConnection();
+    }
+  }
+
+  void requestKeyboard() {
+    if (!widget.enabled) return;
+    if (!widget.focusNode.hasFocus) {
+      widget.focusNode.requestFocus();
+    }
+    if (_connection != null && _connection!.attached) {
+      _connection!.show();
+      return;
+    }
+    _connection = TextInput.attach(
+      this,
+      const TextInputConfiguration(
+        inputType: TextInputType.multiline,
+        inputAction: TextInputAction.newline,
+        keyboardAppearance: Brightness.dark,
+        textCapitalization: TextCapitalization.none,
+        autocorrect: true,
+        enableSuggestions: true,
+        enableIMEPersonalizedLearning: true,
+      ),
+    );
+    _connection!.show();
+    resetBuffer();
+  }
+
+  void resetBuffer() {
+    _syncedText = _sentinel;
+    _current = _initState;
+    if (_connection != null && _connection!.attached) {
+      _connection!.setEditingState(_initState);
+    }
+  }
+
+  void toggleKeyboard() {
+    if (_connection != null && _connection!.attached) {
+      _closeConnection();
+    } else {
+      requestKeyboard();
+    }
+  }
+
+  void _closeConnection() {
+    widget.onComposing(null);
+    if (_connection != null && _connection!.attached) {
+      _connection!.close();
+    }
+    _connection = null;
+    _syncedText = _sentinel;
+    _current = _initState;
+  }
+
+  @override
+  TextEditingValue? get currentTextEditingValue => _current;
+
+  @override
+  AutofillScope? get currentAutofillScope => null;
+
+  @override
+  void updateEditingValue(TextEditingValue value) {
+    _current = value;
+    if (!value.composing.isCollapsed) {
+      widget.onComposing(value.composing.textInside(value.text));
+      return;
+    }
+    widget.onComposing(null);
+
+    final nextText = value.text;
+    // Diff against _syncedText so we never interrupt Gboard/IME mid-sentence.
+    var prefix = 0;
+    final minLen = _syncedText.length < nextText.length
+        ? _syncedText.length
+        : nextText.length;
+    while (prefix < minLen &&
+        _syncedText.codeUnitAt(prefix) == nextText.codeUnitAt(prefix)) {
+      prefix++;
+    }
+
+    final deleted = _syncedText.length - prefix;
+    final added = nextText.substring(prefix);
+
+    if (deleted > 0) {
+      widget.onBackspace(deleted);
+    }
+    if (added.isNotEmpty) {
+      widget.onCommit(added);
+    }
+
+    _syncedText = nextText;
+
+    // Only reset the IME buffer when backspaced past the sentinel, after a
+    // newline, or when the single-line buffer grows large.
+    if (nextText.length < _sentinel.length ||
+        added.contains('\n') ||
+        nextText.length > 200) {
+      resetBuffer();
+    }
+  }
+
+  @override
+  void performAction(TextInputAction action) {
+    if (action == TextInputAction.done ||
+        action == TextInputAction.newline ||
+        action == TextInputAction.send) {
+      widget.onEnter();
+      resetBuffer();
+    }
+  }
+
+  @override
+  void connectionClosed() {
+    _connection = null;
+    widget.onComposing(null);
+  }
+
+  @override
+  void updateFloatingCursor(RawFloatingCursorPoint point) {}
+
+  @override
+  void showAutocorrectionPromptRect(int start, int end) {}
+
+  @override
+  void performPrivateCommand(String action, Map<String, dynamic> data) {}
+
+  @override
+  void insertTextPlaceholder(Size size) {}
+
+  @override
+  void removeTextPlaceholder() {}
+
+  @override
+  void showToolbar() {}
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

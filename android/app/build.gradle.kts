@@ -14,7 +14,7 @@ val hasReleaseKey = keyPropsFile.exists()
 if (hasReleaseKey) keyPropsFile.inputStream().use { keyProps.load(it) }
 
 android {
-    namespace = "org.kde.connectify"
+    namespace = "org.kde.superconnectify"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -24,7 +24,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.kde.connectify"
+        applicationId = "org.kde.superconnectify"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
@@ -68,7 +68,7 @@ android {
             val output = this as? com.android.build.gradle.internal.api.BaseVariantOutputImpl
             val abi = output?.getFilter(com.android.build.OutputFile.ABI)
             val abiPart = if (!abi.isNullOrEmpty()) "-$abi" else ""
-            output?.outputFileName = "kde-connectify-v${variant.versionName}${abiPart}.apk"
+            output?.outputFileName = "superconnectify-v${variant.versionName}${abiPart}.apk"
         }
     }
 }

@@ -57,7 +57,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
     <application
-        android:label="KDE Connectify"
+        android:label="Super Connectify"
         android:allowBackup="false"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -94,6 +94,7 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="superconnectify" android:host="pair"/>
                 <data android:scheme="kdeconnectify" android:host="pair"/>
                 <data android:scheme="connectify" android:host="pair"/>
                 <data android:scheme="linksy" android:host="pair"/>
@@ -116,7 +117,7 @@
         <activity
             android:name=".ShareTarget"
             android:exported="true"
-            android:label="KDE Connectify"
+            android:label="Super Connectify"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
@@ -174,7 +175,7 @@
         <service
             android:name=".PhoneNotifications"
             android:exported="true"
-            android:label="KDE Connectify"
+            android:label="Super Connectify"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService"/>
@@ -214,8 +215,8 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="org.kde.connectify.ACTION_RUN_COMMAND" />
-                <action android:name="org.kde.connectify.ACTION_REFRESH_WIDGET" />
+                <action android:name="org.kde.superconnectify.ACTION_RUN_COMMAND" />
+                <action android:name="org.kde.superconnectify.ACTION_REFRESH_WIDGET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -228,7 +229,7 @@
         <!-- Push notifications (Firebase Cloud Messaging). No analytics. -->
         <service
             android:name=".MediaNotificationListener"
-            android:label="KDE Connectify Media Service"
+            android:label="Super Connectify Media Service"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:exported="true">
             <intent-filter>

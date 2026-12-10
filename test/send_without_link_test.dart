@@ -73,7 +73,7 @@ void main() {
   Future<(LinksyController, _Node)> start(WidgetTester tester) async {
     calls.clear();
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('org.kde.connectify/platform'),
+      const MethodChannel('org.kde.superconnectify/platform'),
       (call) async {
         calls.add(call);
         return switch (call.method) {
@@ -94,7 +94,7 @@ void main() {
 
   Future<void> notice(WidgetTester tester) async {
     await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
-      'org.kde.connectify/platform',
+      'org.kde.superconnectify/platform',
       const StandardMethodCodec().encodeMethodCall(
         const MethodCall('phoneNotification', {'key': 'k'}),
       ),

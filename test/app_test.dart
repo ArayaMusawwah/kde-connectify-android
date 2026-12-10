@@ -66,10 +66,10 @@ void main() {
       )
       ..notifyListeners();
     await tester.pumpAndSettle();
-    expect(find.text('KDE Connectify 0.2.5 Is Available'), findsOneWidget);
+    expect(find.text('Super Connectify 0.2.5 Is Available'), findsOneWidget);
     await tester.tap(find.text('Update Now'));
     await tester.pumpAndSettle();
-    expect(find.text('KDE Connectify 0.2.5 Is Available'), findsNWidgets(2));
+    expect(find.text('Super Connectify 0.2.5 Is Available'), findsNWidgets(2));
     expect(find.textContaining('Faster sending'), findsOneWidget);
     expect(find.text('Later'), findsOneWidget);
   });
@@ -193,7 +193,7 @@ void main() {
         .id;
     const codec = StandardMethodCodec();
     await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
-      'org.kde.connectify/platform',
+      'org.kde.superconnectify/platform',
       codec.encodeMethodCall(
         MethodCall('share', {
           'files': ['/x/a.jpg', '/x/b.jpg'],

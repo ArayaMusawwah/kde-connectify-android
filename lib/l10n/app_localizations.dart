@@ -117,13 +117,13 @@ abstract class AppLocalizations {
   /// The app's name; not translated.
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify'**
+  /// **'Super Connectify'**
   String get appTitle;
 
   /// First screen title.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to KDE Connectify'**
+  /// **'Welcome to Super Connectify'**
   String get onboardingWelcome;
 
   /// No description provided for @onboardingChooseLanguage.
@@ -147,13 +147,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingSetUpTitle.
   ///
   /// In en, this message translates to:
-  /// **'Set up KDE Connectify'**
+  /// **'Set up Super Connectify'**
   String get onboardingSetUpTitle;
 
   /// No description provided for @onboardingSetUpSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Choose what KDE Connectify may do. Nothing leaves this phone until you say so.'**
+  /// **'Choose what Super Connectify may do. Nothing leaves this phone until you say so.'**
   String get onboardingSetUpSubtitle;
 
   /// No description provided for @onboardingNotifications.
@@ -201,7 +201,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingBackgroundDetail.
   ///
   /// In en, this message translates to:
-  /// **'Files and calls keep working when KDE Connectify is closed. Shows a quiet notification.'**
+  /// **'Files and calls keep working when Super Connectify is closed. Shows a quiet notification.'**
   String get onboardingBackgroundDetail;
 
   /// No description provided for @onboardingFolder.
@@ -273,7 +273,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingStart.
   ///
   /// In en, this message translates to:
-  /// **'Start using KDE Connectify'**
+  /// **'Start using Super Connectify'**
   String get onboardingStart;
 
   /// No description provided for @onboardingBack.
@@ -309,7 +309,7 @@ abstract class AppLocalizations {
   /// Sent to the computer (and shown) when it asks for the phone's location but locating is off
   ///
   /// In en, this message translates to:
-  /// **'Locating is turned off in KDE Connectify on this phone'**
+  /// **'Locating is turned off in Super Connectify on this phone'**
   String get ctlLocateOff;
 
   /// Fallback name for a computer whose name is unknown, used inside sentences
@@ -330,7 +330,7 @@ abstract class AppLocalizations {
   /// **'Keeping {names} locked when you leave'**
   String ctlKeepingLocked(String names);
 
-  /// Persistent notification while KDE Connectify keeps running in the background
+  /// Persistent notification while Super Connectify keeps running in the background
   ///
   /// In en, this message translates to:
   /// **'Staying connected to your computers'**
@@ -387,13 +387,13 @@ abstract class AppLocalizations {
   /// Error when the camera permission was refused
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify needs the camera permission to work as a webcam.'**
+  /// **'Super Connectify needs the camera permission to work as a webcam.'**
   String get ctlCameraPermission;
 
   /// Error when the microphone permission was refused
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify needs the microphone permission to be a microphone.'**
+  /// **'Super Connectify needs the microphone permission to be a microphone.'**
   String get ctlMicrophonePermission;
 
   /// Default title of a remote terminal tab
@@ -1365,13 +1365,13 @@ abstract class AppLocalizations {
   /// Title of a warning card when the computers run a newer protocol than this app.
   ///
   /// In en, this message translates to:
-  /// **'Update KDE Connectify to keep connecting'**
+  /// **'Update Super Connectify to keep connecting'**
   String get homeUpdateTitle;
 
   /// Body of the update warning card.
   ///
   /// In en, this message translates to:
-  /// **'Your computers now speak a newer KDE Connectify than this app.'**
+  /// **'Your computers now speak a newer Super Connectify than this app.'**
   String get homeUpdateBody;
 
   /// Button on the update warning card that opens the download page.
@@ -1395,7 +1395,7 @@ abstract class AppLocalizations {
   /// Step 1 of 'Connect your first device'.
   ///
   /// In en, this message translates to:
-  /// **'Open KDE Connectify on your computer'**
+  /// **'Open Super Connectify on your computer'**
   String get homeStepOpen;
 
   /// Step 2 of 'Connect your first device'. “Pair with QR Code” is the desktop app's menu item; translate it as the desktop app does.
@@ -1431,7 +1431,7 @@ abstract class AppLocalizations {
   /// Hint in the 'Add a device' sheet. “Pair with QR Code” is the desktop app's menu item.
   ///
   /// In en, this message translates to:
-  /// **'On the other device, open KDE Connectify and choose “Add Device”.'**
+  /// **'On the other device, open Super Connectify and choose “Add Device”.'**
   String get pairingAddDeviceHint;
 
   /// Option in the 'Add a device' sheet that opens the QR scanner.
@@ -1473,7 +1473,7 @@ abstract class AppLocalizations {
   /// Hint in the 'Pair by address' dialog: where to find the address.
   ///
   /// In en, this message translates to:
-  /// **'It’s in KDE Connectify’s Preferences on the other device.'**
+  /// **'It’s in Super Connectify’s Preferences on the other device.'**
   String get pairingAddressHint;
 
   /// Hint under the address field: the default network port. port is a number like 47200; do not format it.
@@ -1521,7 +1521,7 @@ abstract class AppLocalizations {
   /// Shown in the scanner when camera permission was refused.
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify needs the camera to scan the pairing code. Allow it, or pair by address.'**
+  /// **'Super Connectify needs the camera to scan the pairing code. Allow it, or pair by address.'**
   String get scanNeedsCamera;
 
   /// Shown in the scanner when the camera can't start.
@@ -1542,16 +1542,16 @@ abstract class AppLocalizations {
   /// **'Scan the code'**
   String get scanTitle;
 
-  /// Shown in the scanner when a QR code that isn't a KDE Connectify pairing code was scanned. 'Pair with QR Code' is the desktop app's menu item.
+  /// Shown in the scanner when a QR code that isn't a Super Connectify pairing code was scanned. 'Pair with QR Code' is the desktop app's menu item.
   ///
   /// In en, this message translates to:
-  /// **'That’s not a KDE Connectify code. On your computer, open KDE Connectify → Pair with QR Code.'**
+  /// **'That’s not a Super Connectify code. On your computer, open Super Connectify → Pair with QR Code.'**
   String get scanWrongCode;
 
   /// Hint at the bottom of the QR scanner. “Pair with QR Code” is the desktop app's menu item.
   ///
   /// In en, this message translates to:
-  /// **'On your computer, open KDE Connectify and choose “Add Device”.'**
+  /// **'On your computer, open Super Connectify and choose “Add Device”.'**
   String get scanHint;
 
   /// Title of the share sheet when one shared file goes onto a computer's clipboard.
@@ -1560,7 +1560,7 @@ abstract class AppLocalizations {
   /// **'Put on a clipboard'**
   String get shareSheetPutOnClipboard;
 
-  /// Title of the share sheet when files were shared to KDE Connectify from another app.
+  /// Title of the share sheet when files were shared to Super Connectify from another app.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{Send a file} other{Send {count} files}}'**
@@ -1581,7 +1581,7 @@ abstract class AppLocalizations {
   /// Share sheet, no computer supports files on its clipboard.
   ///
   /// In en, this message translates to:
-  /// **'None of your computers takes files on its clipboard yet. Update KDE Connectify there.'**
+  /// **'None of your computers takes files on its clipboard yet. Update Super Connectify there.'**
   String get shareSheetNoClipboardFiles;
 
   /// Share sheet, no paired computer yet.
@@ -1743,7 +1743,7 @@ abstract class AppLocalizations {
   /// Title of the screen shown when the app fails to start; an error message follows.
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify couldn’t start'**
+  /// **'Super Connectify couldn’t start'**
   String get appCouldntStart;
 
   /// Tooltip of the close button on a notice card.
@@ -1878,7 +1878,7 @@ abstract class AppLocalizations {
   /// **'Yesterday'**
   String get formatYesterday;
 
-  /// Name of this phone's main storage in folder paths, like 'Phone › Download › KDE Connectify'.
+  /// Name of this phone's main storage in folder paths, like 'Phone › Download › Super Connectify'.
   ///
   /// In en, this message translates to:
   /// **'Phone'**
@@ -1938,10 +1938,10 @@ abstract class AppLocalizations {
   /// **'Use {path}'**
   String settingsSaveLocationUse(String path);
 
-  /// Settings row caption: the folder received files go to (Downloads folder, then KDE Connectify subfolder)
+  /// Settings row caption: the folder received files go to (Downloads folder, then Super Connectify subfolder)
   ///
   /// In en, this message translates to:
-  /// **'Downloads › KDE Connectify'**
+  /// **'Downloads › Super Connectify'**
   String get settingsSaveLocationPath;
 
   /// Settings switch: accept files from paired devices automatically
@@ -1989,10 +1989,10 @@ abstract class AppLocalizations {
   /// Caption of the background switch
   ///
   /// In en, this message translates to:
-  /// **'Files, photo backup and calls keep working when KDE Connectify is closed. Shows a quiet notification.'**
+  /// **'Files, photo backup and calls keep working when Super Connectify is closed. Shows a quiet notification.'**
   String get settingsKeepRunningCaption;
 
-  /// Settings switch: start KDE Connectify in the background when the phone restarts
+  /// Settings switch: start Super Connectify in the background when the phone restarts
   ///
   /// In en, this message translates to:
   /// **'Start when the phone starts'**
@@ -2001,7 +2001,7 @@ abstract class AppLocalizations {
   /// Caption of the start-at-boot switch
   ///
   /// In en, this message translates to:
-  /// **'After a restart, your computers see this phone without opening KDE Connectify. Shows a quiet notification.'**
+  /// **'After a restart, your computers see this phone without opening Super Connectify. Shows a quiet notification.'**
   String get settingsStartAtBootCaption;
 
   /// Settings switch: reach computers over the internet
@@ -2025,13 +2025,13 @@ abstract class AppLocalizations {
   /// Caption of the Relay server row when no relay of the user's own is set
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify’s own'**
+  /// **'Super Connectify’s own'**
   String get settingsRelayDefault;
 
   /// Caption of the dialog that asks for the relay's address
   ///
   /// In en, this message translates to:
-  /// **'The address of a relay you host yourself, like https://relay.example.com. Leave it empty for KDE Connectify’s own. Set the same relay on every device.'**
+  /// **'The address of a relay you host yourself, like https://relay.example.com. Leave it empty for Super Connectify’s own. Set the same relay on every device.'**
   String get settingsRelayCaption;
 
   /// Settings section label: features shared with paired computers
@@ -2079,7 +2079,7 @@ abstract class AppLocalizations {
   /// Under All files, before Android allows it
   ///
   /// In en, this message translates to:
-  /// **'Allow “All files access” for KDE Connectify in Android’s settings.'**
+  /// **'Allow “All files access” for Super Connectify in Android’s settings.'**
   String get settingsFilesAllAllow;
 
   /// Caption when no shared folder is chosen yet
@@ -2127,13 +2127,13 @@ abstract class AppLocalizations {
   /// Caption of the locate switch
   ///
   /// In en, this message translates to:
-  /// **'A computer can ask where this phone is, once, to find it. Nothing is kept or tracked. Works while KDE Connectify is open.'**
+  /// **'A computer can ask where this phone is, once, to find it. Nothing is kept or tracked. Works while Super Connectify is open.'**
   String get settingsLocateCaption;
 
   /// Message when the location permission was refused
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify needs the location permission for this.'**
+  /// **'Super Connectify needs the location permission for this.'**
   String get settingsLocatePermission;
 
   /// Settings row: the camera folder backed up to computers
@@ -2175,7 +2175,7 @@ abstract class AppLocalizations {
   /// Explanation of the demo section
   ///
   /// In en, this message translates to:
-  /// **'Simulated devices until the KDE Connectify core is connected. These start what another device would.'**
+  /// **'Simulated devices until the Super Connectify core is connected. These start what another device would.'**
   String get settingsDemoCaption;
 
   /// Demo action: simulate incoming files
@@ -2247,7 +2247,7 @@ abstract class AppLocalizations {
   /// Caption of the permissions row while loading
   ///
   /// In en, this message translates to:
-  /// **'What KDE Connectify asks Android for, and why.'**
+  /// **'What Super Connectify asks Android for, and why.'**
   String get settingsPermissionsWhat;
 
   /// Caption when both permissions are allowed
@@ -2271,7 +2271,7 @@ abstract class AppLocalizations {
   /// Intro text of the permissions sheet
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify asks only for what it needs, and you can change any of these later in Settings.'**
+  /// **'Super Connectify asks only for what it needs, and you can change any of these later in Settings.'**
   String get permissionsIntro;
 
   /// Permission name: notifications
@@ -2337,7 +2337,7 @@ abstract class AppLocalizations {
   /// Detail while waiting for the computer to allow remote control
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify on {name} asks whether this phone may move its pointer and type.'**
+  /// **'Super Connectify on {name} asks whether this phone may move its pointer and type.'**
   String remoteAsks(String name);
 
   /// Title when the remote could not start
@@ -3075,7 +3075,7 @@ abstract class AppLocalizations {
   /// Webcam request explanation
   ///
   /// In en, this message translates to:
-  /// **'{name} gets this phone’s camera as a webcam until you stop. Zoom, focus, light, lenses and rotation are in KDE Connectify while it runs.'**
+  /// **'{name} gets this phone’s camera as a webcam until you stop. Zoom, focus, light, lenses and rotation are in Super Connectify while it runs.'**
   String sharingCameraRequestDetail(String name);
 
   /// Request dialog title; name is a computer
@@ -3264,6 +3264,18 @@ abstract class AppLocalizations {
   /// **'Paste'**
   String get terminalPaste;
 
+  /// Terminal menu toggle: automatically copy selected text to clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Copy on selection'**
+  String get terminalCopyOnSelect;
+
+  /// Terminal menu toggle: enable Android keyboard autocorrect and suggestions
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard autocorrect'**
+  String get terminalAutocorrect;
+
   /// Message: the shell ended on the computer
   ///
   /// In en, this message translates to:
@@ -3447,7 +3459,7 @@ abstract class AppLocalizations {
   /// Code sheet explanation; Preferences › Terminal is the desktop app's menu path
   ///
   /// In en, this message translates to:
-  /// **'The code set on {name} in Preferences › Terminal. KDE Connectify never keeps it.'**
+  /// **'The code set on {name} in Preferences › Terminal. Super Connectify never keeps it.'**
   String terminalCodeDetail(String name);
 
   /// Code field hint when letters are allowed
@@ -3633,7 +3645,7 @@ abstract class AppLocalizations {
   /// Heading on the What's New page
   ///
   /// In en, this message translates to:
-  /// **'What’s New in KDE Connectify {version}'**
+  /// **'What’s New in Super Connectify {version}'**
   String newsHeading(String version);
 
   /// Link to the full release notes
@@ -3648,16 +3660,16 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get newsContinue;
 
-  /// Button that opens KDE Connectify on GitHub
+  /// Button that opens Super Connectify on GitHub
   ///
   /// In en, this message translates to:
-  /// **'Star KDE Connectify on GitHub'**
+  /// **'Star Super Connectify on GitHub'**
   String get newsStar;
 
   /// Under the GitHub star button
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify is free and open source. A star on GitHub helps others find it.'**
+  /// **'Super Connectify is free and open source. A star on GitHub helps others find it.'**
   String get newsStarCaption;
 
   /// 0.2.4 highlight: private discovery
@@ -3699,13 +3711,13 @@ abstract class AppLocalizations {
   /// Card and sheet title when a newer version is out
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify {version} Is Available'**
+  /// **'Super Connectify {version} Is Available'**
   String updateAvailable(String version);
 
   /// Update sheet text
   ///
   /// In en, this message translates to:
-  /// **'This is {current}. KDE Connectify downloads the update and checks it, then Android asks you to install it.'**
+  /// **'This is {current}. Super Connectify downloads the update and checks it, then Android asks you to install it.'**
   String updateBody(String current);
 
   /// Button that downloads and installs the update
@@ -3747,7 +3759,7 @@ abstract class AppLocalizations {
   /// After Check for Updates finds nothing newer
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify {version} is the newest version.'**
+  /// **'Super Connectify {version} is the newest version.'**
   String updateNewest(String version);
 
   /// Settings row that checks for a newer version
@@ -3768,10 +3780,10 @@ abstract class AppLocalizations {
   /// **'The download doesn’t match the release’s checksum, so it wasn’t installed.'**
   String get updateFailedCheck;
 
-  /// KDE Connectify may not install apps yet
+  /// Super Connectify may not install apps yet
   ///
   /// In en, this message translates to:
-  /// **'Allow KDE Connectify to install apps, then tap Update Now again.'**
+  /// **'Allow Super Connectify to install apps, then tap Update Now again.'**
   String get updateAllow;
 
   /// The installer refused
@@ -3993,7 +4005,7 @@ abstract class AppLocalizations {
   /// What's New 0.2.8: Wi-Fi Direct (body)
   ///
   /// In en, this message translates to:
-  /// **'Files of 256 MB or more go straight to your computer over a Wi-Fi link of their own, much faster than through the router. Needs KDE Connectify 0.9.9 on the computer.'**
+  /// **'Files of 256 MB or more go straight to your computer over a Wi-Fi link of their own, much faster than through the router. Needs Super Connectify 0.9.9 on the computer.'**
   String get news028DirectBody;
 
   /// What's New 0.2.8: big files and background transfers (title)
@@ -4077,7 +4089,7 @@ abstract class AppLocalizations {
   /// No description provided for @news029PhonesBody.
   ///
   /// In en, this message translates to:
-  /// **'Big files between two phones now go straight from one to the other, without the router. Both need KDE Connectify 0.2.9. You can turn it off in Settings.'**
+  /// **'Big files between two phones now go straight from one to the other, without the router. Both need Super Connectify 0.2.9. You can turn it off in Settings.'**
   String get news029PhonesBody;
 
   /// No description provided for @news029LogsTitle.
@@ -4092,10 +4104,10 @@ abstract class AppLocalizations {
   /// **'Settings › Logs shows this phone and what happened lately, to copy into a bug report. They stay on this phone.'**
   String get news029LogsBody;
 
-  /// Small dim line under the pairing code when the other device has an older KDE Connectify (pairing still works).
+  /// Small dim line under the pairing code when the other device has an older Super Connectify (pairing still works).
   ///
   /// In en, this message translates to:
-  /// **'Updating KDE Connectify on {name} makes pairing even safer.'**
+  /// **'Updating Super Connectify on {name} makes pairing even safer.'**
   String pairingUpdateOlder(String name);
 
   /// Settings › With your computers: switch that mirrors this phone's notifications to paired computers
@@ -4131,7 +4143,7 @@ abstract class AppLocalizations {
   /// Step 1 of the restricted settings guide
   ///
   /// In en, this message translates to:
-  /// **'Open App info for KDE Connectify.'**
+  /// **'Open App info for Super Connectify.'**
   String get noticeAccessStepInfo;
 
   /// Step 2: Android's own label is Allow restricted settings
@@ -4143,25 +4155,25 @@ abstract class AppLocalizations {
   /// Step 3; Try again is the button below
   ///
   /// In en, this message translates to:
-  /// **'Open Notification access again and turn KDE Connectify on.'**
+  /// **'Open Notification access again and turn Super Connectify on.'**
   String get noticeAccessStepAgain;
 
-  /// Before Android 13: just turn KDE Connectify on in Notification access
+  /// Before Android 13: just turn Super Connectify on in Notification access
   ///
   /// In en, this message translates to:
-  /// **'Turn KDE Connectify on in Android\'s Notification access, then come back.'**
+  /// **'Turn Super Connectify on in Android\'s Notification access, then come back.'**
   String get noticeAccessPlain;
 
-  /// Button opening Android's App info page for KDE Connectify
+  /// Button opening Android's App info page for Super Connectify
   ///
   /// In en, this message translates to:
   /// **'Open App info'**
   String get commonOpenAppInfo;
 
-  /// Settings › Connection row and page title: per-brand steps so Android doesn't close KDE Connectify
+  /// Settings › Connection row and page title: per-brand steps so Android doesn't close Super Connectify
   ///
   /// In en, this message translates to:
-  /// **'Keep KDE Connectify alive'**
+  /// **'Keep Super Connectify alive'**
   String get batteryGuide;
 
   /// Caption of that row; maker is the phone's maker as Android writes it (realme, Xiaomi, samsung)
@@ -4173,7 +4185,7 @@ abstract class AppLocalizations {
   /// Intro of the battery guide page
   ///
   /// In en, this message translates to:
-  /// **'To save battery, some phones close apps in the background, and KDE Connectify then misses files and notifications. On this {maker} phone:'**
+  /// **'To save battery, some phones close apps in the background, and Super Connectify then misses files and notifications. On this {maker} phone:'**
   String batteryIntro(String maker);
 
   /// Battery guide step (Xiaomi, vivo): Android's labels
@@ -4191,7 +4203,7 @@ abstract class AppLocalizations {
   /// Battery guide step (Xiaomi, OPPO, realme, OnePlus, vivo, Huawei): lock the app in the recent apps screen
   ///
   /// In en, this message translates to:
-  /// **'In recent apps, hold KDE Connectify and tap the lock, so clearing them leaves it running.'**
+  /// **'In recent apps, hold Super Connectify and tap the lock, so clearing them leaves it running.'**
   String get batteryLockRecents;
 
   /// Battery guide step (Samsung)
@@ -4203,7 +4215,7 @@ abstract class AppLocalizations {
   /// Battery guide step (Samsung)
   ///
   /// In en, this message translates to:
-  /// **'Settings › Battery › Background usage limits: take KDE Connectify out of Sleeping and Deep sleeping apps.'**
+  /// **'Settings › Battery › Background usage limits: take Super Connectify out of Sleeping and Deep sleeping apps.'**
   String get batterySamsungSleeping;
 
   /// Battery guide step (OPPO, realme, OnePlus)
@@ -4215,13 +4227,13 @@ abstract class AppLocalizations {
   /// Battery guide step (vivo, iQOO)
   ///
   /// In en, this message translates to:
-  /// **'Settings › Battery › Background power consumption: allow KDE Connectify.'**
+  /// **'Settings › Battery › Background power consumption: allow Super Connectify.'**
   String get batteryVivoBackground;
 
   /// Battery guide step (Huawei, Honor)
   ///
   /// In en, this message translates to:
-  /// **'Settings › Battery › App launch › KDE Connectify: manage manually, with Auto-launch, Secondary launch and Run in background on.'**
+  /// **'Settings › Battery › App launch › Super Connectify: manage manually, with Auto-launch, Secondary launch and Run in background on.'**
   String get batteryHuaweiLaunch;
 
   /// Battery guide step (Pixel and other phones)
@@ -4233,7 +4245,7 @@ abstract class AppLocalizations {
   /// Last step of the battery guide, for every phone
   ///
   /// In en, this message translates to:
-  /// **'In KDE Connectify: Settings › Connection › Keep running in the background.'**
+  /// **'In Super Connectify: Settings › Connection › Keep running in the background.'**
   String get batteryKeepRunning;
 
   /// Small note under the battery guide's steps
@@ -4242,10 +4254,10 @@ abstract class AppLocalizations {
   /// **'The names change a little between versions of Android.'**
   String get batteryNames;
 
-  /// Update sheet, Important box: Play Protect may block installing KDE Connectify (it can read notifications); steps follow
+  /// Update sheet, Important box: Play Protect may block installing Super Connectify (it can read notifications); steps follow
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify can show your notifications on your computers, so Play Protect may stop the install. If it does:'**
+  /// **'Super Connectify can show your notifications on your computers, so Play Protect may stop the install. If it does:'**
   String get updatePlayProtect;
 
   /// Step 1 of getting past Play Protect: where its settings are
@@ -4281,13 +4293,13 @@ abstract class AppLocalizations {
   /// What's New: the per-brand battery guide (same name as its Settings row)
   ///
   /// In en, this message translates to:
-  /// **'Keep KDE Connectify alive'**
+  /// **'Keep Super Connectify alive'**
   String get news032BatteryTitle;
 
   /// What's New body
   ///
   /// In en, this message translates to:
-  /// **'Settings › Connection › Keep KDE Connectify alive shows what to change on your phone\'s brand so KDE Connectify keeps running in the background.'**
+  /// **'Settings › Connection › Keep Super Connectify alive shows what to change on your phone\'s brand so Super Connectify keeps running in the background.'**
   String get news032BatteryBody;
 
   /// Settings › This app: a switch for fewer animations (like the phone's own Remove animations)
@@ -4341,7 +4353,7 @@ abstract class AppLocalizations {
   /// Deck screen when the computer turned on no actions for this phone
   ///
   /// In en, this message translates to:
-  /// **'{name} lets the deck do nothing yet. Turn its actions on in KDE Connectify on the computer.'**
+  /// **'{name} lets the deck do nothing yet. Turn its actions on in Super Connectify on the computer.'**
   String deckNothingOffered(String name);
 
   /// An empty page of the deck
@@ -4497,7 +4509,7 @@ abstract class AppLocalizations {
   /// Snack bar when Android didn't allow photo access
   ///
   /// In en, this message translates to:
-  /// **'Allow KDE Connectify to see your photos in Android\'s settings.'**
+  /// **'Allow Super Connectify to see your photos in Android\'s settings.'**
   String get settingsGalleryDenied;
 
   /// Group of deck actions the computer offers (Wi-Fi, Bluetooth, airplane mode); the computer sends the group in English
@@ -4566,7 +4578,7 @@ abstract class AppLocalizations {
   /// **'Pixel'**
   String get deckThemePixel;
 
-  /// Deck theme of the phone: KDE Connectify's own colours (Signal is the name of KDE Connectify's design)
+  /// Deck theme of the phone: Super Connectify's own colours (Signal is the name of Super Connectify's design)
   ///
   /// In en, this message translates to:
   /// **'Signal'**
@@ -4755,7 +4767,7 @@ abstract class AppLocalizations {
   /// Deck screen when the computer sent layouts but none for this phone
   ///
   /// In en, this message translates to:
-  /// **'{name} has no deck for this phone yet. Make one in KDE Connectify on the computer.'**
+  /// **'{name} has no deck for this phone yet. Make one in Super Connectify on the computer.'**
   String deckNoLayouts(String name);
 
   /// What's New 0.3.4: the home card turns on the Inbox and Gallery
@@ -4785,7 +4797,7 @@ abstract class AppLocalizations {
   /// Its page › Control › Deck are the app's own labels
   ///
   /// In en, this message translates to:
-  /// **'Play, volume, mute, Wi-Fi and your own commands, laid out in KDE Connectify on the computer and used from here: its page › Control › Deck. Hold the deck\'s name to change its look. Needs the newest KDE Connectify on the computer.'**
+  /// **'Play, volume, mute, Wi-Fi and your own commands, laid out in Super Connectify on the computer and used from here: its page › Control › Deck. Hold the deck\'s name to change its look. Needs the newest Super Connectify on the computer.'**
   String get news033DeckBody;
 
   /// What's New 0.3.3: the computer's Gallery shows this phone's photos
@@ -4881,10 +4893,10 @@ abstract class AppLocalizations {
   /// First step for a switch Android greys out: Allow restricted settings only appears in App info after Android refused once (tested on Android 15)
   ///
   /// In en, this message translates to:
-  /// **'Open Notification access and turn KDE Connectify on. If its switch is greyed out, tap it anyway: Android refuses, and that makes the next step possible.'**
+  /// **'Open Notification access and turn Super Connectify on. If its switch is greyed out, tap it anyway: Android refuses, and that makes the next step possible.'**
   String get noticeAccessStepSwitch;
 
-  /// Button opening Android's Notification access page for KDE Connectify
+  /// Button opening Android's Notification access page for Super Connectify
   ///
   /// In en, this message translates to:
   /// **'Open Notification access'**
@@ -4971,7 +4983,7 @@ abstract class AppLocalizations {
   /// Phone to phone (§4.22)
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify needs this to show your photos here. Nothing goes until you send it.'**
+  /// **'Super Connectify needs this to show your photos here. Nothing goes until you send it.'**
   String get phoneAllowPhotosCaption;
 
   /// Phone to phone (§4.22)
@@ -5157,13 +5169,13 @@ abstract class AppLocalizations {
   /// Phone to phone (§4.22)
   ///
   /// In en, this message translates to:
-  /// **'{name} needs to allow installs from KDE Connectify first'**
+  /// **'{name} needs to allow installs from Super Connectify first'**
   String warnCantInstall(String name);
 
   /// Phone to phone (§4.22)
   ///
   /// In en, this message translates to:
-  /// **'On {name}: Android\'s Settings › Apps › Special app access › Install unknown apps › KDE Connectify.'**
+  /// **'On {name}: Android\'s Settings › Apps › Special app access › Install unknown apps › Super Connectify.'**
   String warnCantInstallHow(String name);
 
   /// Phone to phone (§4.22)
@@ -5205,7 +5217,7 @@ abstract class AppLocalizations {
   /// Phone to phone (§4.22)
   ///
   /// In en, this message translates to:
-  /// **'Android needs your OK once before KDE Connectify can install apps. Turn on Allow from this source, then come back.'**
+  /// **'Android needs your OK once before Super Connectify can install apps. Turn on Allow from this source, then come back.'**
   String get phoneInstallAllowBody;
 
   /// Phone to phone (§4.22)
@@ -5265,7 +5277,7 @@ abstract class AppLocalizations {
   /// What's New 0.3.5
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify shows what\'s missing or older there, and Android asks before installing. An app\'s data and logins stay behind.'**
+  /// **'Super Connectify shows what\'s missing or older there, and Android asks before installing. An app\'s data and logins stay behind.'**
   String get news035AppsBody;
 
   /// Phone to phone page
@@ -5337,7 +5349,7 @@ abstract class AppLocalizations {
   /// Snap, Copy to Computer, Connection Doctor or USB button.
   ///
   /// In en, this message translates to:
-  /// **'Each time you come back to KDE Connectify, what you copied goes to connected computers. Passwords too, so leave it off if unsure.'**
+  /// **'Each time you come back to Super Connectify, what you copied goes to connected computers. Passwords too, so leave it off if unsure.'**
   String get settingsSendCopiedCaption;
 
   /// Snap, Copy to Computer, Connection Doctor or USB button.
@@ -5361,7 +5373,7 @@ abstract class AppLocalizations {
   /// Snap, Copy to Computer, Connection Doctor or USB button.
   ///
   /// In en, this message translates to:
-  /// **'If your computer still doesn\'t show, its firewall may be in the way, or KDE Connectify isn\'t running there.'**
+  /// **'If your computer still doesn\'t show, its firewall may be in the way, or Super Connectify isn\'t running there.'**
   String get doctorAllGoodDetail;
 
   /// Snap, Copy to Computer, Connection Doctor or USB button.
@@ -5403,13 +5415,13 @@ abstract class AppLocalizations {
   /// Snap, Copy to Computer, Connection Doctor or USB button.
   ///
   /// In en, this message translates to:
-  /// **'Battery saving can stop KDE Connectify'**
+  /// **'Battery saving can stop Super Connectify'**
   String get doctorBattery;
 
   /// Snap, Copy to Computer, Connection Doctor or USB button.
   ///
   /// In en, this message translates to:
-  /// **'{maker} phones can close KDE Connectify in the background.'**
+  /// **'{maker} phones can close Super Connectify in the background.'**
   String doctorBatteryDetail(String maker);
 
   /// Snap, Copy to Computer, Connection Doctor or USB button.
@@ -5421,7 +5433,7 @@ abstract class AppLocalizations {
   /// Snap, Copy to Computer, Connection Doctor or USB button.
   ///
   /// In en, this message translates to:
-  /// **'It limits what KDE Connectify can do while the screen is off.'**
+  /// **'It limits what Super Connectify can do while the screen is off.'**
   String get doctorPowerSaveDetail;
 
   /// Snap, Copy to Computer, Connection Doctor or USB button.
@@ -5433,7 +5445,7 @@ abstract class AppLocalizations {
   /// Snap, Copy to Computer, Connection Doctor or USB button.
   ///
   /// In en, this message translates to:
-  /// **'It can stop KDE Connectify from connecting in the background.'**
+  /// **'It can stop Super Connectify from connecting in the background.'**
   String get doctorDataSaverDetail;
 
   /// Snap, Copy to Computer, Connection Doctor or USB button.
@@ -5493,7 +5505,7 @@ abstract class AppLocalizations {
   /// Phone controls, computer notifications, snap.
   ///
   /// In en, this message translates to:
-  /// **'Allow Do Not Disturb access to KDE Connectify on the phone first'**
+  /// **'Allow Do Not Disturb access to Super Connectify on the phone first'**
   String get controlsNoDnd;
 
   /// Phone controls, computer notifications, snap.
@@ -5511,7 +5523,7 @@ abstract class AppLocalizations {
   /// Phone controls, computer notifications, snap.
   ///
   /// In en, this message translates to:
-  /// **'KDE Connectify needs the camera permission'**
+  /// **'Super Connectify needs the camera permission'**
   String get snapNoCamera;
 
   /// Phone controls, computer notifications, snap.
@@ -5871,7 +5883,7 @@ abstract class AppLocalizations {
   /// Error when the draw-over-apps permission was refused for a control session
   ///
   /// In en, this message translates to:
-  /// **'Letting a computer control this phone needs the \'Display over other apps\' permission. Enable it in Android settings for KDE Connectify.'**
+  /// **'Letting a computer control this phone needs the \'Display over other apps\' permission. Enable it in Android settings for Super Connectify.'**
   String get deviceControlNoOverlayPermission;
 
   /// Card title: preset terminal commands from the computer
@@ -5976,7 +5988,7 @@ abstract class AppLocalizations {
   /// **'Deleted {name}'**
   String deviceDeleted(Object name);
 
-  /// File saved into Downloads/KDE Connectify
+  /// File saved into Downloads/Super Connectify
   ///
   /// In en, this message translates to:
   /// **'Saved {name}'**

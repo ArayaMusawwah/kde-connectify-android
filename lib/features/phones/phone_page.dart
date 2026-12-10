@@ -47,7 +47,8 @@ class _PhonePageState extends State<PhonePage> {
   bool _readPhotos = false;
   bool _readApps = false;
 
-  final _scroll = ScrollController();
+  final _scrollWide = ScrollController();
+  final _scrollNarrow = ScrollController();
 
   /// Scrolled past the header: back and settings stay in reach, in a bar the
   /// color of the page.
@@ -58,12 +59,15 @@ class _PhonePageState extends State<PhonePage> {
   @override
   void initState() {
     super.initState();
-    _scroll.addListener(() => _past.value = _scroll.offset > _headerGone);
+    _scrollNarrow.addListener(
+      () => _past.value = _scrollNarrow.offset > _headerGone,
+    );
   }
 
   @override
   void dispose() {
-    _scroll.dispose();
+    _scrollWide.dispose();
+    _scrollNarrow.dispose();
     _past.dispose();
     _library.dispose();
     _flow.dispose();
@@ -150,7 +154,7 @@ class _PhonePageState extends State<PhonePage> {
               SidePanes(
                 pane: _Header(view: view, pane: true),
                 page: CustomScrollView(
-                  controller: _scroll,
+                  controller: _scrollWide,
                   slivers: [
                     SliverToBoxAdapter(
                       child: Padding(
@@ -164,7 +168,7 @@ class _PhonePageState extends State<PhonePage> {
               )
             else
               CustomScrollView(
-                controller: _scroll,
+                controller: _scrollNarrow,
                 slivers: [
                   // One sliver, moved up as one over the header's foot: a
                   // sliver takes taps only inside its own box, so a second
@@ -237,8 +241,9 @@ class _ScrolledBar extends StatelessWidget {
                   children: [
                     RoundButton(
                       icon: Ph.arrowLeft,
-                      tooltip: MaterialLocalizations.of(context)
-                          .backButtonTooltip,
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).backButtonTooltip,
                       onTap: () => Navigator.of(context).maybePop(),
                     ),
                     Expanded(
@@ -307,8 +312,9 @@ class _Header extends StatelessWidget {
                       RoundButton(
                         icon: Ph.arrowLeft,
                         onDark: true,
-                        tooltip: MaterialLocalizations.of(context)
-                            .backButtonTooltip,
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).backButtonTooltip,
                         onTap: () => Navigator.of(context).maybePop(),
                       ),
                       Expanded(

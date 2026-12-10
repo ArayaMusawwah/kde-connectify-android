@@ -95,7 +95,8 @@ class _DeviceScreenState extends State<DeviceScreen> {
   bool _mediaOpen = false;
 
   /// The page's scroll, for the bar that keeps back and settings in reach.
-  final _scroll = ScrollController();
+  final _scrollWide = ScrollController();
+  final _scrollNarrow = ScrollController();
 
   String get deviceId => widget.deviceId;
 
@@ -111,7 +112,8 @@ class _DeviceScreenState extends State<DeviceScreen> {
   void dispose() {
     _c.unwatchMedia(deviceId);
     _c.volumeKeysFor(this, null);
-    _scroll.dispose();
+    _scrollWide.dispose();
+    _scrollNarrow.dispose();
     super.dispose();
   }
 
@@ -215,7 +217,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
               SidePanes(
                 pane: _Hero(view: view, pane: true),
                 page: CustomScrollView(
-                  controller: _scroll,
+                  controller: _scrollWide,
                   slivers: [
                     SliverToBoxAdapter(
                       child: Padding(
@@ -229,7 +231,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
               )
             else
               CustomScrollView(
-                controller: _scroll,
+                controller: _scrollNarrow,
                 slivers: [
                   // One box, so the actions paint over the hero they overlap.
                   SliverToBoxAdapter(
@@ -246,7 +248,7 @@ class _DeviceScreenState extends State<DeviceScreen> {
                   SliverToBoxAdapter(child: bottom),
                 ],
               ),
-            if (!side) _Bar(view: view, scroll: _scroll),
+            if (!side) _Bar(view: view, scroll: _scrollNarrow),
             // Files on their way, from any page.
             const Align(
               alignment: Alignment.bottomCenter,
@@ -928,8 +930,9 @@ class _NowPlayingState extends State<_NowPlaying> {
     final at = length == null ? (to < 0 ? 0 : to) : to.clamp(0, length);
     report(
       context,
-      LinksyScope.read(context)
-          .mediaCommand(widget.deviceId, p.id, 'seek', positionMs: at),
+      LinksyScope.read(
+        context,
+      ).mediaCommand(widget.deviceId, p.id, 'seek', positionMs: at),
     );
   }
 
@@ -1212,8 +1215,9 @@ class _VolumeState extends State<_Volume> {
             child: Pressable(
               onTap: () => report(
                 context,
-                LinksyScope.read(context)
-                    .setVolume(widget.deviceId, muted: !v.muted),
+                LinksyScope.read(
+                  context,
+                ).setVolume(widget.deviceId, muted: !v.muted),
               ),
               semanticLabel: tip,
               scale: 0.88,
@@ -1304,9 +1308,9 @@ class _Control extends StatelessWidget {
         .of(d.id)
         .where((t) => t.state != TabState.ended)
         .length;
-    void push(Widget page) =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => page));
+    void push(Widget page) => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => page));
     final tiles = [
       _Tile(
         icon: Ph.mouseSimple,
@@ -1446,8 +1450,9 @@ Future<void> _watchScreen(BuildContext context, DeviceView view) =>
           showMessage(context, l10n.deviceAllowOn(view.device.name));
           report(
             context,
-            LinksyScope.read(context)
-                .watchScreen(view.device.id, control: control),
+            LinksyScope.read(
+              context,
+            ).watchScreen(view.device.id, control: control),
           );
         }
 

@@ -9,10 +9,10 @@ class AppLocalizationsMg extends AppLocalizations {
   AppLocalizationsMg([String locale = 'mg']) : super(locale);
 
   @override
-  String get appTitle => 'KDE Connectify';
+  String get appTitle => 'Super Connectify';
 
   @override
-  String get onboardingWelcome => 'Tongasoa eto amin\'i KDE Connectify';
+  String get onboardingWelcome => 'Tongasoa eto amin\'i Super Connectify';
 
   @override
   String get onboardingChooseLanguage => 'Safidio ny fiteninao';
@@ -25,11 +25,11 @@ class AppLocalizationsMg extends AppLocalizations {
   String get onboardingContinue => 'Tohizo';
 
   @override
-  String get onboardingSetUpTitle => 'Amboary i KDE Connectify';
+  String get onboardingSetUpTitle => 'Amboary i Super Connectify';
 
   @override
   String get onboardingSetUpSubtitle =>
-      'Safidio izay azon\'i KDE Connectify atao. Tsy misy mivoaka ity finday ity raha tsy ianao no milaza.';
+      'Safidio izay azon\'i Super Connectify atao. Tsy misy mivoaka ity finday ity raha tsy ianao no milaza.';
 
   @override
   String get onboardingNotifications => 'Fampahafantarana';
@@ -57,7 +57,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get onboardingBackgroundDetail =>
-      'Mbola mandeha ny rakitra sy ny antso na dia mikatona aza i KDE Connectify. Misy fampahafantarana mangina.';
+      'Mbola mandeha ny rakitra sy ny antso na dia mikatona aza i Super Connectify. Misy fampahafantarana mangina.';
 
   @override
   String get onboardingFolder => 'Zarao lahatahiry amin\'ny solosaina';
@@ -99,7 +99,7 @@ class AppLocalizationsMg extends AppLocalizations {
       'Azonao alefa na vonoina amin\'ny fotoana rehetra ao amin\'ny Fikirana ireo.';
 
   @override
-  String get onboardingStart => 'Atombohy ny fampiasana an\'i KDE Connectify';
+  String get onboardingStart => 'Atombohy ny fampiasana an\'i Super Connectify';
 
   @override
   String get onboardingBack => 'Hiverina';
@@ -119,7 +119,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get ctlLocateOff =>
-      'Maty ao amin\'i KDE Connectify amin\'ity finday ity ny fitadiavana toerana';
+      'Maty ao amin\'i Super Connectify amin\'ity finday ity ny fitadiavana toerana';
 
   @override
   String get ctlYourComputer => 'ny solosainao';
@@ -173,11 +173,11 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get ctlCameraPermission =>
-      'Mila alalana hampiasa ny fakantsary i KDE Connectify mba ho webcam.';
+      'Mila alalana hampiasa ny fakantsary i Super Connectify mba ho webcam.';
 
   @override
   String get ctlMicrophonePermission =>
-      'Mila alalana hampiasa ny mikrô i KDE Connectify mba ho mikrô.';
+      'Mila alalana hampiasa ny mikrô i Super Connectify mba ho mikrô.';
 
   @override
   String get ctlTerminalTitle => 'Terminal';
@@ -778,11 +778,12 @@ class AppLocalizationsMg extends AppLocalizations {
   }
 
   @override
-  String get homeUpdateTitle => 'Havaozy i KDE Connectify mba hifandray foana';
+  String get homeUpdateTitle =>
+      'Havaozy i Super Connectify mba hifandray foana';
 
   @override
   String get homeUpdateBody =>
-      'KDE Connectify vaovao kokoa noho ity app ity no ampiasain\'ny solosainao izao.';
+      'Super Connectify vaovao kokoa noho ity app ity no ampiasain\'ny solosainao izao.';
 
   @override
   String get homeGetUpdate => 'Alaivo ny fanavaozana';
@@ -794,7 +795,7 @@ class AppLocalizationsMg extends AppLocalizations {
   String get homePair => 'Ampifandraiso';
 
   @override
-  String get homeStepOpen => 'Sokafy i KDE Connectify ao amin\'ny solosainao';
+  String get homeStepOpen => 'Sokafy i Super Connectify ao amin\'ny solosainao';
 
   @override
   String get homeStepChoose => 'Safidio ny “Hanampy fitaovana”';
@@ -814,7 +815,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get pairingAddDeviceHint =>
-      'Ao amin’ilay fitaovana iray, sokafy i KDE Connectify ary safidio ny “Hanampy fitaovana”.';
+      'Ao amin’ilay fitaovana iray, sokafy i Super Connectify ary safidio ny “Hanampy fitaovana”.';
 
   @override
   String get pairingScanQr => 'Vakio ny QR code';
@@ -839,7 +840,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get pairingAddressHint =>
-      'Ao amin\'ny Preferences an\'i KDE Connectify ao amin\'ilay fitaovana iray izany.';
+      'Ao amin\'ny Preferences an\'i Super Connectify ao amin\'ilay fitaovana iray izany.';
 
   @override
   String pairingPortHint(String port) {
@@ -873,7 +874,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get scanNeedsCamera =>
-      'Mila ny fakantsary i KDE Connectify hamakiana ny kaody fampifandraisana. Avelao, na ampifandraiso amin\'ny adiresy.';
+      'Mila ny fakantsary i Super Connectify hamakiana ny kaody fampifandraisana. Avelao, na ampifandraiso amin\'ny adiresy.';
 
   @override
   String get scanCameraUnavailable => 'Tsy azo ampiasaina ny fakantsary.';
@@ -886,11 +887,11 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get scanWrongCode =>
-      'Tsy kaody KDE Connectify io. Ao amin\'ny solosainao, sokafy KDE Connectify → Pair with QR Code.';
+      'Tsy kaody Super Connectify io. Ao amin\'ny solosainao, sokafy Super Connectify → Pair with QR Code.';
 
   @override
   String get scanHint =>
-      'Ao amin’ny solosainao, sokafy i KDE Connectify ary safidio ny “Hanampy fitaovana”.';
+      'Ao amin’ny solosainao, sokafy i Super Connectify ary safidio ny “Hanampy fitaovana”.';
 
   @override
   String get shareSheetPutOnClipboard => 'Apetraho amin\'ny clipboard';
@@ -914,7 +915,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get shareSheetNoClipboardFiles =>
-      'Tsy misy amin\'ny solosainao mandray rakitra amin\'ny clipboard-ny aloha. Havaozy ao i KDE Connectify.';
+      'Tsy misy amin\'ny solosainao mandray rakitra amin\'ny clipboard-ny aloha. Havaozy ao i Super Connectify.';
 
   @override
   String get shareSheetNoComputers =>
@@ -1032,7 +1033,7 @@ class AppLocalizationsMg extends AppLocalizations {
   }
 
   @override
-  String get appCouldntStart => 'Tsy afaka nanomboka i KDE Connectify';
+  String get appCouldntStart => 'Tsy afaka nanomboka i Super Connectify';
 
   @override
   String get commonDismiss => 'Esory';
@@ -1170,7 +1171,7 @@ class AppLocalizationsMg extends AppLocalizations {
   }
 
   @override
-  String get settingsSaveLocationPath => 'Downloads › KDE Connectify';
+  String get settingsSaveLocationPath => 'Downloads › Super Connectify';
 
   @override
   String get settingsAcceptFromMyDevices => 'Ekeo avy amin\'ny fitaovako';
@@ -1197,14 +1198,14 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get settingsKeepRunningCaption =>
-      'Mbola mandeha ny rakitra, ny fitahirizana sary ary ny antso na dia mikatona aza i KDE Connectify. Misy fampahafantarana mangina.';
+      'Mbola mandeha ny rakitra, ny fitahirizana sary ary ny antso na dia mikatona aza i Super Connectify. Misy fampahafantarana mangina.';
 
   @override
   String get settingsStartAtBoot => 'Mandeha rehefa mandeha ny finday';
 
   @override
   String get settingsStartAtBootCaption =>
-      'Aorian\'ny famerenana alefa, hitan\'ny solosainao ity finday ity na tsy sokafana aza i KDE Connectify. Mampiseho fampahafantarana mangina.';
+      'Aorian\'ny famerenana alefa, hitan\'ny solosainao ity finday ity na tsy sokafana aza i Super Connectify. Mampiseho fampahafantarana mangina.';
 
   @override
   String get settingsAwayFromHome => 'Lavitra ny trano';
@@ -1217,11 +1218,11 @@ class AppLocalizationsMg extends AppLocalizations {
   String get settingsRelay => 'Mpampita (relay)';
 
   @override
-  String get settingsRelayDefault => 'An\'i KDE Connectify';
+  String get settingsRelayDefault => 'An\'i Super Connectify';
 
   @override
   String get settingsRelayCaption =>
-      'Ny adiresin\'ny mpampita ampiasainao manokana, toy ny https://relay.example.com. Avelao ho foana raha an\'i KDE Connectify. Apetraho mitovy amin\'ny fitaovana rehetra ny mpampita.';
+      'Ny adiresin\'ny mpampita ampiasainao manokana, toy ny https://relay.example.com. Avelao ho foana raha an\'i Super Connectify. Apetraho mitovy amin\'ny fitaovana rehetra ny mpampita.';
 
   @override
   String get settingsWithYourComputers => 'Miaraka amin\'ny solosainao';
@@ -1248,7 +1249,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get settingsFilesAllAllow =>
-      'Avelao ny « Fidirana amin\'ny rakitra rehetra » ho an\'i KDE Connectify ao amin\'ny fikirana Android.';
+      'Avelao ny « Fidirana amin\'ny rakitra rehetra » ho an\'i Super Connectify ao amin\'ny fikirana Android.';
 
   @override
   String get settingsBrowseFilesChoose =>
@@ -1278,11 +1279,11 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get settingsLocateCaption =>
-      'Afaka manontany indray mandeha ny solosaina hoe aiza ity finday ity, mba hahitana azy. Tsy misy tehirizina na arahina. Mandeha raha misokatra i KDE Connectify.';
+      'Afaka manontany indray mandeha ny solosaina hoe aiza ity finday ity, mba hahitana azy. Tsy misy tehirizina na arahina. Mandeha raha misokatra i Super Connectify.';
 
   @override
   String get settingsLocatePermission =>
-      'Mila alalana hahafantatra ny toerana i KDE Connectify amin\'ity.';
+      'Mila alalana hahafantatra ny toerana i Super Connectify amin\'ity.';
 
   @override
   String get settingsPhotoFolder => 'Lahatahiry sary';
@@ -1307,7 +1308,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get settingsDemoCaption =>
-      'Fitaovana sandoka mandra-pifandray ny KDE Connectify core. Manomboka izay ho ataon\'ny fitaovana hafa ireto.';
+      'Fitaovana sandoka mandra-pifandray ny Super Connectify core. Manomboka izay ho ataon\'ny fitaovana hafa ireto.';
 
   @override
   String get settingsDemoReceiveFiles => 'Handray rakitra';
@@ -1351,7 +1352,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get settingsPermissionsWhat =>
-      'Izay angatahan\'i KDE Connectify amin\'i Android, sy ny antony.';
+      'Izay angatahan\'i Super Connectify amin\'i Android, sy ny antony.';
 
   @override
   String get settingsPermissionsBoth => 'Samy navela.';
@@ -1371,7 +1372,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get permissionsIntro =>
-      'Izay ilainy ihany no angatahan\'i KDE Connectify, ary azonao ovaina any aoriana ao amin\'ny Fikirana ireo.';
+      'Izay ilainy ihany no angatahan\'i Super Connectify, ary azonao ovaina any aoriana ao amin\'ny Fikirana ireo.';
 
   @override
   String get permissionsNotifications => 'Fampahafantarana';
@@ -1409,7 +1410,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String remoteAsks(String name) {
-    return 'Manontany i KDE Connectify ao amin\'i $name raha azon\'ity finday ity hetsehina ny tondro sy hanoratana.';
+    return 'Manontany i Super Connectify ao amin\'i $name raha azon\'ity finday ity hetsehina ny tondro sy hanoratana.';
   }
 
   @override
@@ -1831,7 +1832,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String sharingCameraRequestDetail(String name) {
-    return 'Azon\'i $name ho webcam ny fakantsarin\'ity finday ity mandra-pampitsaharinao. Ao amin\'i KDE Connectify ny zoom, fahazavan-tsary, hazavana, lantihy ary fihodinana mandritra izany.';
+    return 'Azon\'i $name ho webcam ny fakantsarin\'ity finday ity mandra-pampitsaharinao. Ao amin\'i Super Connectify ny zoom, fahazavan-tsary, hazavana, lantihy ary fihodinana mandritra izany.';
   }
 
   @override
@@ -1959,6 +1960,12 @@ class AppLocalizationsMg extends AppLocalizations {
   String get terminalPaste => 'Paste';
 
   @override
+  String get terminalCopyOnSelect => 'Copy on selection';
+
+  @override
+  String get terminalAutocorrect => 'Keyboard autocorrect';
+
+  @override
   String terminalTabEnded(String title, String name) {
     return 'Tapitra tao amin\'i $name “$title”';
   }
@@ -2071,7 +2078,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String terminalCodeDetail(String name) {
-    return 'Ilay kaody napetraka tao amin’i $name ao amin’ny Fikirana › Terminal. Tsy tehirizin’i KDE Connectify mihitsy.';
+    return 'Ilay kaody napetraka tao amin’i $name ao amin’ny Fikirana › Terminal. Tsy tehirizin’i Super Connectify mihitsy.';
   }
 
   @override
@@ -2199,7 +2206,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String newsHeading(String version) {
-    return 'Ny vaovao ao amin\'ny KDE Connectify $version';
+    return 'Ny vaovao ao amin\'ny Super Connectify $version';
   }
 
   @override
@@ -2211,11 +2218,11 @@ class AppLocalizationsMg extends AppLocalizations {
   String get newsContinue => 'Tohizo';
 
   @override
-  String get newsStar => 'Omeo kintana ny KDE Connectify amin\'ny GitHub';
+  String get newsStar => 'Omeo kintana ny Super Connectify amin\'ny GitHub';
 
   @override
   String get newsStarCaption =>
-      'Maimaim-poana sy misokatra ny KDE Connectify. Kintana iray amin\'ny GitHub dia manampy ny hafa hahita azy.';
+      'Maimaim-poana sy misokatra ny Super Connectify. Kintana iray amin\'ny GitHub dia manampy ny hafa hahita azy.';
 
   @override
   String get news024PrivateTitle => 'Miafina amin\'ny tambajotra rehetra';
@@ -2240,12 +2247,12 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String updateAvailable(String version) {
-    return 'Efa misy i KDE Connectify $version';
+    return 'Efa misy i Super Connectify $version';
   }
 
   @override
   String updateBody(String current) {
-    return 'Ity no $current. Maka sy manamarina ny fanavaozana ny KDE Connectify, avy eo i Android no mangataka anao hametraka azy.';
+    return 'Ity no $current. Maka sy manamarina ny fanavaozana ny Super Connectify, avy eo i Android no mangataka anao hametraka azy.';
   }
 
   @override
@@ -2272,7 +2279,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String updateNewest(String version) {
-    return 'KDE Connectify $version no vaovao indrindra.';
+    return 'Super Connectify $version no vaovao indrindra.';
   }
 
   @override
@@ -2288,7 +2295,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get updateAllow =>
-      'Avelao hametraka fampiharana ny KDE Connectify, dia tsindrio indray ny Havaozy izao.';
+      'Avelao hametraka fampiharana ny Super Connectify, dia tsindrio indray ny Havaozy izao.';
 
   @override
   String updateFailedInstall(String message) {
@@ -2421,7 +2428,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get news028DirectBody =>
-      'Ny rakitra 256 MB na mihoatra dia mandeha mivantana any amin\'ny solosainao amin\'ny rohy Wi-Fi manokana, haingana lavitra noho ny mandalo amin\'ny router. Mila KDE Connectify 0.9.9 ao amin\'ny solosaina.';
+      'Ny rakitra 256 MB na mihoatra dia mandeha mivantana any amin\'ny solosainao amin\'ny rohy Wi-Fi manokana, haingana lavitra noho ny mandalo amin\'ny router. Mila Super Connectify 0.9.9 ao amin\'ny solosaina.';
 
   @override
   String get news028BackgroundTitle => 'Rakitra lehibe, ao ambadika';
@@ -2469,7 +2476,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get news029PhonesBody =>
-      'Mandeha mivantana avy amin\'ny finday iray mankany amin\'ny iray hafa ny rakitra lehibe, tsy mila router. Samy mila KDE Connectify 0.2.9 izy roa. Azonao vonoina ao amin\'ny Fikirakirana.';
+      'Mandeha mivantana avy amin\'ny finday iray mankany amin\'ny iray hafa ny rakitra lehibe, tsy mila router. Samy mila Super Connectify 0.2.9 izy roa. Azonao vonoina ao amin\'ny Fikirakirana.';
 
   @override
   String get news029LogsTitle => 'Tatitra';
@@ -2480,7 +2487,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String pairingUpdateOlder(String name) {
-    return 'Rehefa havaozina ny KDE Connectify ao amin\'ny $name, vao mainka azo antoka ny fampifandraisana.';
+    return 'Rehefa havaozina ny Super Connectify ao amin\'ny $name, vao mainka azo antoka ny fampifandraisana.';
   }
 
   @override
@@ -2504,7 +2511,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get noticeAccessStepInfo =>
-      'Sokafy ny Mombamomba ny app ho an\'ny KDE Connectify.';
+      'Sokafy ny Mombamomba ny app ho an\'ny Super Connectify.';
 
   @override
   String get noticeAccessStepRestricted =>
@@ -2512,17 +2519,17 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get noticeAccessStepAgain =>
-      'Sokafy indray ny Fidirana amin\'ny fampandrenesana ary alefaso ny KDE Connectify.';
+      'Sokafy indray ny Fidirana amin\'ny fampandrenesana ary alefaso ny Super Connectify.';
 
   @override
   String get noticeAccessPlain =>
-      'Alefaso ny KDE Connectify ao amin\'ny Fidirana amin\'ny fampandrenesana an\'ny Android, dia miverena.';
+      'Alefaso ny Super Connectify ao amin\'ny Fidirana amin\'ny fampandrenesana an\'ny Android, dia miverena.';
 
   @override
   String get commonOpenAppInfo => 'Sokafy ny Mombamomba ny app';
 
   @override
-  String get batteryGuide => 'Tazomy ho velona ny KDE Connectify';
+  String get batteryGuide => 'Tazomy ho velona ny Super Connectify';
 
   @override
   String batteryGuideCaption(String maker) {
@@ -2531,7 +2538,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String batteryIntro(String maker) {
-    return 'Mba hitsitsiana bateria, misy finday manidy ny app ao ambadika, ka tsy mahazo rakitra sy fampandrenesana ny KDE Connectify. Amin\'ity finday $maker ity:';
+    return 'Mba hitsitsiana bateria, misy finday manidy ny app ao ambadika, ka tsy mahazo rakitra sy fampandrenesana ny Super Connectify. Amin\'ity finday $maker ity:';
   }
 
   @override
@@ -2544,7 +2551,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get batteryLockRecents =>
-      'Ao amin\'ny app vao nampiasaina, tazony ny KDE Connectify ary tsindrio ny hidy, mba tsy hikatona izy rehefa diovinao ireo.';
+      'Ao amin\'ny app vao nampiasaina, tazony ny Super Connectify ary tsindrio ny hidy, mba tsy hikatona izy rehefa diovinao ireo.';
 
   @override
   String get batterySamsungUnrestricted =>
@@ -2552,7 +2559,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get batterySamsungSleeping =>
-      'Fikirana › Bateria › Fetran\'ny fampiasana ao ambadika: esory amin\'ny app matory sy matory lalina ny KDE Connectify.';
+      'Fikirana › Bateria › Fetran\'ny fampiasana ao ambadika: esory amin\'ny app matory sy matory lalina ny Super Connectify.';
 
   @override
   String get batteryOppoBackground =>
@@ -2560,11 +2567,11 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get batteryVivoBackground =>
-      'Fikirana › Bateria › Fanjifana herinaratra ao ambadika: avelao ny KDE Connectify.';
+      'Fikirana › Bateria › Fanjifana herinaratra ao ambadika: avelao ny Super Connectify.';
 
   @override
   String get batteryHuaweiLaunch =>
-      'Fikirana › Bateria › Fanombohana app › KDE Connectify: tantano tanana, ka alefaso ny Fanombohana ho azy, Fanombohana faharoa ary Mandeha ao ambadika.';
+      'Fikirana › Bateria › Fanombohana app › Super Connectify: tantano tanana, ka alefaso ny Fanombohana ho azy, Fanombohana faharoa ary Mandeha ao ambadika.';
 
   @override
   String get batteryUnrestricted =>
@@ -2572,7 +2579,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get batteryKeepRunning =>
-      'Ao amin\'ny KDE Connectify: Fikirana › Fifandraisana › Mandeha foana ao ambadika.';
+      'Ao amin\'ny Super Connectify: Fikirana › Fifandraisana › Mandeha foana ao ambadika.';
 
   @override
   String get batteryNames =>
@@ -2580,7 +2587,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get updatePlayProtect =>
-      'Afaka mampiseho ny fampandrenesanao ao amin\'ny solosainao ny KDE Connectify, ka mety hanakana ny fametrahana ny Play Protect. Raha izany:';
+      'Afaka mampiseho ny fampandrenesanao ao amin\'ny solosainao ny Super Connectify, ka mety hanakana ny fametrahana ny Play Protect. Raha izany:';
 
   @override
   String get updateProtectStep1 =>
@@ -2603,11 +2610,11 @@ class AppLocalizationsMg extends AppLocalizations {
       'Miseho ao amin\'ny solosaina mifandray aminao ny hafatra sy ny fampandrenesana hafa, miaraka amin\'ny Valio. Alefaso ao amin\'ny Fikirana › Miaraka amin\'ny solosainao. Raha manamaizina ny bokotra ny Android: Mombamomba ny app › ⋮ › Avelao ny fikirana voafetra.';
 
   @override
-  String get news032BatteryTitle => 'Tazomy ho velona ny KDE Connectify';
+  String get news032BatteryTitle => 'Tazomy ho velona ny Super Connectify';
 
   @override
   String get news032BatteryBody =>
-      'Fikirana › Fifandraisana › Tazomy ho velona ny KDE Connectify dia mampiseho izay ovaina arakaraka ny marika findainao mba hijanonan\'ny KDE Connectify mandeha ao ambadika.';
+      'Fikirana › Fifandraisana › Tazomy ho velona ny Super Connectify dia mampiseho izay ovaina arakaraka ny marika findainao mba hijanonan\'ny Super Connectify mandeha ao ambadika.';
 
   @override
   String get settingsReduceMotion => 'Ahenoy ny fihetsiketsehana';
@@ -2642,7 +2649,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String deckNothingOffered(String name) {
-    return 'Mbola tsy mamela ny deck hanao na inona na inona i $name. Alefaso ny asany ao amin\'ny KDE Connectify eo amin\'ny solosaina.';
+    return 'Mbola tsy mamela ny deck hanao na inona na inona i $name. Alefaso ny asany ao amin\'ny Super Connectify eo amin\'ny solosaina.';
   }
 
   @override
@@ -2725,7 +2732,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get settingsGalleryDenied =>
-      'Avelao ny KDE Connectify hahita ny sarinao ao amin\'ny fikirana Android.';
+      'Avelao ny Super Connectify hahita ny sarinao ao amin\'ny fikirana Android.';
 
   @override
   String get deckGroupNetwork => 'Tambajotra';
@@ -2863,7 +2870,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String deckNoLayouts(String name) {
-    return 'Mbola tsy manana deck ho an\'ity finday ity i $name. Mamorona iray ao amin\'ny KDE Connectify eo amin\'ny solosaina.';
+    return 'Mbola tsy manana deck ho an\'ity finday ity i $name. Mamorona iray ao amin\'ny Super Connectify eo amin\'ny solosaina.';
   }
 
   @override
@@ -2882,7 +2889,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get news033DeckBody =>
-      'Alefa, feo, mangina, Wi-Fi ary ny baikonao manokana, alahatra ao amin\'ny KDE Connectify eo amin\'ny solosaina ary ampiasaina avy eto: ny pejiny › Fehezo › Deck. Tazony ny anaran\'ny deck raha hanova ny endriny. Mila ny KDE Connectify farany eo amin\'ny solosaina.';
+      'Alefa, feo, mangina, Wi-Fi ary ny baikonao manokana, alahatra ao amin\'ny Super Connectify eo amin\'ny solosaina ary ampiasaina avy eto: ny pejiny › Fehezo › Deck. Tazony ny anaran\'ny deck raha hanova ny endriny. Mila ny Super Connectify farany eo amin\'ny solosaina.';
 
   @override
   String get news033PhotosTitle => 'Ny sarinao ao amin\'ny solosainao';
@@ -2941,7 +2948,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get noticeAccessStepSwitch =>
-      'Sokafy ny Fidirana amin\'ny fampandrenesana ary alefaso ny KDE Connectify. Raha maizina ilay bokotra, tsindrio ihany: mandà ny Android, ary izany no ahafahana manao ny dingana manaraka.';
+      'Sokafy ny Fidirana amin\'ny fampandrenesana ary alefaso ny Super Connectify. Raha maizina ilay bokotra, tsindrio ihany: mandà ny Android, ary izany no ahafahana manao ny dingana manaraka.';
 
   @override
   String get noticeAccessOpen => 'Sokafy ny Fidirana amin\'ny fampandrenesana';
@@ -2994,7 +3001,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get phoneAllowPhotosCaption =>
-      'Ilain\'i KDE Connectify izany mba hasehoana ny sarinao eto. Tsy misy lasa raha tsy alefanao.';
+      'Ilain\'i Super Connectify izany mba hasehoana ny sarinao eto. Tsy misy lasa raha tsy alefanao.';
 
   @override
   String get phoneFiles => 'Rakitra sy lahatahiry';
@@ -3105,12 +3112,12 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String warnCantInstall(String name) {
-    return 'Mila avelan\'i $name aloha ny fametrahana avy amin\'i KDE Connectify';
+    return 'Mila avelan\'i $name aloha ny fametrahana avy amin\'i Super Connectify';
   }
 
   @override
   String warnCantInstallHow(String name) {
-    return 'Ao amin\'i $name: Fikirana Android › Fampiharana › Fidirana manokana › Fametrahana fampiharana tsy fantatra › KDE Connectify.';
+    return 'Ao amin\'i $name: Fikirana Android › Fampiharana › Fidirana manokana › Fametrahana fampiharana tsy fantatra › Super Connectify.';
   }
 
   @override
@@ -3143,7 +3150,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get phoneInstallAllowBody =>
-      'Mila ny fanekenao indray mandeha i Android vao afaka mametraka fampiharana i KDE Connectify. Alefaso ny Avelao avy amin\'ity loharano ity, dia miverena.';
+      'Mila ny fanekenao indray mandeha i Android vao afaka mametraka fampiharana i Super Connectify. Alefaso ny Avelao avy amin\'ity loharano ity, dia miverena.';
 
   @override
   String get phoneInstallAllow => 'Avelao ny fametrahana';
@@ -3186,7 +3193,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get news035AppsBody =>
-      'Asehon\'i KDE Connectify izay tsy ao na taloha kokoa any, ary manontany i Android alohan\'ny hametrahana. Tsy mifindra ny angon-drakitra sy ny fidirana.';
+      'Asehon\'i Super Connectify izay tsy ao na taloha kokoa any, ary manontany i Android alohan\'ny hametrahana. Tsy mifindra ny angon-drakitra sy ny fidirana.';
 
   @override
   String get phoneNote => 'Fanamarihana';
@@ -3227,7 +3234,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get settingsSendCopiedCaption =>
-      'Isaky ny miverina amin\'i KDE Connectify ianao dia alefa any amin\'ny solosaina mifandray izay nadikanao. Tafiditra ao ny teny miafina, koa avelao ho maty raha misalasala.';
+      'Isaky ny miverina amin\'i Super Connectify ianao dia alefa any amin\'ny solosaina mifandray izay nadikanao. Tafiditra ao ny teny miafina, koa avelao ho maty raha misalasala.';
 
   @override
   String get doctorTitle => 'Nahoana no tsy hitako ny solosainako?';
@@ -3240,7 +3247,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get doctorAllGoodDetail =>
-      'Raha mbola tsy miseho ny solosainao, mety manakana ny firewall-ny, na tsy mandeha ao aminy i KDE Connectify.';
+      'Raha mbola tsy miseho ny solosainao, mety manakana ny firewall-ny, na tsy mandeha ao aminy i Super Connectify.';
 
   @override
   String get doctorWifi => 'Tsy mifandray ny Wi-Fi';
@@ -3265,11 +3272,11 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get doctorBattery =>
-      'Mety hampiato an\'i KDE Connectify ny fitsitsiana bateria';
+      'Mety hampiato an\'i Super Connectify ny fitsitsiana bateria';
 
   @override
   String doctorBatteryDetail(String maker) {
-    return 'Mety hanidy an\'i KDE Connectify ao ambadika ny finday $maker.';
+    return 'Mety hanidy an\'i Super Connectify ao ambadika ny finday $maker.';
   }
 
   @override
@@ -3277,14 +3284,14 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get doctorPowerSaveDetail =>
-      'Mametra izay azon\'i KDE Connectify atao rehefa maty ny efijery izy.';
+      'Mametra izay azon\'i Super Connectify atao rehefa maty ny efijery izy.';
 
   @override
   String get doctorDataSaver => 'Mandeha ny Data Saver';
 
   @override
   String get doctorDataSaverDetail =>
-      'Mety hanakana an\'i KDE Connectify tsy hifandray ao ambadika izy.';
+      'Mety hanakana an\'i Super Connectify tsy hifandray ao ambadika izy.';
 
   @override
   String get doctorOpenSettings => 'Sokafy ny fikirana';
@@ -3318,7 +3325,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get controlsNoDnd =>
-      'Avelao aloha i KDE Connectify hiditra amin\'ny Do Not Disturb eo amin\'ny finday';
+      'Avelao aloha i Super Connectify hiditra amin\'ny Do Not Disturb eo amin\'ny finday';
 
   @override
   String get controlsNoFlashlight => 'Tsy azo ampiasaina izao ny jiro';
@@ -3328,7 +3335,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get snapNoCamera =>
-      'Mila alalana amin\'ny fakan-tsary i KDE Connectify';
+      'Mila alalana amin\'ny fakan-tsary i Super Connectify';
 
   @override
   String snapAsked(String name) {
@@ -3546,7 +3553,7 @@ class AppLocalizationsMg extends AppLocalizations {
 
   @override
   String get deviceControlNoOverlayPermission =>
-      'Letting a computer control this phone needs the \'Display over other apps\' permission. Enable it in Android settings for KDE Connectify.';
+      'Letting a computer control this phone needs the \'Display over other apps\' permission. Enable it in Android settings for Super Connectify.';
 
   @override
   String get deviceSavedCommands => 'Saved Commands';

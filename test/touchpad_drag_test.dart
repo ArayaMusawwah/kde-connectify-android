@@ -41,7 +41,7 @@ class _Node extends DemoNode {
 void main() {
   Future<(LinksyController, _Node)> pump(WidgetTester tester) async {
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('org.kde.connectify/platform'),
+      const MethodChannel('org.kde.superconnectify/platform'),
       (call) async => call.method == 'prefs' ? {'onboarded': '1'} : null,
     );
     final node = _Node();

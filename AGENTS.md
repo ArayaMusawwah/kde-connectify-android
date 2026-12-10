@@ -2,11 +2,11 @@
 
 ## Project Overview
 
-**KDE Connectify for Android** — Companion Android app for Project KDE Connectify. Connects phones to computers over local network, USB cable, or internet (via iroh P2P relay). Features: file transfer, clipboard sync, virtual webcam/microphone, second display (sidecar), remote terminal, screen mirroring with control, notifications mirroring, media remote, and more.
+**Super Connectify for Android** — Companion Android app for Project Super Connectify. Connects phones to computers over local network, USB cable, or internet (via iroh P2P relay). Features: file transfer, clipboard sync, virtual webcam/microphone, second display (sidecar), remote terminal, screen mirroring with control, notifications mirroring, media remote, and more.
 
 **Architecture**: Flutter (Dart) frontend + Rust bridge (`flutter_rust_bridge`) wrapping `linksy-core` (core protocol logic in Rust, shared with desktop). Android platform channels (Kotlin) for OS integrations (notifications, USB, battery, storage, etc.).
 
-**Package name**: `org.kde.connectify` (formerly `app.linksy.mg`). Distributed as sideloaded APK (not Play Store).
+**Package name**: `org.kde.superconnectify` (formerly `app.linksy.mg`). Distributed as sideloaded APK (not Play Store).
 
 ## Architecture & Data Flow
 
@@ -53,7 +53,7 @@
 - `LinksyController` holds app state (device list, activity, settings) and bridges `LinksyNode` events → UI via `ChangeNotifier`
 - `LinksyNode` abstract interface (Dart) implemented by `RustNode` (production) or `DemoNode` (UI dev)
 - Events flow: `linksy-core` → Rust bridge → Dart `LinksyNode.events` stream → `LinksyController` → UI
-- Platform channels: `MethodChannel('org.kde.connectify/platform')` for Android-only APIs
+- Platform channels: `MethodChannel('org.kde.superconnectify/platform')` for Android-only APIs
 
 ## Key Directories
 
@@ -121,7 +121,7 @@ flutter build apk --release --split-per-abi -P force-version-code-ignoring-abi=t
 ### Rust
 - **Edition**: 2024
 - **Bridge**: `flutter_rust_bridge = "=2.13.0"` (pinned)
-- **Core dependency**: `linksy-core` via local path (`../../Project KDE Connectify/3rdparty/linksy-desktop/crates/linksy-core`)
+- **Core dependency**: `linksy-core` via local path (`../../Project Super Connectify/3rdparty/linksy-desktop/crates/linksy-core`)
 - **Opaque types**: `#[frb(opaque)] pub struct LinksyNode { node: Node }`
 - **Init**: `#[frb(init)] pub fn init_app()` sets up `tracing-subscriber` + `paranoid-android` (logcat)
 - **Error mapping**: `kind(e: Error) -> String` maps core errors to `kind:message` strings for Dart
@@ -149,7 +149,7 @@ flutter build apk --release --split-per-abi -P force-version-code-ignoring-abi=t
 | `lib/app/platform.dart` | Android platform channel (`MethodChannel`), all native calls/streams |
 | `rust/src/api/node.rs` | Rust bridge API: `start_node`, `LinksyNode` methods → `linksy_core::Node` |
 | `flutter_rust_bridge.yaml` | Codegen config: `rust_input: crate::api`, `dart_output: lib/src/rust` |
-| `android/app/build.gradle.kts` | Android config: namespace `org.kde.connectify`, minSdk/targetSdk from Flutter, signing, R8 shrink |
+| `android/app/build.gradle.kts` | Android config: namespace `org.kde.superconnectify`, minSdk/targetSdk from Flutter, signing, R8 shrink |
 | `tool/build_rust.sh` | Builds Rust bridge for 3 ABIs → `android/app/src/main/jniLibs/` |
 | `tool/release.sh` | Full release pipeline: analyze, test, build_rust, build APKs, tag, GitHub release, publish |
 

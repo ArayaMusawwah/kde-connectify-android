@@ -21,7 +21,7 @@ class Highlight {
   final String Function(AppLocalizations) body;
 }
 
-/// Source repository, for "Star KDE Connectify on GitHub".
+/// Source repository, for "Star Super Connectify on GitHub".
 const repo = 'https://github.com/ArayaMusawwah/kde-connectify';
 
 /// At most this many highlights at once, when several versions were skipped.

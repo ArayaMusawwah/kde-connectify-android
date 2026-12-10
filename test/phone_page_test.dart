@@ -22,7 +22,7 @@ void main() {
     required String name,
   }) async {
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('org.kde.connectify/platform'),
+      const MethodChannel('org.kde.superconnectify/platform'),
       (call) async => call.method == 'shareGallery' ? true : null,
     );
     tester.view

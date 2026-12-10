@@ -4,13 +4,13 @@
     <string name="channel_incoming_files">Incoming files</string>
     <string name="accept">Accept</string>
     <string name="decline">Decline</string>
-    <string name="keep_alive_default">KDE Connectify is connected</string>
+    <string name="keep_alive_default">Super Connectify is connected</string>
     <string name="your_computer">Your computer</string>
-    <string name="locate_not_allowed">KDE Connectify isn\'t allowed to use this phone\'s location</string>
+    <string name="locate_not_allowed">Super Connectify isn\'t allowed to use this phone\'s location</string>
     <string name="locate_off">Location is off on this phone</string>
     <string name="locate_timeout">This phone couldn\'t find where it is in time</string>
-    <string name="locate_open_app">Open KDE Connectify on the phone to share where it is</string>
-    <string name="channel_news">News from KDE Connectify</string>
+    <string name="locate_open_app">Open Super Connectify on the phone to share where it is</string>
+    <string name="channel_news">News from Super Connectify</string>
     <string name="channel_staying">Staying connected</string>
     <string name="channel_transfers">File transfers</string>
     <string name="camera_didnt_start">The camera didn\'t start.</string>
@@ -37,7 +37,7 @@
     <string name="channel_arrived">From your computers</string>
     <string name="controlled_from">Controlled from %1$s</string>
     <string name="copy_to_computer">Copy to Computer</string>
-    <string name="keep_alive_boot">KDE Connectify is ready for your computers</string>
+    <string name="keep_alive_boot">Super Connectify is ready for your computers</string>
     <string name="phone_storage">Phone storage</string>
     <string name="snap_no_camera">No camera app on this phone</string>
     <string name="snap_to_computer">Snap to Computer</string>

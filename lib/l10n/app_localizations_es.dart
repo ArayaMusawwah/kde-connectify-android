@@ -9,10 +9,10 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'KDE Connectify';
+  String get appTitle => 'Super Connectify';
 
   @override
-  String get onboardingWelcome => 'Te damos la bienvenida a KDE Connectify';
+  String get onboardingWelcome => 'Te damos la bienvenida a Super Connectify';
 
   @override
   String get onboardingChooseLanguage => 'Elige tu idioma';
@@ -24,11 +24,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingContinue => 'Continuar';
 
   @override
-  String get onboardingSetUpTitle => 'Configura KDE Connectify';
+  String get onboardingSetUpTitle => 'Configura Super Connectify';
 
   @override
   String get onboardingSetUpSubtitle =>
-      'Elige qué puede hacer KDE Connectify. Nada sale de este teléfono hasta que tú lo digas.';
+      'Elige qué puede hacer Super Connectify. Nada sale de este teléfono hasta que tú lo digas.';
 
   @override
   String get onboardingNotifications => 'Notificaciones';
@@ -56,7 +56,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingBackgroundDetail =>
-      'Los archivos y las llamadas siguen funcionando cuando KDE Connectify está cerrado. Muestra una notificación discreta.';
+      'Los archivos y las llamadas siguen funcionando cuando Super Connectify está cerrado. Muestra una notificación discreta.';
 
   @override
   String get onboardingFolder => 'Compartir una carpeta con computadoras';
@@ -99,7 +99,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Puedes activar o desactivar cualquiera de estas opciones cuando quieras en Ajustes.';
 
   @override
-  String get onboardingStart => 'Empezar a usar KDE Connectify';
+  String get onboardingStart => 'Empezar a usar Super Connectify';
 
   @override
   String get onboardingBack => 'Atrás';
@@ -119,7 +119,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ctlLocateOff =>
-      'La ubicación está desactivada en KDE Connectify en este teléfono';
+      'La ubicación está desactivada en Super Connectify en este teléfono';
 
   @override
   String get ctlYourComputer => 'tu computadora';
@@ -173,11 +173,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ctlCameraPermission =>
-      'KDE Connectify necesita el permiso de cámara para funcionar como webcam.';
+      'Super Connectify necesita el permiso de cámara para funcionar como webcam.';
 
   @override
   String get ctlMicrophonePermission =>
-      'KDE Connectify necesita el permiso de micrófono para funcionar como micrófono.';
+      'Super Connectify necesita el permiso de micrófono para funcionar como micrófono.';
 
   @override
   String get ctlTerminalTitle => 'Terminal';
@@ -776,11 +776,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeUpdateTitle =>
-      'Actualiza KDE Connectify para seguir conectándote';
+      'Actualiza Super Connectify para seguir conectándote';
 
   @override
   String get homeUpdateBody =>
-      'Tus computadoras ya usan una versión de KDE Connectify más nueva que esta app.';
+      'Tus computadoras ya usan una versión de Super Connectify más nueva que esta app.';
 
   @override
   String get homeGetUpdate => 'Obtener la actualización';
@@ -792,7 +792,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homePair => 'Emparejar';
 
   @override
-  String get homeStepOpen => 'Abre KDE Connectify en tu computadora';
+  String get homeStepOpen => 'Abre Super Connectify en tu computadora';
 
   @override
   String get homeStepChoose => 'Elige “Añadir dispositivo”';
@@ -812,7 +812,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pairingAddDeviceHint =>
-      'En el otro dispositivo, abre KDE Connectify y elige “Añadir dispositivo”.';
+      'En el otro dispositivo, abre Super Connectify y elige “Añadir dispositivo”.';
 
   @override
   String get pairingScanQr => 'Escanear código QR';
@@ -837,7 +837,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pairingAddressHint =>
-      'Está en las Preferencias de KDE Connectify en el otro dispositivo.';
+      'Está en las Preferencias de Super Connectify en el otro dispositivo.';
 
   @override
   String pairingPortHint(String port) {
@@ -870,7 +870,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scanNeedsCamera =>
-      'KDE Connectify necesita la cámara para escanear el código de emparejamiento. Permítela o empareja por dirección.';
+      'Super Connectify necesita la cámara para escanear el código de emparejamiento. Permítela o empareja por dirección.';
 
   @override
   String get scanCameraUnavailable => 'La cámara no está disponible.';
@@ -883,11 +883,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scanWrongCode =>
-      'Ese no es un código de KDE Connectify. En tu computadora, abre KDE Connectify → Emparejar con código QR.';
+      'Ese no es un código de Super Connectify. En tu computadora, abre Super Connectify → Emparejar con código QR.';
 
   @override
   String get scanHint =>
-      'En tu computadora, abre KDE Connectify y elige “Añadir dispositivo”.';
+      'En tu computadora, abre Super Connectify y elige “Añadir dispositivo”.';
 
   @override
   String get shareSheetPutOnClipboard => 'Poner en un portapapeles';
@@ -911,7 +911,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareSheetNoClipboardFiles =>
-      'Ninguna de tus computadoras acepta todavía archivos en su portapapeles. Actualiza KDE Connectify en ellas.';
+      'Ninguna de tus computadoras acepta todavía archivos en su portapapeles. Actualiza Super Connectify en ellas.';
 
   @override
   String get shareSheetNoComputers =>
@@ -1030,7 +1030,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get appCouldntStart => 'KDE Connectify no pudo iniciarse';
+  String get appCouldntStart => 'Super Connectify no pudo iniciarse';
 
   @override
   String get commonDismiss => 'Descartar';
@@ -1169,7 +1169,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get settingsSaveLocationPath => 'Descargas › KDE Connectify';
+  String get settingsSaveLocationPath => 'Descargas › Super Connectify';
 
   @override
   String get settingsAcceptFromMyDevices => 'Aceptar de mis dispositivos';
@@ -1196,14 +1196,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsKeepRunningCaption =>
-      'Los archivos, la copia de fotos y las llamadas siguen funcionando cuando KDE Connectify está cerrado. Muestra una notificación discreta.';
+      'Los archivos, la copia de fotos y las llamadas siguen funcionando cuando Super Connectify está cerrado. Muestra una notificación discreta.';
 
   @override
   String get settingsStartAtBoot => 'Iniciar al encender el teléfono';
 
   @override
   String get settingsStartAtBootCaption =>
-      'Tras reiniciar, tus ordenadores ven este teléfono sin abrir KDE Connectify. Muestra una notificación discreta.';
+      'Tras reiniciar, tus ordenadores ven este teléfono sin abrir Super Connectify. Muestra una notificación discreta.';
 
   @override
   String get settingsAwayFromHome => 'Fuera de casa';
@@ -1216,11 +1216,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsRelay => 'Servidor de relé';
 
   @override
-  String get settingsRelayDefault => 'El de KDE Connectify';
+  String get settingsRelayDefault => 'El de Super Connectify';
 
   @override
   String get settingsRelayCaption =>
-      'La dirección de un relé alojado por ti, como https://relay.example.com. Déjalo vacío para usar el de KDE Connectify. Configura el mismo relé en todos los dispositivos.';
+      'La dirección de un relé alojado por ti, como https://relay.example.com. Déjalo vacío para usar el de Super Connectify. Configura el mismo relé en todos los dispositivos.';
 
   @override
   String get settingsWithYourComputers => 'Con tus computadoras';
@@ -1248,7 +1248,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsFilesAllAllow =>
-      'Permite «Acceso a todos los archivos» para KDE Connectify en los ajustes de Android.';
+      'Permite «Acceso a todos los archivos» para Super Connectify en los ajustes de Android.';
 
   @override
   String get settingsBrowseFilesChoose =>
@@ -1279,11 +1279,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsLocateCaption =>
-      'Una computadora puede preguntar dónde está este teléfono, una vez, para encontrarlo. No se guarda ni se rastrea nada. Funciona mientras KDE Connectify está abierto.';
+      'Una computadora puede preguntar dónde está este teléfono, una vez, para encontrarlo. No se guarda ni se rastrea nada. Funciona mientras Super Connectify está abierto.';
 
   @override
   String get settingsLocatePermission =>
-      'KDE Connectify necesita el permiso de ubicación para esto.';
+      'Super Connectify necesita el permiso de ubicación para esto.';
 
   @override
   String get settingsPhotoFolder => 'Carpeta de fotos';
@@ -1308,7 +1308,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsDemoCaption =>
-      'Dispositivos simulados hasta que se conecte el núcleo de KDE Connectify. Inician lo que haría otro dispositivo.';
+      'Dispositivos simulados hasta que se conecte el núcleo de Super Connectify. Inician lo que haría otro dispositivo.';
 
   @override
   String get settingsDemoReceiveFiles => 'Recibir archivos';
@@ -1351,7 +1351,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsPermissionsWhat =>
-      'Lo que KDE Connectify le pide a Android, y por qué.';
+      'Lo que Super Connectify le pide a Android, y por qué.';
 
   @override
   String get settingsPermissionsBoth => 'Ambos permitidos.';
@@ -1372,7 +1372,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get permissionsIntro =>
-      'KDE Connectify solo pide lo que necesita, y puedes cambiar cualquiera de estos permisos más tarde en Ajustes.';
+      'Super Connectify solo pide lo que necesita, y puedes cambiar cualquiera de estos permisos más tarde en Ajustes.';
 
   @override
   String get permissionsNotifications => 'Notificaciones';
@@ -1410,7 +1410,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String remoteAsks(String name) {
-    return 'KDE Connectify en $name pregunta si este teléfono puede mover su puntero y escribir.';
+    return 'Super Connectify en $name pregunta si este teléfono puede mover su puntero y escribir.';
   }
 
   @override
@@ -1829,7 +1829,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String sharingCameraRequestDetail(String name) {
-    return '$name recibe la cámara de este teléfono como webcam hasta que lo detengas. El zoom, el enfoque, la luz, las lentes y la rotación están en KDE Connectify mientras funciona.';
+    return '$name recibe la cámara de este teléfono como webcam hasta que lo detengas. El zoom, el enfoque, la luz, las lentes y la rotación están en Super Connectify mientras funciona.';
   }
 
   @override
@@ -1957,6 +1957,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get terminalPaste => 'Paste';
 
   @override
+  String get terminalCopyOnSelect => 'Copy on selection';
+
+  @override
+  String get terminalAutocorrect => 'Keyboard autocorrect';
+
+  @override
   String terminalTabEnded(String title, String name) {
     return '“$title” terminó en $name';
   }
@@ -2069,7 +2075,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String terminalCodeDetail(String name) {
-    return 'El código configurado en $name en Preferencias › Terminal. KDE Connectify nunca lo guarda.';
+    return 'El código configurado en $name en Preferencias › Terminal. Super Connectify nunca lo guarda.';
   }
 
   @override
@@ -2199,7 +2205,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String newsHeading(String version) {
-    return 'Novedades de KDE Connectify $version';
+    return 'Novedades de Super Connectify $version';
   }
 
   @override
@@ -2211,11 +2217,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get newsContinue => 'Continuar';
 
   @override
-  String get newsStar => 'Dar una estrella a KDE Connectify en GitHub';
+  String get newsStar => 'Dar una estrella a Super Connectify en GitHub';
 
   @override
   String get newsStarCaption =>
-      'KDE Connectify es libre y de código abierto. Una estrella en GitHub ayuda a que otros lo encuentren.';
+      'Super Connectify es libre y de código abierto. Una estrella en GitHub ayuda a que otros lo encuentren.';
 
   @override
   String get news024PrivateTitle => 'Privado en cualquier red';
@@ -2240,12 +2246,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String updateAvailable(String version) {
-    return 'KDE Connectify $version está disponible';
+    return 'Super Connectify $version está disponible';
   }
 
   @override
   String updateBody(String current) {
-    return 'Tienes la $current. KDE Connectify descarga la actualización y la comprueba, y Android te pide instalarla.';
+    return 'Tienes la $current. Super Connectify descarga la actualización y la comprueba, y Android te pide instalarla.';
   }
 
   @override
@@ -2272,7 +2278,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String updateNewest(String version) {
-    return 'KDE Connectify $version es la versión más reciente.';
+    return 'Super Connectify $version es la versión más reciente.';
   }
 
   @override
@@ -2288,7 +2294,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updateAllow =>
-      'Permite que KDE Connectify instale apps y vuelve a tocar Actualizar ahora.';
+      'Permite que Super Connectify instale apps y vuelve a tocar Actualizar ahora.';
 
   @override
   String updateFailedInstall(String message) {
@@ -2421,7 +2427,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get news028DirectBody =>
-      'Los archivos de 256 MB o más van directos a tu computadora por una conexión Wi-Fi propia, mucho más rápido que a través del router. Requiere KDE Connectify 0.9.9 en la computadora.';
+      'Los archivos de 256 MB o más van directos a tu computadora por una conexión Wi-Fi propia, mucho más rápido que a través del router. Requiere Super Connectify 0.9.9 en la computadora.';
 
   @override
   String get news028BackgroundTitle => 'Archivos grandes, en segundo plano';
@@ -2469,7 +2475,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get news029PhonesBody =>
-      'Los archivos grandes entre dos teléfonos ahora van directos de uno a otro, sin el router. Ambos necesitan KDE Connectify 0.2.9. Puedes desactivarlo en Ajustes.';
+      'Los archivos grandes entre dos teléfonos ahora van directos de uno a otro, sin el router. Ambos necesitan Super Connectify 0.2.9. Puedes desactivarlo en Ajustes.';
 
   @override
   String get news029LogsTitle => 'Registros';
@@ -2480,7 +2486,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pairingUpdateOlder(String name) {
-    return 'Actualizar KDE Connectify en $name hace el emparejamiento aún más seguro.';
+    return 'Actualizar Super Connectify en $name hace el emparejamiento aún más seguro.';
   }
 
   @override
@@ -2504,7 +2510,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noticeAccessStepInfo =>
-      'Abre Información de la app de KDE Connectify.';
+      'Abre Información de la app de Super Connectify.';
 
   @override
   String get noticeAccessStepRestricted =>
@@ -2512,17 +2518,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noticeAccessStepAgain =>
-      'Vuelve a abrir Acceso a notificaciones y activa KDE Connectify.';
+      'Vuelve a abrir Acceso a notificaciones y activa Super Connectify.';
 
   @override
   String get noticeAccessPlain =>
-      'Activa KDE Connectify en Acceso a notificaciones de Android y vuelve.';
+      'Activa Super Connectify en Acceso a notificaciones de Android y vuelve.';
 
   @override
   String get commonOpenAppInfo => 'Abrir Información de la app';
 
   @override
-  String get batteryGuide => 'Mantener KDE Connectify activo';
+  String get batteryGuide => 'Mantener Super Connectify activo';
 
   @override
   String batteryGuideCaption(String maker) {
@@ -2531,7 +2537,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String batteryIntro(String maker) {
-    return 'Para ahorrar batería, algunos teléfonos cierran las apps en segundo plano, y KDE Connectify pierde archivos y notificaciones. En este teléfono $maker:';
+    return 'Para ahorrar batería, algunos teléfonos cierran las apps en segundo plano, y Super Connectify pierde archivos y notificaciones. En este teléfono $maker:';
   }
 
   @override
@@ -2544,7 +2550,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get batteryLockRecents =>
-      'En las apps recientes, mantén pulsado KDE Connectify y toca el candado, para que siga activo al borrarlas.';
+      'En las apps recientes, mantén pulsado Super Connectify y toca el candado, para que siga activo al borrarlas.';
 
   @override
   String get batterySamsungUnrestricted =>
@@ -2552,7 +2558,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get batterySamsungSleeping =>
-      'Ajustes › Batería › Límites de uso en segundo plano: saca KDE Connectify de las apps inactivas y en suspensión profunda.';
+      'Ajustes › Batería › Límites de uso en segundo plano: saca Super Connectify de las apps inactivas y en suspensión profunda.';
 
   @override
   String get batteryOppoBackground =>
@@ -2560,11 +2566,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get batteryVivoBackground =>
-      'Ajustes › Batería › Consumo en segundo plano: permite KDE Connectify.';
+      'Ajustes › Batería › Consumo en segundo plano: permite Super Connectify.';
 
   @override
   String get batteryHuaweiLaunch =>
-      'Ajustes › Batería › Inicio de apps › KDE Connectify: gestionar manualmente, con Inicio automático, Inicio secundario y Ejecutar en segundo plano activados.';
+      'Ajustes › Batería › Inicio de apps › Super Connectify: gestionar manualmente, con Inicio automático, Inicio secundario y Ejecutar en segundo plano activados.';
 
   @override
   String get batteryUnrestricted =>
@@ -2572,7 +2578,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get batteryKeepRunning =>
-      'En KDE Connectify: Ajustes › Conexión › Seguir activo en segundo plano.';
+      'En Super Connectify: Ajustes › Conexión › Seguir activo en segundo plano.';
 
   @override
   String get batteryNames =>
@@ -2580,7 +2586,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get updatePlayProtect =>
-      'KDE Connectify puede mostrar tus notificaciones en tus computadoras, así que Play Protect puede detener la instalación. Si pasa:';
+      'Super Connectify puede mostrar tus notificaciones en tus computadoras, así que Play Protect puede detener la instalación. Si pasa:';
 
   @override
   String get updateProtectStep1 => 'Play Store › tu foto › Play Protect › ⚙.';
@@ -2601,11 +2607,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los mensajes y demás notificaciones aparecen en tus computadoras emparejadas, con Responder. Actívalo en Ajustes › Con tus computadoras. Si Android desactiva el interruptor: Información de la app › ⋮ › Permitir ajustes restringidos.';
 
   @override
-  String get news032BatteryTitle => 'Mantener KDE Connectify activo';
+  String get news032BatteryTitle => 'Mantener Super Connectify activo';
 
   @override
   String get news032BatteryBody =>
-      'Ajustes › Conexión › Mantener KDE Connectify activo muestra qué cambiar según la marca de tu teléfono para que KDE Connectify siga en segundo plano.';
+      'Ajustes › Conexión › Mantener Super Connectify activo muestra qué cambiar según la marca de tu teléfono para que Super Connectify siga en segundo plano.';
 
   @override
   String get settingsReduceMotion => 'Reducir movimiento';
@@ -2640,7 +2646,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String deckNothingOffered(String name) {
-    return '$name aún no deja hacer nada al deck. Activa sus acciones en KDE Connectify en la computadora.';
+    return '$name aún no deja hacer nada al deck. Activa sus acciones en Super Connectify en la computadora.';
   }
 
   @override
@@ -2723,7 +2729,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsGalleryDenied =>
-      'Permite que KDE Connectify vea tus fotos en los ajustes de Android.';
+      'Permite que Super Connectify vea tus fotos en los ajustes de Android.';
 
   @override
   String get deckGroupNetwork => 'Red';
@@ -2861,7 +2867,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String deckNoLayouts(String name) {
-    return '$name aún no tiene un deck para este teléfono. Crea uno en KDE Connectify en la computadora.';
+    return '$name aún no tiene un deck para este teléfono. Crea uno en Super Connectify en la computadora.';
   }
 
   @override
@@ -2880,7 +2886,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get news033DeckBody =>
-      'Reproducir, volumen, silencio, Wi-Fi y tus propios comandos, organizados en KDE Connectify en la computadora y usados desde aquí: su página › Controlar › Deck. Mantén pulsado el nombre del deck para cambiar su aspecto. Necesita el KDE Connectify más reciente en la computadora.';
+      'Reproducir, volumen, silencio, Wi-Fi y tus propios comandos, organizados en Super Connectify en la computadora y usados desde aquí: su página › Controlar › Deck. Mantén pulsado el nombre del deck para cambiar su aspecto. Necesita el Super Connectify más reciente en la computadora.';
 
   @override
   String get news033PhotosTitle => 'Tus fotos en tu computadora';
@@ -2938,7 +2944,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noticeAccessStepSwitch =>
-      'Abre Acceso a notificaciones y activa KDE Connectify. Si el interruptor está desactivado, tócalo igualmente: Android lo rechaza, y eso hace posible el siguiente paso.';
+      'Abre Acceso a notificaciones y activa Super Connectify. Si el interruptor está desactivado, tócalo igualmente: Android lo rechaza, y eso hace posible el siguiente paso.';
 
   @override
   String get noticeAccessOpen => 'Abrir Acceso a notificaciones';
@@ -2990,7 +2996,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get phoneAllowPhotosCaption =>
-      'KDE Connectify lo necesita para mostrar tus fotos aquí. Nada se envía hasta que tú lo hagas.';
+      'Super Connectify lo necesita para mostrar tus fotos aquí. Nada se envía hasta que tú lo hagas.';
 
   @override
   String get phoneFiles => 'Archivos y carpetas';
@@ -3101,12 +3107,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String warnCantInstall(String name) {
-    return '$name debe permitir primero las instalaciones desde KDE Connectify';
+    return '$name debe permitir primero las instalaciones desde Super Connectify';
   }
 
   @override
   String warnCantInstallHow(String name) {
-    return 'En $name: Ajustes de Android › Aplicaciones › Acceso especial › Instalar apps desconocidas › KDE Connectify.';
+    return 'En $name: Ajustes de Android › Aplicaciones › Acceso especial › Instalar apps desconocidas › Super Connectify.';
   }
 
   @override
@@ -3139,7 +3145,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get phoneInstallAllowBody =>
-      'Android necesita tu permiso una vez para que KDE Connectify instale apps. Activa Permitir de esta fuente y vuelve.';
+      'Android necesita tu permiso una vez para que Super Connectify instale apps. Activa Permitir de esta fuente y vuelve.';
 
   @override
   String get phoneInstallAllow => 'Permitir instalaciones';
@@ -3181,7 +3187,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get news035AppsBody =>
-      'KDE Connectify muestra lo que falta o es anterior allí, y Android pregunta antes de instalar. Los datos y las sesiones no se mueven.';
+      'Super Connectify muestra lo que falta o es anterior allí, y Android pregunta antes de instalar. Los datos y las sesiones no se mueven.';
 
   @override
   String get phoneNote => 'Nota';
@@ -3222,7 +3228,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsSendCopiedCaption =>
-      'Cada vez que vuelves a KDE Connectify, lo que copiaste va a los ordenadores conectados. También las contraseñas, así que déjalo desactivado si dudas.';
+      'Cada vez que vuelves a Super Connectify, lo que copiaste va a los ordenadores conectados. También las contraseñas, así que déjalo desactivado si dudas.';
 
   @override
   String get doctorTitle => '¿Por qué no veo mi ordenador?';
@@ -3235,7 +3241,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get doctorAllGoodDetail =>
-      'Si tu ordenador sigue sin aparecer, puede que lo bloquee su cortafuegos o que KDE Connectify no esté abierto allí.';
+      'Si tu ordenador sigue sin aparecer, puede que lo bloquee su cortafuegos o que Super Connectify no esté abierto allí.';
 
   @override
   String get doctorWifi => 'El Wi-Fi no está conectado';
@@ -3259,11 +3265,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get doctorBattery =>
-      'El ahorro de batería puede detener KDE Connectify';
+      'El ahorro de batería puede detener Super Connectify';
 
   @override
   String doctorBatteryDetail(String maker) {
-    return 'Los teléfonos $maker pueden cerrar KDE Connectify en segundo plano.';
+    return 'Los teléfonos $maker pueden cerrar Super Connectify en segundo plano.';
   }
 
   @override
@@ -3271,14 +3277,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get doctorPowerSaveDetail =>
-      'Limita lo que KDE Connectify puede hacer con la pantalla apagada.';
+      'Limita lo que Super Connectify puede hacer con la pantalla apagada.';
 
   @override
   String get doctorDataSaver => 'El ahorro de datos está activado';
 
   @override
   String get doctorDataSaverDetail =>
-      'Puede impedir que KDE Connectify se conecte en segundo plano.';
+      'Puede impedir que Super Connectify se conecte en segundo plano.';
 
   @override
   String get doctorOpenSettings => 'Abrir ajustes';
@@ -3312,7 +3318,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get controlsNoDnd =>
-      'Permite primero a KDE Connectify el acceso a No molestar en el teléfono';
+      'Permite primero a Super Connectify el acceso a No molestar en el teléfono';
 
   @override
   String get controlsNoFlashlight => 'La linterna no se puede usar ahora';
@@ -3321,7 +3327,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get controlsDenied => 'Android no lo ha permitido';
 
   @override
-  String get snapNoCamera => 'KDE Connectify necesita el permiso de la cámara';
+  String get snapNoCamera =>
+      'Super Connectify necesita el permiso de la cámara';
 
   @override
   String snapAsked(String name) {
@@ -3541,7 +3548,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deviceControlNoOverlayPermission =>
-      'Letting a computer control this phone needs the \'Display over other apps\' permission. Enable it in Android settings for KDE Connectify.';
+      'Letting a computer control this phone needs the \'Display over other apps\' permission. Enable it in Android settings for Super Connectify.';
 
   @override
   String get deviceSavedCommands => 'Saved Commands';

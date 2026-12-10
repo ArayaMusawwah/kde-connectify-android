@@ -1,7 +1,7 @@
-# KDE Connectify for Android
+# Super Connectify for Android
 
 Your devices, connected. Companion Android mobile app for
-[Project KDE Connectify](https://github.com/ArayaMusawwah/kde-connectify):
+[Project Super Connectify](https://github.com/ArayaMusawwah/kde-connectify):
 share files, clipboard text, pings, camera webcam, second display (sidecar),
 microphone directly over local network or USB cable, no account, cloud or
 server.
@@ -10,14 +10,14 @@ server.
 
 This is a fork of
 [LinkSy-mg/linksy-mobile](https://github.com/LinkSy-mg/linksy-mobile), merged
-with KDE Connectify-specific features:
+with Super Connectify-specific features:
 
 - Android accessibility input/control overlay (pointer + keyboard)
 - Home-screen command widgets synced from the computer
 - PC file browsing with all-files access (`MANAGE_EXTERNAL_STORAGE`)
 - Phone media sync (`MediaNotificationListener`)
 - Dual/triple pairing scheme (`kdeconnectify://`, `connectify://`, `linksy://`)
-- Application id `org.kde.connectify` and rebranded strings
+- Application id `org.kde.superconnectify` and rebranded strings
 
 ## Key Features
 
@@ -34,7 +34,7 @@ with KDE Connectify-specific features:
 ## For the desktop side
 
 The C++ side lives in
-[Project KDE Connectify](https://github.com/ArayaMusawwah/kde-connectify) under
+[Project Super Connectify](https://github.com/ArayaMusawwah/kde-connectify) under
 `3rdparty/linksy-desktop`.
 
 ## Lean on purpose

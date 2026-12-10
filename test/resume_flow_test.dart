@@ -60,7 +60,7 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('org.kde.connectify/platform'),
+          const MethodChannel('org.kde.superconnectify/platform'),
           (call) async => call.method == 'prefs' ? {'onboarded': '1'} : null,
         );
     dir = await Directory.systemTemp.createTemp('resume');

@@ -376,7 +376,7 @@ class _LinksyAppState extends State<LinksyApp> {
         widget.controller.reduceMotion,
       ]),
       builder: (context, _) => MaterialApp(
-        title: 'KDE Connectify',
+        title: 'Super Connectify',
         debugShowCheckedModeBanner: false,
         navigatorKey: _navigator,
         scaffoldMessengerKey: _messenger,

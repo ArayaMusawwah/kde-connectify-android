@@ -7,7 +7,7 @@ mod jni_api {
     use jni::sys::{jboolean, JNI_FALSE, JNI_TRUE};
 
     #[unsafe(no_mangle)]
-    pub extern "system" fn Java_org_kde_connectify_NativeMedia_broadcastMediaState(
+    pub extern "system" fn Java_org_kde_superconnectify_NativeMedia_broadcastMediaState(
         mut env: JNIEnv,
         _this: JClass,
         state_json: JString,
