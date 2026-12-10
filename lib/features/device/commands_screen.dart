@@ -103,7 +103,7 @@ class _CommandsScreenState extends State<CommandsScreen> {
                             const SizedBox(height: 6),
                             Text(
                               connected
-                                  ? 'Add commands on $deviceName in Linksy to run them here.'
+                                  ? 'Add commands on $deviceName in Super Connectify to run them here.'
                                   : 'Connect to $deviceName to sync and run saved commands.',
                               style: TextStyle(fontSize: 13, color: s.muted),
                               textAlign: TextAlign.center,

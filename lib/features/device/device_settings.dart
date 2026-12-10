@@ -22,6 +22,9 @@ class DeviceSettings extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = LinksyScope.of(context);
     final view = c.device(deviceId);
+    debugPrint(
+      'DeviceSettings.build id=$deviceId view=${view != null} trusted=${view?.trusted}',
+    );
     if (view == null || !view.trusted) {
       // Forgotten while open.
       return const Scaffold(body: SizedBox.shrink());

@@ -223,7 +223,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     FutureBuilder<String?>(
                       future: LinksyPlatform.appVersion(),
                       builder: (context, v) => Text(
-                        v.data == null ? '' : 'Linksy ${v.data}',
+                        v.data == null ? '' : 'Super Connectify ${v.data}',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: s.faint, fontSize: 12),
                       ),

@@ -1244,7 +1244,7 @@ class _AboutState extends State<_About> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Linksy',
+                    'Super Connectify',
                     style: sora(20, weight: FontWeight.w700, color: s.ink),
                   ),
                   FutureBuilder<String?>(
