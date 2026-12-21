@@ -2903,11 +2903,9 @@ class LinksyController extends ChangeNotifier with WidgetsBindingObserver {
           _showMediaNotice();
           notifyListeners();
         }
-      case MediaWatchRequested(:final from, :final on):
+      case MediaWatchRequested(:final on):
         if (on) {
-          unawaited(node.watchMedia(from.id, on: true));
-        } else {
-          unawaited(node.watchMedia(from.id, on: false));
+          unawaited(LinksyPlatform.triggerPhoneMediaBroadcast());
         }
       case MediaCommandReceived(:final player, :final command):
         final action = command['action'] as String? ?? '';

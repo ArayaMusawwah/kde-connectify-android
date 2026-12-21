@@ -1,5 +1,6 @@
 package org.kde.superconnectify
 
+import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.graphics.Bitmap
@@ -7,7 +8,9 @@ import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.os.Build
 import android.os.SystemClock
+import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.util.Base64
 import android.util.Log
@@ -20,14 +23,25 @@ import org.json.JSONObject
 class MediaNotificationListener : NotificationListenerService() {
     companion object {
         @Volatile var instance: MediaNotificationListener? = null
-        private val seq = AtomicLong(1)
+        private const val MAX_ART_BASE64_LEN = 80_000
+        private val seq = AtomicLong(0L)
+
+        private fun nextSeq(): Long {
+            val now = System.currentTimeMillis()
+            return seq.updateAndGet { prev -> maxOf(now, prev + 1L) }
+        }
 
         fun isPermissionGranted(context: Context): Boolean {
-            val enabled = android.provider.Settings.Secure.getString(
+            val me = ComponentName(context, MediaNotificationListener::class.java)
+            if (Build.VERSION.SDK_INT >= 27) {
+                return context.getSystemService(NotificationManager::class.java)
+                    ?.isNotificationListenerAccessGranted(me) == true
+            }
+            val enabled = Settings.Secure.getString(
                 context.contentResolver,
                 "enabled_notification_listeners"
-            )
-            return enabled?.contains(context.packageName) == true
+            ).orEmpty()
+            return enabled.split(':').any { ComponentName.unflattenFromString(it) == me }
         }
 
         fun sendCommand(player: String, action: String, positionMs: Long?): Boolean {
@@ -123,6 +137,7 @@ class MediaNotificationListener : NotificationListenerService() {
             var primaryPlaying = false
             var primaryTitle = ""
             var primaryArtist = ""
+            var sawAny = false
 
             for (c in controllers) {
                 val meta = c.metadata
@@ -137,9 +152,12 @@ class MediaNotificationListener : NotificationListenerService() {
                 val position = state?.position ?: 0L
                 val actions = state?.actions ?: 0L
 
-                primaryPlaying = isPlaying
-                primaryTitle = title
-                primaryArtist = artist
+                if (!sawAny || (isPlaying && !primaryPlaying)) {
+                    sawAny = true
+                    primaryPlaying = isPlaying
+                    primaryTitle = title
+                    primaryArtist = artist
+                }
 
                 val obj = JSONObject()
                 obj.put("id", c.packageName)
@@ -173,7 +191,7 @@ class MediaNotificationListener : NotificationListenerService() {
                     cachedBase64Art = artBitmap?.let { scaleAndEncodeBitmap(it) }
                     cachedBase64Art
                 }
-                if (b64 != null) {
+                if (b64 != null && b64.length <= MAX_ART_BASE64_LEN) {
                     obj.put("art", b64)
                 }
                 playersArray.put(obj)
@@ -185,7 +203,7 @@ class MediaNotificationListener : NotificationListenerService() {
             lastBroadcastTime = SystemClock.elapsedRealtime()
 
             val rootObj = JSONObject()
-            rootObj.put("seq", seq.getAndIncrement())
+            rootObj.put("seq", nextSeq())
             rootObj.put("players", playersArray)
 
             NativeMedia.broadcastMediaState(rootObj.toString())
