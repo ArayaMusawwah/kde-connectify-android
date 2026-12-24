@@ -4,6 +4,24 @@ All notable changes to Linksy for Android. Format: [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- **Sync Clipboard, the phone's side.** With Sync Clipboard turned on for this phone in Linksy on the computer (Linux 0.20.0 or later: the phone's page, then Settings), text you copy there lands on the phone without a message each time. Text you copy on the phone goes to the computer when you open Linksy, and from Copy to Computer. Android lets no app read the clipboard in the background, so it cannot go at the moment you copy. What a password manager copies as a secret is never sent by itself. The computer's page on the phone says whether the switch is on.
+- **A Send clipboard tile for Quick Settings.** One tap sends the text you just copied to the computers that have Sync Clipboard on, from any app, without opening Linksy. Add it from the Quick Settings editor.
+
+### Changed
+
+- **Notifications arrive at once.** The link between the phone and a computer that gets its notifications now stays open while both are on the same network. It was closed after a minute of quiet, and the next notification had to find the computer again first. It comes back by itself after a drop or a change of network, and each notification is confirmed by the computer or sent again. Linksy's core is the one of Linux 0.20.0.
+- Send what you copy (Settings › Connection) sends only what was copied since it last sent, also after Linksy was closed, and leaves out what an app copied as a secret.
+
+### Fixed
+
+- **Android 7 no longer stops after pairing.** On Android 7 and 7.1, Linksy closed right after pairing with a computer, and again each time it was opened (mobile#41). It also closed when a file was offered while the app wasn't in front. And Ring my phone now vibrates there.
+- **Notifications reach a computer that was away a moment ago.** A computer that didn't answer once got none of the phone's notifications for the next minute, and the one it missed was gone. Now what didn't go waits, and is sent as soon as the computer is back: the last 20, for up to two minutes, in order. A computer that isn't there is tried again every 30 seconds while something waits for it, not once for each notification. One you dismissed on the phone meanwhile isn't sent.
+- **Viewing a computer's screen on phones whose video decoder gives up at once** (a POCO X4 Pro 5G): Linksy now tries the phone's other decoders, down to Android's own, instead of ending (mobile#26). The Logs page says which one is used.
+- **A memory card shows in the phone's files on the computer.** With Settings › Files on All files, a card or USB drive in the phone is a folder next to the phone's own, under the name Android gives it (Android 11 or later, desktop#93).
+- On Android 10, a computer you forgot no longer stays in the share sheet.
+
 ## [0.3.13] - 2026-12-01
 
 > [!IMPORTANT]
