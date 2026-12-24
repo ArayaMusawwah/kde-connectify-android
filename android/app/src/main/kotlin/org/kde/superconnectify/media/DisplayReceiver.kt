@@ -6,7 +6,7 @@ import android.media.MediaFormat
 import android.os.Build
 import android.util.Log
 import android.view.Surface
-import app.linksy.Logs
+import org.kde.superconnectify.Logs
 import io.flutter.view.TextureRegistry
 import java.util.concurrent.atomic.AtomicBoolean
 
