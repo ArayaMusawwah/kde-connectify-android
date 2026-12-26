@@ -32,7 +32,7 @@ enum TabState {
 class TerminalTab extends ChangeNotifier {
   TerminalTab(this.deviceId, this._node) {
     term.onOutput = _typed;
-    term.onResize = (cols, rows, _, _) => _channel?.resize(cols, rows);
+    term.onResize = _scheduleResize;
     term.onTitleChange = (t) {
       title = t;
       notifyListeners();
@@ -44,6 +44,20 @@ class TerminalTab extends ChangeNotifier {
   final term = Terminal(maxLines: 5000);
   TerminalChannel? _channel;
   StreamSubscription<String>? _sub;
+  Timer? _resizeTimer;
+  int _lastCols = 0;
+  int _lastRows = 0;
+
+  void _scheduleResize(int cols, int rows, int _, int _) {
+    if (cols <= 0 || rows <= 0) return;
+    _resizeTimer?.cancel();
+    _resizeTimer = Timer(const Duration(milliseconds: 180), () {
+      if (cols == _lastCols && rows == _lastRows) return;
+      _lastCols = cols;
+      _lastRows = rows;
+      _channel?.resize(cols, rows);
+    });
+  }
 
   /// The computer's id for it, for `resume`.
   String? terminalId;
