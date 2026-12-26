@@ -434,6 +434,7 @@ class _TouchpadSurfaceState extends State<TouchpadSurface> {
   double _travel = 0;
   Offset? _scrollFrom;
   Offset _pending = Offset.zero;
+  Offset _pendingScroll = Offset.zero;
   Timer? _flush;
 
   /// The last tap, for a double-tap that turns into a drag.
@@ -495,14 +496,8 @@ class _TouchpadSurfaceState extends State<TouchpadSurface> {
     if (_edge && _pointers.length == 1 && _maxFingers == 1) {
       // Down the strip scrolls down, as a scroll bar does.
       final sign = LinksyScope.read(context).scrollReversed ? -1 : 1;
-      widget.send([
-        {
-          'type': 'scroll',
-          'dx': 0.0,
-          'dy': sign * e.delta.dy * 2,
-          'discrete': false,
-        },
-      ]);
+      _pendingScroll += Offset(0.0, sign * e.delta.dy * 2);
+      _flush ??= Timer(const Duration(milliseconds: 8), _sendMove);
     } else if (_pointers.length == 1 && _maxFingers == 1) {
       if (_armed && !_dragging && _travel >= 12) {
         // Double-tap and slide: hold the button down, then move.
@@ -518,31 +513,37 @@ class _TouchpadSurfaceState extends State<TouchpadSurface> {
           (1.4 + (speed / 12).clamp(0.0, 1.6)) *
           LinksyScope.read(context).pointerSpeed;
       _pending += e.delta * gain;
-      _flush ??= Timer(const Duration(milliseconds: 12), _sendMove);
+      _flush ??= Timer(const Duration(milliseconds: 8), _sendMove);
     } else if (_pointers.length >= 2 && _scrollFrom != null) {
       final now = _centroid();
       final d = now - _scrollFrom!;
       _scrollFrom = now;
       // The content follows the fingers, unless turned the other way.
       final sign = LinksyScope.read(context).scrollReversed ? 1 : -1;
-      widget.send([
-        {
-          'type': 'scroll',
-          'dx': sign * d.dx,
-          'dy': sign * d.dy,
-          'discrete': false,
-        },
-      ]);
+      _pendingScroll += Offset(sign * d.dx, sign * d.dy);
+      _flush ??= Timer(const Duration(milliseconds: 8), _sendMove);
     }
   }
 
   void _sendMove() {
+    _flush?.cancel();
     _flush = null;
-    if (_pending == Offset.zero) return;
-    widget.send([
-      {'type': 'pointer_by', 'dx': _pending.dx, 'dy': _pending.dy},
-    ]);
-    _pending = Offset.zero;
+    if (_pending == Offset.zero && _pendingScroll == Offset.zero) return;
+    final events = <Map<String, Object>>[];
+    if (_pending != Offset.zero) {
+      events.add({'type': 'pointer_by', 'dx': _pending.dx, 'dy': _pending.dy});
+      _pending = Offset.zero;
+    }
+    if (_pendingScroll != Offset.zero) {
+      events.add({
+        'type': 'scroll',
+        'dx': _pendingScroll.dx,
+        'dy': _pendingScroll.dy,
+        'discrete': false,
+      });
+      _pendingScroll = Offset.zero;
+    }
+    widget.send(events);
   }
 
   void _up(PointerEvent e) {
@@ -551,6 +552,7 @@ class _TouchpadSurfaceState extends State<TouchpadSurface> {
       if (_pointers.length >= 2) _scrollFrom = _centroid();
       return;
     }
+    _sendMove();
     _scrollFrom = null;
     _armed = false;
     final quick =
